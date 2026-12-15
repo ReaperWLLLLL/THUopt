@@ -10,7 +10,7 @@
 \setmathfont{STIXTwoMath-Regular.otf}[version=bold,Scale=1.015,FakeBold=1.2]
 \usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=FitH,hyperfootnotes=false]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={最优化复习资料 2026},pdfauthor={最优化方法},pdfsubject={历年期末试题、练习题与参考解答}}
+\hypersetup{pdftitle={最优化复习资料 2026},pdfauthor={最优化方法},pdfsubject={历年期末试题、练习题、仿真练习卷与参考解答}}
 \newcommand{\bfh}[1]{{\sffamily #1}}
 \newcommand{\T}{^{T}}\newcommand{\R}{R}
 \newcommand{\nn}[1]{\lVert#1\rVert}\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
@@ -54,18 +54,34 @@
 \newcommand{\spacingtext}{\linespread{1.45}\fontsize{10.5}{12}\selectfont\setlength{\parskip}{4pt}%
 \setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}%
 \setlength{\jot}{3.2pt}\setlength{\arraycolsep}{5.5pt}}
+\newcommand{\firstq}[2]{\orig{一、}\bfh{填空题}（每空 #1 分，共 #2 分）下面有陈述和填空两类题。对于陈述题，若正确，则在后面的括号内打 $\surd$，若不正确，则打 $\times$。对于填空题，则将答案填在横线处。}
+\newcommand{\firsta}{\secsol{一}\bfh{填空题}\par\nobreak}
+\newcommand{\tabstyle}{\renewcommand{\arraystretch}{1.34}\setlength{\arraycolsep}{9pt}}
+\newcommand{\tablebox}[2]{%
+\[\tabstyle\begin{array}{#1}\toprule #2\\\bottomrule\end{array}\]}
+
+\newcommand{\score}[1]{\nobreak\hspace{.3em}\mbox{（#1 分）}}
+\def\mockedition{由 GPT 生成}
+\newcommand{\mocktitle}[3]{%
+  \def\ttl{#3\quad\bfh{由 GPT 生成}}%
+  \noindent{\sffamily\fontsize{15.3}{19}\selectfont #2\if s#1\enspace #3\fi}%
+  \quad{\sffamily\fontsize{11.5}{15}\selectfont【由 GPT 生成】}%
+  \if q#1\hfill{\fontsize{9.4}{12}\selectfont 满分 100 分}\fi}
 \def\practiceid{pr}
 \newcommand{\beginpaper}[5]{%
 \clearpage\def\prefix{#1}\def\qid{#2}\def\yr{#3}\def\ttl{#5}\setcounter{footnote}{0}%
 \if q#1\def\dest{s}\def\desttxt{解答}\else\def\dest{q}\def\desttxt{试题}\fi
 \spacingtext\thispagestyle{first}\here{#1#2}\pdfbookmark[1]{#5}{jump#1#2}
-\ifx\qid\practiceid
+\def\edition{#4}%
+\ifx\edition\mockedition
+  \mocktitle{#1}{#3}{#5}%
+\else\ifx\qid\practiceid
   \if q#1\def\ttl{}\fi
   \noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\if s#1\enspace #5\fi}%
 \else
   \noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\enspace #5}%
   \if q#1\hfill{\fontsize{9.4}{12}\selectfont #4}\fi
-\fi\par\nobreak\vspace{1pt}}
+\fi\fi\par\nobreak\vspace{1pt}}
 \newcommand{\finish}{\par\label{\prefix\qid end}\clearpage}
 \newcommand{\simpletab}{\[
 \setlength{\arraycolsep}{12pt}\renewcommand{\arraystretch}{1.3}

@@ -1,4 +1,4 @@
-"""从同一份正文生成合订本和独立编号的历年试卷、练习题及解答。"""
+"""从同一份正文生成合订本和独立编号的历年试卷、练习题、仿真练习卷及解答。"""
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,7 +49,7 @@ def compile_pdf(tex, dest):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SRC.parent, help="输出目录，默认为仓库根目录")
-    parser.add_argument("--only", choices=["book", "split", "practice"], help="仅生成合订本、全部分册或练习题及解答")
+    parser.add_argument("--only", choices=["book", "split", "practice", "mock"], help="仅生成合订本、全部分册、原练习题及解答或仿真练习卷及解答")
     args = parser.parse_args()
     template = (SRC / "exam.tex").read_text(encoding="utf-8")
     body = (SRC / "assembled.tex").read_text(encoding="utf-8")
@@ -58,8 +58,9 @@ def main():
         compile_pdf(template, args.output / BOOK)
     if args.only == "book":
         return
-    exercises = (SRC / "practice.tex").read_text(encoding="utf-8")
-    body = body.replace(r"\input{practice}", exercises)
+    for section in ("practice", "mock"):
+        text = (SRC / (section + ".tex")).read_text(encoding="utf-8")
+        body = body.replace(r"\input{" + section + "}", text)
     parts = list(SECTION.finditer(body))
     if not parts or len(parts) != body.count(r"\beginpaper") or template.count(r"\input{assembled}") != 1:
         raise ValueError("请检查各册的起止标记及主文件的正文入口。")
@@ -67,12 +68,17 @@ def main():
     for part in parts:
         kind, key, year, edition, title = part.groups()
         question = kind == "q"
-        if key == "pr":
+        if args.only == "mock" and not key.startswith("m"):
+            continue
+        if args.only == "practice" and key != "pr":
+            continue
+        if key.startswith("m"):
+            folder = "练习卷及解答"
+            name = year + ("" if question else "-参考解答") + ".pdf"
+        elif key == "pr":
             folder = "练习题" if question else "练习题解答"
             name = folder + ".pdf"
         else:
-            if args.only == "practice":
-                continue
             folder, label = ("原卷", "试题") if question else ("解答", "解答")
             if question and edition == "回忆版":
                 label += "（回忆版）"

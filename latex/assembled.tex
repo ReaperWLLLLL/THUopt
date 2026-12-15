@@ -6,10 +6,10 @@
 \setlength{\tabcolsep}{0pt}
 \newcommand{\recall}{{\normalfont\fontsize{8.5}{11}\selectfont （回忆）}}
 \linespread{1}\fontsize{12}{16}\selectfont
-\renewcommand{\arraystretch}{2.25}
+\renewcommand{\arraystretch}{1.92}
 \begin{tabular}{@{}p{.448\linewidth}>{\centering\arraybackslash}p{.276\linewidth}>{\centering\arraybackslash}p{.276\linewidth}@{}}
 \toprule[.65pt]
-\bfh{学年}&\bfh{试题页码}&\bfh{解答页码}\\\midrule[.4pt]
+\bfh{学年或卷名}&\bfh{试题页码}&\bfh{解答页码}\\\midrule[.4pt]
 \hyperref[q22]{2022–2023} & \pgjump{q22} & \pgjump{s22} \\ 
 \hyperref[q21]{2021–2022\recall} & \pgjump{q21} & \pgjump{s21} \\ 
 \hyperref[q20]{2020–2021} & \pgjump{q20} & \pgjump{s20} \\ 
@@ -26,6 +26,10 @@
 \hyperref[qex]{零散真题补充} & \pgjump{qex} & \pgjump{sex} \\ 
 \midrule
 \hyperref[qpr]{练习题} & \pgjump{qpr} & \pgjump{spr} \\
+\midrule
+\hyperref[qmA]{仿真练习卷一{\sffamily\fontsize{9.4}{12}\selectfont （由 GPT 生成）}} & \pgjump{qmA} & \pgjump{smA} \\
+\hyperref[qmB]{仿真练习卷二{\sffamily\fontsize{9.4}{12}\selectfont （由 GPT 生成）}} & \pgjump{qmB} & \pgjump{smB} \\
+\hyperref[qmC]{仿真练习卷三{\sffamily\fontsize{9.4}{12}\selectfont （由 GPT 生成）}} & \pgjump{qmC} & \pgjump{smC} \\
 \bottomrule[.65pt]
 \end{tabular}\par
 \endgroup
@@ -3065,3 +3069,4 @@ $G$ 的海森矩阵为 $2Q\succeq0$，故 $G$ 凸。在 $T$ 上，$g\T x=-h$，�
 令 $x_4=0$、$x_3=t$，由最优表得 $x_2=1-t$、$x_1=3+4t$。当 $0\le t\le1$ 时各分量非负，且 $\bar c_3=0$ 使目标值不变。取 $t=1$ 得另一最优解 $(7,0,1,0)\T$。\par\endgroup
 \finish
 \input{practice}
+\input{mock}
