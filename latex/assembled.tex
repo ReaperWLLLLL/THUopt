@@ -6,7 +6,7 @@
 \setlength{\tabcolsep}{0pt}
 \newcommand{\recall}{{\normalfont\fontsize{8.5}{11}\selectfont （回忆）}}
 \linespread{1}\fontsize{12}{16}\selectfont
-\renewcommand{\arraystretch}{2.35}
+\renewcommand{\arraystretch}{2.25}
 \begin{tabular}{@{}p{.448\linewidth}>{\centering\arraybackslash}p{.276\linewidth}>{\centering\arraybackslash}p{.276\linewidth}@{}}
 \toprule[.65pt]
 \bfh{学年}&\bfh{试题页码}&\bfh{解答页码}\\\midrule[.4pt]
@@ -24,6 +24,8 @@
 \hyperref[q04]{2003–2004\recall} & \pgjump{q04} & \pgjump{s04} \\ 
 \hyperref[q02]{2002–2003\recall} & \pgjump{q02} & \pgjump{s02} \\ 
 \hyperref[qex]{零散真题补充} & \pgjump{qex} & \pgjump{sex} \\ 
+\midrule
+\hyperref[qpr]{练习题} & \pgjump{qpr} & \pgjump{spr} \\
 \bottomrule[.65pt]
 \end{tabular}\par
 \endgroup
@@ -3062,3 +3064,4 @@ $G$ 的海森矩阵为 $2Q\succeq0$，故 $G$ 凸。在 $T$ 上，$g\T x=-h$，�
 \par\needspace{5.7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}增大零检验数的非基变量 $x_3$，由基变量的非负性确定最大可行步长。\par\nobreak\noindent\key{【详解】}%
 令 $x_4=0$、$x_3=t$，由最优表得 $x_2=1-t$、$x_1=3+4t$。当 $0\le t\le1$ 时各分量非负，且 $\bar c_3=0$ 使目标值不变。取 $t=1$ 得另一最优解 $(7,0,1,0)\T$。\par\endgroup
 \finish
+\input{practice}

@@ -1,4 +1,4 @@
-"""从同一份正文生成合订本和按学年独立编号的试题、解答。"""
+"""从同一份正文生成合订本和独立编号的历年试卷、练习题及解答。"""
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,30 +49,39 @@ def compile_pdf(tex, dest):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SRC.parent, help="输出目录，默认为仓库根目录")
-    parser.add_argument("--only", choices=["book", "split"], help="仅生成合订本或分册")
+    parser.add_argument("--only", choices=["book", "split", "practice"], help="仅生成合订本、全部分册或练习题及解答")
     args = parser.parse_args()
     template = (SRC / "exam.tex").read_text(encoding="utf-8")
     body = (SRC / "assembled.tex").read_text(encoding="utf-8")
-    if args.only != "split":
+    if args.only in (None, "book"):
         # 合订本需编译两轮以解析目录页码。
         compile_pdf(template, args.output / BOOK)
     if args.only == "book":
         return
+    exercises = (SRC / "practice.tex").read_text(encoding="utf-8")
+    body = body.replace(r"\input{practice}", exercises)
     parts = list(SECTION.finditer(body))
     if not parts or len(parts) != body.count(r"\beginpaper") or template.count(r"\input{assembled}") != 1:
         raise ValueError("请检查各册的起止标记及主文件的正文入口。")
     tasks = {}
     for part in parts:
-        kind, _, year, edition, title = part.groups()
+        kind, key, year, edition, title = part.groups()
         question = kind == "q"
-        folder, label = ("原卷", "试题") if question else ("解答", "解答")
-        if question and edition == "回忆版":
-            label += "（回忆版）"
-        name = year.replace("–", "-") + "-" + label + ".pdf"
+        if key == "pr":
+            folder = "练习题" if question else "练习题解答"
+            name = folder + ".pdf"
+        else:
+            if args.only == "practice":
+                continue
+            folder, label = ("原卷", "试题") if question else ("解答", "解答")
+            if question and edition == "回忆版":
+                label += "（回忆版）"
+            name = year.replace("–", "-") + "-" + label + ".pdf"
         path = args.output / folder / name
         if path in tasks:
             raise ValueError(f"分册文件名重复：{name}")
-        info = r"\hypersetup{pdftitle={最优化方法 " + year + " " + title + "},pdfsubject={" + edition + "}}"
+        heading = folder if key == "pr" else year + " " + title
+        info = r"\hypersetup{pdftitle={最优化方法 " + heading + "},pdfsubject={" + edition + "}}"
         single = template.replace(r"\input{assembled}", HEADERS + info + "\n" + part.group())
         tasks[path] = single
     with ThreadPoolExecutor(max_workers=3) as pool:

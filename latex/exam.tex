@@ -10,7 +10,7 @@
 \setmathfont{STIXTwoMath-Regular.otf}[version=bold,Scale=1.015,FakeBold=1.2]
 \usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=FitH,hyperfootnotes=false]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={最优化复习资料 2026},pdfauthor={最优化方法},pdfsubject={历年期末试题与参考解答}}
+\hypersetup{pdftitle={最优化复习资料 2026},pdfauthor={最优化方法},pdfsubject={历年期末试题、练习题与参考解答}}
 \newcommand{\bfh}[1]{{\sffamily #1}}
 \newcommand{\T}{^{T}}\newcommand{\R}{R}
 \newcommand{\nn}[1]{\lVert#1\rVert}\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
@@ -54,12 +54,18 @@
 \newcommand{\spacingtext}{\linespread{1.45}\fontsize{10.5}{12}\selectfont\setlength{\parskip}{4pt}%
 \setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}%
 \setlength{\jot}{3.2pt}\setlength{\arraycolsep}{5.5pt}}
+\def\practiceid{pr}
 \newcommand{\beginpaper}[5]{%
 \clearpage\def\prefix{#1}\def\qid{#2}\def\yr{#3}\def\ttl{#5}\setcounter{footnote}{0}%
 \if q#1\def\dest{s}\def\desttxt{解答}\else\def\dest{q}\def\desttxt{试题}\fi
 \spacingtext\thispagestyle{first}\here{#1#2}\pdfbookmark[1]{#5}{jump#1#2}
-\noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\enspace #5}%
-\if q#1\hfill{\fontsize{9.4}{12}\selectfont #4}\fi\par\nobreak\vspace{1pt}}
+\ifx\qid\practiceid
+  \if q#1\def\ttl{}\fi
+  \noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\if s#1\enspace #5\fi}%
+\else
+  \noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\enspace #5}%
+  \if q#1\hfill{\fontsize{9.4}{12}\selectfont #4}\fi
+\fi\par\nobreak\vspace{1pt}}
 \newcommand{\finish}{\par\label{\prefix\qid end}\clearpage}
 \newcommand{\simpletab}{\[
 \setlength{\arraycolsep}{12pt}\renewcommand{\arraystretch}{1.3}
@@ -80,6 +86,13 @@
  P=I-A_1\T(A_1A_1\T)^{-1}A_1,\quad d=-P\g f(\bx),\quad
  u=(A_1A_1\T)^{-1}A_1\g f(\bx).
 \]}
+% 练习题中的各级题号与解答标签
+\newcommand{\pahead}[1]{\par\needspace{8.8\baselineskip}\secsol{#1}\par\nobreak}
+\newcommand{\patext}[1]{%
+ \par\nobreak\noindent\key{【思路】}#1%
+ \par\nobreak\noindent\key{【详解】}\ignorespaces}
+\newcommand{\pamain}[2]{\par\needspace{6.6\baselineskip}\secsol{#1}\patext{#2}}
+\newcommand{\pasub}[2]{\par\needspace{5.8\baselineskip}\addvspace{6pt}\noindent\bfh{（#1）}\patext{#2}}
 \begin{document}
 \everydisplay\expandafter{\the\everydisplay\displayindent=0pt\displaywidth=\linewidth\relax}
 \input{assembled}

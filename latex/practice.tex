@@ -1,0 +1,189 @@
+\clearpage\pdfbookmark[0]{练习题}{practice}
+\beginpaper{q}{pr}{练习题}{练习题}{试题}
+\beginorig
+\orig{一、}设 $D$ 为 $n$ 维欧氏空间中的凸集，证明：函数 $f(x)$ 在 $D$ 上是凸函数当且仅当对任意的 $x,y\in D$（$x\ne y$），函数 $\varphi(a)=f(ax+(1-a)y)$ 是 $0\le a\le1$ 的凸函数。
+\orig{二、}考虑下列约束问题：
+\[\begin{aligned}
+\min\quad &f(x)=x_1x_2\\
+s.t.\quad &c(x)=x_1^2+x_2^2-R^2=0
+\end{aligned}\]
+\ii{1}当 $R=1$ 时，求出问题的局部最优解及最优值 $f^*$。
+\ii{2}如何调整 $R$，使该问题的目标函数最优值小于 $f^*$。
+\orig{三、}设线性规划问题
+\[\begin{aligned}\max\quad &cx\\ s.t.\quad&Ax\le b\\&x\ge0\end{aligned}\]
+已知其初始单纯形表及最优单纯形表。
+\ii{1}请填写最优表中空白处的数字并求出 $b_1,b_2,b_3$ 的值；
+\ii{2}写出原问题及其对偶规划并用互补松弛条件求出对偶问题的最优解；
+\ii{3}当 $b$ 变为 $b+\lambda b^*$，其中 $b^*=[1\;\;{-1}\;\;0]\T$，问 $\lambda$ 在什么范围内变化时，原最优性不变？
+\ii{4}目标函数中 $x_2$ 的系数 $c_2$ 从 $-1$ 变为 $-2$，原最优性是否改变？
+\par 原问题化为标准型（极小化问题）后，初始表为：
+\[\setlength{\arraycolsep}{11pt}\begin{array}{c rrrrrr c}\toprule
+&x_1&x_2&x_3&x_4&x_5&x_6&\\\midrule
+x_4&3&1&1&1&0&0&b_1\\
+x_5&1&-1&2&0&1&0&b_2\\
+x_6&1&1&-1&0&0&1&b_3\\\midrule
+&2&-1&1&0&0&0&0\\\bottomrule\end{array}\]
+其中 $c_B=(0,0,0)$
+\par\needspace{9\baselineskip}最优表为：
+\[\setlength{\arraycolsep}{8pt}\renewcommand{\arraystretch}{1.38}
+\begin{array}{c ccccccc}\toprule
+&x_1&x_2&x_3&x_4&x_5&x_6&\\\midrule
+x_4&\cellgap&\cellgap&\cellgap&\cellgap&-1&-2&10\\
+x_1&\cellgap&\cellgap&\cellgap&\cellgap&\frac12&\frac12&15\\
+x_2&\cellgap&\cellgap&\cellgap&\cellgap&-\frac12&\frac12&5\\\midrule
+&\cellgap&\cellgap&\cellgap&\cellgap&\cellgap&\cellgap&\cellgap\\\bottomrule
+\end{array}\]
+\newpage
+\orig{四、}给定非线性规划问题：
+\[\begin{aligned}
+\min\quad &c\T x\\s.t.\quad &Ax=0\\&x\T x\le\gamma^2
+\end{aligned}\]
+其中 $A$ 为 $m\times n$ 矩阵（$m<n$），$A$ 的秩为 $m$，$c\in\R^n$ 且 $c\ne0$，$\gamma$ 是一个正数。
+\ii{1}试求问题的最优解及目标函数最优值。
+\ii{2}写出该问题的对偶问题（集约束为整个空间并假设对应不等式约束的乘子向量非零）。
+\orig{五、}考虑下列约束问题：
+\[\begin{aligned}\min\quad &f(x)\\s.t.\quad &Ax=b\\&x\ge0\end{aligned}\]
+\[\text{令}\quad A=(B,N),\qquad x=\m{x_B\\x_N},\]
+其中，$B$ 是 $m\times m$ 阶可逆矩阵，$x$ 是问题的一个可行解，$x_B$ 和 $x_N$ 分别是由基变量和非基变量构成的向量，则
+\[x_B=B^{-1}b-B^{-1}Nx_N.\]
+带入原问题的目标函数，得到仅以 $x_N$ 为自变量的函数 $F(x_N)=f(x_B(x_N),x_N)$。令
+\[r(x_N)=\g F(x_N)=\g_{x_N} f(x_B(x_N),x_N)-(B^{-1}N)\T\g_{x_B} f(x_B(x_N),x_N).\]
+\[\text{定义}\quad d=\begin{bmatrix}d_B\\d_N\end{bmatrix},\qquad\text{其中}\quad d_{N_j}=\begin{cases}
+-r_{N_j},&\text{如果 }x_{N_j}>0\text{ 或 }r_{N_j}\le0\\
+0,&\text{其它}
+\end{cases}
+\quad d_B=-B^{-1}Nd_N,\]
+假设 $x_B>0$。
+\par 证明：
+\ii{1}若 $d\ne0$，则 $d$ 为 $x$ 处的下降可行方向；
+\ii{2}$d=0$ 的充分必要条件是 $x$ 为约束问题的 KKT 点。
+\endgroup
+\finish
+\beginpaper{s}{pr}{练习题}{练习题}{参考解答}
+\begingroup
+\pamain{一}{把线段参数的凸组合映回原空间，反过来取参数区间的两个端点。}
+记 $z(a)=ax+(1-a)y$。由 $D$ 的凸性，$z([0,1])\subseteq D$。若 $f$ 凸，对任意 $s,t,\theta\in[0,1]$，由 $z$ 的仿射性，
+\[\begin{aligned}
+\varphi(\theta s+(1-\theta)t)
+ &=f\bigl(\theta z(s)+(1-\theta)z(t)\bigr)\\
+ &\le\theta f(z(s))+(1-\theta)f(z(t))
+ =\theta\varphi(s)+(1-\theta)\varphi(t).
+\end{aligned}\]
+所以 $\varphi$ 在 $[0,1]$ 上凸。反之，任取不同的 $x,y\in D$，由相应 $\varphi$ 的凸性，
+\[f(ax+(1-a)y)=\varphi(a\cdot1+(1-a)\cdot0)
+ \le a\varphi(1)+(1-a)\varphi(0)=af(x)+(1-a)f(y).\]
+当 $x=y$ 时两边恒等，故 $f$ 在 $D$ 上凸。
+\pahead{二}
+\pasub{1}{用圆的参数方程把目标化为正弦函数，确定所有局部极小点。}
+写 $x_1=\cos\theta,\ x_2=\sin\theta$，则
+\[\phi(\theta)=\frac12\sin2\theta,\qquad
+  \phi'(\theta)=\cos2\theta,\qquad \phi''(\theta)=-2\sin2\theta.\]
+每个局部极小点都对应驻点，故 $\sin2\theta=\pm1$。当 $\sin2\theta=1$ 时二阶导数为负，对应极大点；当 $\sin2\theta=-1$ 时二阶导数为正，对应极小点。此时 $x_1+x_2=0$，解得
+\[x^*=\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)\T
+\quad\text{或}\quad \left(-\frac1{\sqrt2},\frac1{\sqrt2}\right)\T,\qquad f^*=-\frac12.\]
+这两点也是全部全局极小点。
+\pasub{2}{把半径带入目标的最小值表达式。}
+对任意可行点，
+\[2x_1x_2=(x_1+x_2)^2-R^2\ge-R^2.\]
+直线 $x_1=-x_2$ 与圆的交点恰能取等。记新最优值为 $v(R)$，则
+\[v(R)=-\frac{R^2}{2}<f^*=-\frac12\quad\Longleftrightarrow\quad |R|>1.\]
+按 $R$ 为半径的约定，所求范围为 $R>1$。
+\newpage
+\pahead{三}
+\pasub{1}{按基变量的行序构造基矩阵，用基逆补齐各列，再按初始表的约定求检验数。}
+将原目标取负后，标准型成本行为 $\tilde c=(-2,1,-1,0,0,0)$。按 $x_4,x_1,x_2$ 排列基列，得
+\[B=\m{1&3&1\\0&1&-1\\0&1&1},\qquad
+ B^{-1}=\m{1&-1&-2\\0&\frac12&\frac12\\0&-\frac12&\frac12}.\]
+由 $B^{-1}b=(10,15,5)\T$ 可得
+\[b=B\m{10\\15\\5}=\m{10+45+5\\15-5\\15+5}=\m{60\\10\\20}.\]
+基列变为单位列，$x_5,x_6$ 两列取自 $B^{-1}$，$\bar a_3=B^{-1}(1,2,-1)\T=(1,\frac12,-\frac32)\T$。
+\par 取 $\tilde c_B=(0,-2,1)$，按 $\sigma_j=\tilde c_B\bar a_j-\tilde c_j$ 计算，得到
+\[\begin{aligned}
+\sigma_3&=-2\cdot\frac12-\frac32+1=-\frac32,\\
+\sigma_5&=-2\cdot\frac12-\frac12=-\frac32,\qquad
+\sigma_6=-2\cdot\frac12+\frac12=-\frac12.
+\end{aligned}\]
+基变量的检验数为零，右下角为 $-2\cdot15+5=-25$。完整的最优表为
+\[\setlength{\arraycolsep}{9pt}\renewcommand{\arraystretch}{1.24}
+\begin{array}{c rrrrrr r}\toprule
+&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_4&0&0&1&1&-1&-2&10\\
+x_1&1&0&\frac12&0&\frac12&\frac12&15\\
+x_2&0&1&-\frac32&0&-\frac12&\frac12&5\\\midrule
+\sigma&0&0&-\frac32&0&-\frac32&-\frac12&-25\\\bottomrule
+\end{array}\]
+\pasub{2}{还原最大化目标，由互补松弛确定零乘子和取等的对偶约束。}
+将目标还原为最大化，原问题及其对偶分别为
+\[\begin{aligned}
+\max\quad&2x_1-x_2+x_3\\
+s.t.\quad&3x_1+x_2+x_3\le60\\
+&x_1-x_2+2x_3\le10\\
+&x_1+x_2-x_3\le20\\
+&x_1,x_2,x_3\ge0
+\end{aligned}\qquad\qquad
+\begin{aligned}
+\min\quad&60y_1+10y_2+20y_3\\
+s.t.\quad&3y_1+y_2+y_3\ge2\\
+&y_1-y_2+y_3\ge-1\\
+&y_1+2y_2-y_3\ge1\\
+&y_1,y_2,y_3\ge0.
+\end{aligned}\]
+由 $x_4=10>0$ 得 $y_1=0$。因 $x^*=(15,5,0)\T$ 的前两项为正，故 $y_2+y_3=2$、$-y_2+y_3=-1$。解得 $y^*=(0,\frac32,\frac12)\T$，满足非负性，第三行左端为 $\frac52\ge1$。由互补松弛知其最优，最优值为 $25$。
+\newpage
+\pasub{3}{仅右端变动时检验数不变，原基保持最优只需基变量仍非负。}
+新基值为
+\[B^{-1}(b+\lambda b^*)=\m{10\\15\\5}+\lambda\m{2\\-\frac12\\\frac12}
+=\m{10+2\lambda\\15-\frac{\lambda}{2}\\5+\frac{\lambda}{2}}.\]
+三行非负分别要求 $\lambda\ge-5$、$\lambda\le30$、$\lambda\ge-10$。故原基保持最优的范围为 $[-5,30]$。
+\pasub{4}{只改基变量的成本，用新成本行重算三个非基检验数。}
+对极小化表，新基成本行为 $(0,-2,2)$。故
+\[\sigma_3'=-1-3+1=-3,\qquad \sigma_5'=-1-1=-2,\qquad \sigma_6'=-1+1=0.\]
+检验数仍全非正，原解仍最优，新最大值为 $2\cdot15-2\cdot5=20$。此时增加 $x_6=t$，保持 $x_3=x_5=0$，则 $x_4=10+2t$、$x_1=15-\frac t2$、$x_2=5-\frac t2$。当 $0\le t\le10$ 时可行且目标不变，故最优解不再唯一。
+\pahead{四}
+\pasub{1}{将 $c$ 投影到 $A$ 的零空间，只有这个分量影响可行点的目标值。}
+因 $A$ 行满秩，$AA\T$ 可逆。令 $P=I-A\T(AA\T)^{-1}A$，$p=Pc$。有 $Ap=0$，且 $c-p$ 属于 $A\T$ 的列空间。对任一可行点，$(c-p)\T x=0$，于是
+\[c\T x=p\T x\ge-\nn p\,\nn x\ge-\gamma\nn p.\]
+若 $p\ne0$，取等须 $x$ 与 $p$ 反向且 $\nn x=\gamma$。因 $Ap=0$，这样的点可行，故
+\[x^*=-\frac{\gamma}{\nn p}p,\qquad f^*=-\gamma\nn p.\]
+若 $p=0$，所有可行点的目标值均为零，都是最优解。
+\pasub{2}{对等式和球约束分别引入乘子，在全空间上对 $x$ 配方取下确界。}
+设 $v\in\R^m$，球约束的乘子 $u>0$。令 $h=c+A\T v$，则
+\[\begin{aligned}
+ L(x,v,u)&=c\T x+v\T Ax+u(x\T x-\gamma^2)\\
+ &=u\left\|x+\frac{h}{2u}\right\|^2-\frac{\nn h^2}{4u}-u\gamma^2.
+\end{aligned}\]
+令 $x=-\frac{h}{2u}$ 即得下确界。按题设，对偶问题为
+\[\begin{aligned}
+\sup\quad&{-}\frac{\nn{c+A\T v}^2}{4u}-u\gamma^2\\
+s.t.\quad&v\in\R^m\\ &u>0.
+\end{aligned}\]
+若 $Pc=0$，可取 $v$ 使 $h=0$，此时上确界 $0$ 只能由 $u\downarrow0$ 逼近。
+\newpage
+\pahead{五}
+\pasub{1}{先核对线性等式和各个零分量，再把方向导数写成既约梯度与非基方向的内积。}
+由 $d_B=-B^{-1}Nd_N$ 得
+\[Ad=Bd_B+Nd_N=-BB^{-1}Nd_N+Nd_N=0,\]
+故对任意 $t$ 均有 $A(x+td)=Ax+tAd=b$。
+\par 由 $x_B>0$ 知零分量只能是非基变量。若 $x_{N_j}=0$，按定义有
+\[d_{N_j}=\max\{-r_{N_j},0\}\ge0,\qquad x_{N_j}+td_{N_j}\ge0\quad(t\ge0).\]
+对所有满足 $x_i>0$ 的分量，由连续性，充分小的正步长仍使 $x_i+td_i>0$。因分量数有限，可取统一的步长上界，故 $d$ 是可行方向。
+\par 由 $d\ne0$ 知 $d_N\ne0$。每一非基方向分量或者为零，或者满足 $d_{N_j}=-r_{N_j}$，所以
+\[\begin{aligned}
+\g f(x)\T d
+ &=\g_{x_B} f(x)\T d_B+\g_{x_N}f(x)\T d_N\\
+ &=\bigl(\g_{x_N} f(x)-(B^{-1}N)\T\g_{x_B}f(x)\bigr)\T d_N\\
+ &=r\T d_N=-\nn{d_N}^2<0.
+\end{aligned}\]
+因 $f(x+td)-f(x)=t\g f(x)\T d+o(t)$，小步可行且严格下降。
+\pasub{2}{消去等式乘子，证明非基变量的乘子恰为既约梯度。}
+记 $g_B=\g_{x_B}f(x)$、$g_N=\g_{x_N}f(x)$，取 $L=f-v\T(Ax-b)-\mu\T x$。因 $x$ 已可行，KKT 条件为
+\[g_B=B\T v+\mu_B,\qquad g_N=N\T v+\mu_N,\qquad
+\mu\ge0,\quad x_i\mu_i=0\quad(\forall i).\]
+若 $x$ 是 KKT 点，由 $x_B>0$ 和互补松弛知 $\mu_B=0$。从第一个驻点方程解出 $v=B^{-T}g_B$，代入第二个方程，得
+\[\mu_N=g_N-N\T v=g_N-N\T B^{-T}g_B=r(x_N).\]
+于是 $r\ge0$，且 $x_{N_j}>0$ 时 $r_{N_j}=0$。按分量定义得 $d_N=0$，进而 $d_B=0$。
+\par 反之，若 $d=0$，则不能有 $r_{N_j}<0$，否则 $d_{N_j}>0$。而在 $x_{N_j}>0$ 的位置必有 $r_{N_j}=0$。故可取
+\[v=B^{-T}g_B,\qquad \mu_B=0,\qquad \mu_N=r(x_N).\]
+此时 $\mu\ge0$，各分量满足 $x_i\mu_i=0$。由 $r$ 的定义，两式都满足驻点条件，故可行点 $x$ 是 KKT 点。
+\par\endgroup
+\finish
