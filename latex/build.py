@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 SRC = Path(__file__).resolve().parent
-BOOK = "最优化复习资料 2026.pdf"
+BOOK = "历年考题及解答合订本.pdf"
 SECTION = re.compile(
     r"^\\beginpaper\{([qs])\}\{(\w+)\}\{([^{}]+)\}\{([^{}]+)\}\{([^{}]+)\}"
     r".*?^\\finish\b", re.M | re.S
