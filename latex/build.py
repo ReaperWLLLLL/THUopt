@@ -66,6 +66,8 @@ def main():
         kind, _, year, edition, title = part.groups()
         question = kind == "q"
         folder, label = ("原卷", "试题") if question else ("解答", "解答")
+        if question and edition == "回忆版":
+            label += "（回忆版）"
         name = year.replace("–", "-") + "-" + label + ".pdf"
         path = args.output / folder / name
         if path in tasks:
