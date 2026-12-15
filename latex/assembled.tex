@@ -1,0 +1,3064 @@
+\thispagestyle{empty}\here{toc}\pdfbookmark[0]{最优化复习资料 2026}{all}
+\begingroup
+\vspace*{5mm}
+{\sffamily\fontsize{18}{24}\selectfont 最优化复习资料\enspace 2026\hfill{\fontsize{11.5}{16}\selectfont 目\quad 录}}\par
+\vspace{9mm}
+\setlength{\tabcolsep}{0pt}
+\newcommand{\recall}{{\normalfont\fontsize{8.5}{11}\selectfont （回忆）}}
+\linespread{1}\fontsize{12}{16}\selectfont
+\renewcommand{\arraystretch}{2.35}
+\begin{tabular}{@{}p{.448\linewidth}>{\centering\arraybackslash}p{.276\linewidth}>{\centering\arraybackslash}p{.276\linewidth}@{}}
+\toprule[.65pt]
+\bfh{学年}&\bfh{试题页码}&\bfh{解答页码}\\\midrule[.4pt]
+\hyperref[q22]{2022–2023} & \pgjump{q22} & \pgjump{s22} \\ 
+\hyperref[q21]{2021–2022\recall} & \pgjump{q21} & \pgjump{s21} \\ 
+\hyperref[q20]{2020–2021} & \pgjump{q20} & \pgjump{s20} \\ 
+\hyperref[q18]{2018–2019\recall} & \pgjump{q18} & \pgjump{s18} \\ 
+\hyperref[q14]{2014–2015\recall} & \pgjump{q14} & \pgjump{s14} \\ 
+\hyperref[q13]{2013–2014\recall} & \pgjump{q13} & \pgjump{s13} \\ 
+\hyperref[q12]{2012–2013\recall} & \pgjump{q12} & \pgjump{s12} \\ 
+\hyperref[q11]{2011–2012\recall} & \pgjump{q11} & \pgjump{s11} \\ 
+\hyperref[q10]{2010–2011\recall} & \pgjump{q10} & \pgjump{s10} \\ 
+\hyperref[q08]{2008–2009\recall} & \pgjump{q08} & \pgjump{s08} \\ 
+\hyperref[q05]{2004–2005\recall} & \pgjump{q05} & \pgjump{s05} \\ 
+\hyperref[q04]{2003–2004\recall} & \pgjump{q04} & \pgjump{s04} \\ 
+\hyperref[q02]{2002–2003\recall} & \pgjump{q02} & \pgjump{s02} \\ 
+\hyperref[qex]{零散真题补充} & \pgjump{qex} & \pgjump{sex} \\ 
+\bottomrule[.65pt]
+\end{tabular}\par
+\endgroup
+\clearpage\pdfbookmark[0]{2022–2023 原卷}{year22}
+\beginpaper{q}{22}{2022–2023}{原卷}{期末试题}
+\beginorig
+\setlength{\parskip}{5pt}\setlength{\jot}{4pt}\orig{一、}\bfh{填空题：}下面有陈述和填空两类题。对于陈述题，若正确，则在后面的括号内打$\surd$，若不正确，则打$\times$。对于填空题，则将答案填在横线处。（44 分）
+\itm{1}若 $x$ 是某线性规划问题的最优解，则 $x$ 必为该线性规划问题可行域的某一个极点。\tf
+\itm{2}$f(x)=x_1^2-4x_1x_2+x_2^2-x_1-x_2$为$R^2$上的凸函数。\tf
+\itm{3}已知非线性规划问题
+\[
+\begin{aligned}
+ \min\quad& f(x)=x_1^2+x_2^2-x_1x_2-2x_1-3x_2\\
+ s.t.\quad& {-}x_1-x_2\ge -2\\
+ & {-}x_1-5x_2\ge -5\\
+ & x_1,x_2\ge0
+\end{aligned}
+\]
+则在点$(0,1)^T$处起作用的约束有\blank[11]；\follow 在点$(0,1)^T$处的一个下降方向为\blank[5]；在点$(0,1)^T$处的一个可行方向为\blank[5]。
+\itm{4}函数$f(x)=-2x_1^2-2x_2^2-2x_1x_2+4x_1+6x_2$在点$(1,1)^T$处的最速下降方向为\blank[5]；\hfil\break
+牛顿方向为\blank[5]，该牛顿方向\blank[3]（填“是”或“不是”）在点$(1,1)^T$处的下降方向；
+\follow 若从点$x^{(1)}=(0,0)^T$出发，沿方向$d^{(1)}=(-1,1)^T$进行精确一维搜索，\hfil\break 得到点$x^{(2)}=x^{(1)}+\lambda_1d^{(1)}$，则\nobreak\hspace{.25em}\mbox{$\lambda_1=$\blank[6]}。
+\itm{5}给定线性规划：
+\[
+\begin{aligned}
+ \min\quad &2x_1-x_2\\
+ s.t.\quad &x_1+x_3+x_4=7\\
+ &{-}2x_1+x_2+3x_4=1\\
+ &x_1,x_2,x_3,x_4\ge0
+\end{aligned}
+\]
+则$(x_1,x_2,x_3,x_4)^T=(4,0,0,3)^T$是一个基本可行解，但不是最优解。\tf
+\follow $(x_1,x_2,x_3,x_4)^T=\left(-\tfrac12,0,\tfrac{15}2,0\right)^T$是一个对偶可行的基本解。\tf
+\newpage\setlength{\parskip}{4pt}\setlength{\jot}{3.2pt}
+\orig{二、}（16 分）下面的单纯形表是某个线性规划问题的最优表，其中$x_4,x_5$是松弛变量，所有约束的类型均为“$\le$”。
+\[
+\setlength{\arraycolsep}{12pt}\renewcommand{\arraystretch}{1.18}
+\begin{array}{c rrrrr r}\toprule
+ &x_1&x_2&x_3&x_4&x_5&\\\midrule
+ x_3&0&\frac12&1&\frac12&0&\frac52\\
+ x_1&1&-\frac12&0&-\frac16&\frac13&\frac52\\\midrule
+ &0&-4&0&-4&-2&-40\\\bottomrule
+\end{array}
+\]
+\ii{1}写出原问题；（5 分）
+\ii{2}写出原问题的对偶问题并用互补松弛原理求出对偶问题的最优解；（5 分）
+\ii{3}原问题中，若$b_2$变为$b_2'=1$，则原最优基是否发生了变化？\hfil\break 如果发生变化，求出新的最优解。\mbox{（6 分）}
+\orig{三、}（10 分）用 KKT 条件求解下列约束问题：
+\[
+\begin{aligned}
+ \min\quad &x_1^2-x_2+3x_3\\
+ s.t.\quad &x_1+x_2+x_3\ge0\\
+ &x_1^2+2x_2-x_3=0
+\end{aligned}
+\]
+\orig{四、}（10 分）考虑以下的非线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &f(x)\\
+ s.t.\quad &Ax=b
+\end{aligned}
+\]
+其中$f(x)$是连续可微函数，$A$为$m\times n\,(m<n)$阶矩阵，且$r(A)=m$。设$\bar x$是该问题的可行解，$H$为$n\times n$阶正定对称矩阵，令$d=-P\nabla f(\bar x)$，其中
+\[
+ P=H-HA^T\left(AHA^T\right)^{-1}AH
+\]
+证明：
+\ii{1}当$P\nabla f(\bar x)=0$时，$\bar x$是原问题的 KKT 点；
+\ii{2}当$P\nabla f(\bar x)\ne0$时，$d=-P\nabla f(\bar x)$为下降可行方向。
+\orig{五、}（10 分）设$x_0$是$Ax=b,x\ge0$的一个基本可行解，证明：存在一个向量 $c$，使$x_0$是下述线性规划问题的唯一最优解：$\min\{cx\mid Ax=b,x\ge0\}$。
+\orig{六、}（10 分）设有非线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &f_1(x_1)+f_2(x_2)+\cdots+f_n(x_n)\\
+ s.t.\quad &x_1+x_2+\cdots+x_n=1\\
+ &x_j\ge0,\ j=1,2,\ldots,n
+\end{aligned}
+\]
+其中$f_j(x_j)$为可微函数。证明，若可行解$\bar x=(\bar x_1,\bar x_2,\ldots,\bar x_n)^T$是局部最优解，则存在数$\bar v$，使得：\hfil\break 当$\bar x_j>0$时，$f'_j(\bar x_j)=\bar v$；当$\bar x_j=0$时，$f'_j(\bar x_j)\ge\bar v$。
+\endgroup
+\finish
+\beginpaper{s}{22}{2022–2023}{原卷}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空题}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}让目标函数在整条线段上取同一值，再考察线段的中点。\par\nobreak\noindent\key{【详解】}错。例如在 $0\le t\le1$ 上最小化常数 $0$。$t=\tfrac{1}{2}$ 最优，却是两个端点的中点。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}找一个使海森矩阵的二次型为负的方向。\par\nobreak\noindent\key{【详解】}错。取 $d=(1,1)\T$，由海森矩阵可得
+\[
+ \g^2 f=\m{2&-4\\-4&2},\qquad d\T \g^2 f\,d=-4<0 .
+\]
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}先代入约束找等号，再分别检验方向导数和可行性。\par\nobreak\noindent\key{【详解】}活动约束为 $x_1+5x_2=5$ 与 $x_1=0$。
+\par 梯度为 $(-3,-1)\T$，故 $(1,0)\T$ 是下降方向，$(0,-1)\T$ 是可行方向。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}负梯度直接给出最速下降方向。牛顿方向要解线性方程，精确搜索则需判断驻点类型。\par\nobreak\noindent\key{【详解】}在 $(1,1)\T$ 处，记最速下降方向为 $d_{\rm SD}$，牛顿方向为 $d_{\rm N}$。于是
+\[
+ g=\m{-2\\0},\quad H=\m{-4&-2\\-2&-4},\quad
+ d_{\rm SD}=-g=\m{2\\0},\quad d_{\rm N}=-H^{-1}g=\m{-\tfrac{2}{3}\\\tfrac{1}{3}}.
+\]
+$g\T d_{\rm N}=\tfrac{4}{3}>0$，所以牛顿方向不是下降方向。沿题给射线
+\[
+ \phi(\lambda)=f(-\lambda,\lambda)=-2\lambda^2+2\lambda
+ =\tfrac12-2(\lambda-\tfrac12)^2 .
+\]
+极小化时无有限最优步长。当 $\lambda\to+\infty$ 时 $\phi\to-\infty$。唯一驻点 $\tfrac{1}{2}$ 给出最大值。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}先按非零分量选基，再分别检验原可行性和对偶可行性。\par\nobreak\noindent\key{【详解】}对、对。第 1、4 列构成可逆基，有
+\[
+ B=\m{1&1\\-2&3},\qquad x_B=(4,3)\T,\qquad 2x_1-x_2=8 .
+\]
+可行点 $(0,1,7,0)\T$ 的目标值为 $-1$，故所给基本可行解不最优。
+\par 第二个向量以第 1、3 列为基。由 $B\T y=c_B$ 得 $y=(0,-1)\T$，故 $A\T y=(2,-1,0,-3)\T\le c$。
+\par 该基本解虽有负分量，但对应的基对偶可行。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}松弛列记录了全部行变换，可从中读出 $B^{-1}$。恢复原问题后，用正变量确定对偶紧约束，再用对偶单纯形法处理右端的变化。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}先由最优表恢复原始系数。
+基的顺序为 $(x_3,x_1)$。松弛列原为单位阵，故
+\[
+ B^{-1}=\m{\tfrac{1}{2}&0\\-\tfrac{1}{6}&\tfrac{1}{3}},\qquad B=\m{2&0\\1&3},
+ \qquad b=B\m{\tfrac{5}{2}\\\tfrac{5}{2}}=\m{5\\10}.
+\]
+用 $B$ 左乘表中前三列，得到原约束的系数矩阵
+\[
+ A=\m{2&0\\1&3}\m{0&\tfrac12&1\\1&-\tfrac12&0}
+  =\m{0&1&2\\3&-1&1}.
+\]
+表底按极小化问题记作 $\sigma_j=c_B\T B^{-1}a_j-c_j$，末列为 $c_B\T B^{-1}b$。即检验数为 $z_j-c_j$，从松弛列读出 $y\T=(-4,-2)$。对前三列计算 $c_j=y\T a_j-\sigma_j$，有
+\[
+c_1=3(-2)-0=-6,\quad c_2=-4+2-(-4)=2,\quad c_3=2(-4)-2-0=-10 .
+\]
+故原问题为
+\[
+\begin{aligned}
+ \min\quad &{-}6x_1+2x_2-10x_3\\
+ s.t.\quad &x_2+2x_3\le5\\
+ &3x_1-x_2+x_3\le10\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\si{（2）}原问题为极小化，两个约束均为 $\le$ 型。对偶为
+\[
+\begin{aligned}
+ \max\quad &5y_1+10y_2\\
+ s.t.\quad &3y_2\le-6\\
+ &y_1-y_2\le2\\
+ &2y_1+y_2\le-10\\
+ &y_1,y_2\le0
+\end{aligned}
+\]
+由 $x_1=x_3=\tfrac{5}{2}>0$ 知第一、三条对偶约束取等。先由 $3y_2=-6$ 得 $y_2=-2$，再由 $2y_1+y_2=-10$ 得 $y_1=-4$。第二条左端为 $-2\le2$，且两个乘子均非正，故 $y^*=(-4,-2)\T$，两侧最优值均为 $-40$。
+
+\par\needspace{3.3\baselineskip}\si{（3）}只改变右端时，$B^{-1}A$ 及检验数均不变，而基本解变为
+\[B^{-1}b'=\m{\tfrac12&0\\-\tfrac16&\tfrac13}\m{5\\1}=\m{\tfrac52\\-\tfrac12}.\]
+所以原基失去可行性。保留上述非正检验数，用对偶单纯形法恢复可行性。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&-10&0&\frac{1}{2}&1&\frac{1}{2}&0&\frac{5}{2}\\
+x_1&-6&1&\ans{-\frac{1}{2}}&0&-\frac{1}{6}&\frac{1}{3}&-\frac{1}{2}\\\midrule
+\sigma&&0&-4&0&-4&-2&-22\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_1$ 行的负右端 $-\frac{1}{2}$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_2\colon\ (-4) \div \left(-\frac{1}{2}\right)=8,\qquad x_4\colon\ (-4) \div \left(-\frac{1}{6}\right)=24.
+\]
+故 $x_2$ 入基，主元为 $-\frac{1}{2}$。依次作行变换
+\[
+ R_{2}\gets -2R_{2},\qquad R_{1}\gets R_{1}-\frac{1}{2}R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&-10&1&0&1&\frac{1}{3}&\frac{1}{3}&2\\
+x_2&2&-2&1&0&\frac{1}{3}&-\frac{2}{3}&1\\\midrule
+\sigma&&-8&0&0&-\frac{8}{3}&-\frac{14}{3}&-18\\\bottomrule
+\end{array}
+\]\endgroup\par
+基变量均非负，检验数均非正，故新基为 $(x_3,x_2)$。置其余变量为零，得到 $x^*=(0,1,2)\T$，最优值为 $-18$。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}先用关于 $x_2,x_3$ 的两个驻点方程确定乘子，再由互补条件决定不等式是否取等。最后消去等式变量，给出全局下界。\par\nobreak\noindent\key{【详解】}%
+令 $h=x_1^2+2x_2-x_3$，$g=x_1+x_2+x_3$。等式梯度的后两项为 $(2,-1)$，与不等式梯度的后两项 $(1,1)$ 不成比例，故活动约束梯度线性无关。取 $u\ge0$，$v$ 自由，写成
+\[L=x_1^2-x_2+3x_3-ug-vh.\]
+分别对三个变量求偏导，连同可行性、互补松弛条件得到
+\[\begin{aligned}
+ L_{x_1}&=2(1-v)x_1-u=0,&L_{x_2}&=-1-u-2v=0,\\
+ L_{x_3}&=3-u+v=0,&h&=0,\quad g\ge0,\quad ug=0 .
+\end{aligned}\]
+由 $u=3+v=-1-2v$ 得 $v=-\tfrac43$，$u=\tfrac53>0$。于是 $g=0$，第一式给出 $x_1=\tfrac5{14}$。再代入两个等式，
+\[x_3=x_1^2+2x_2,\qquad 3x_2=-x_1-x_1^2=-\frac{95}{196},\qquad x_3=-x_1-x_2.\]
+因此唯一的 KKT 点为 $x^*=(\tfrac5{14},-\tfrac{95}{588},-\tfrac{115}{588})\T$。
+\par 对任意可行点，消去 $x_3$ 后有 $3x_2\ge-x_1-x_1^2$，从而
+\[f=4x_1^2+5x_2\ge\frac{7x_1^2-5x_1}{3}
+ =\frac73\left(x_1-\frac5{14}\right)^2-\frac{25}{84}.\]
+两步取等要求 $g=0$ 且 $x_1=\tfrac5{14}$，这唯一确定了上述可行点。因此它是唯一全局最优解，最小值为 $-\tfrac{25}{84}$。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}利用 $AP=0$ 保证方向可行，再把梯度拆成约束法向分量和 $H^{-1}Pg$，用正定性判断方向导数。\par\nobreak\noindent\key{【详解】}%
+写 $g=\g f(\bx)$，$M=AHA\T$。对 $z\ne0$，行满秩给出 $A\T z\ne0$，故 
+\[
+ z\T Mz=(A\T z)\T H(A\T z)>0,
+\]
+即 $M$ 可逆。
+\par 取 $w=M^{-1}AHg$，则
+\[
+ Pg=H(g-A\T w),\qquad AP=AH-MM^{-1}AH=0.
+\]
+\si{（1）}若 $Pg=0$，由 $H$ 可逆得 $g=A\T w$。又 $A\bx=b$，故 $\bx,w$ 满足 KKT 条件。
+\si{（2）}若 $Pg\ne0$，则 $d=-Pg\ne0$ 且 $Ad=0$，所以 $A(\bx+td)=b$。由 $g=A\T w+H^{-1}Pg$ 得
+\[
+ g\T d=w\T Ad+(Pg)\T H^{-1}d=-(Pg)\T H^{-1}(Pg)<0 .
+\]
+由可微性，充分小的正步长使目标严格下降，故 $d$ 为下降可行方向。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}给非基变量赋正成本，给基变量赋零成本。最小值为零时非基变量必须全为零，再由基矩阵可逆确定其余分量。\par\nobreak\noindent\key{【详解】}%
+删去冗余行，按 $x_0$ 的可行基写 $A=(B,N)$，则 $x_0=(B^{-1}b,0)$。取 $c=(0,\mathbf1\T)$，对任意可行点 $x$ 有
+\[
+ cx=\sum_{j\in N}x_j\ge0=cx_0.
+\]
+等号成立时 $x_N=0$，由 $Ax=b$ 得 $x_B=B^{-1}b$。因此 $x=x_0$，唯一性得证。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}从正分量中取出少量分配给另一分量，比较沿这条可行线段的单侧导数。两个正分量间可以双向转移。\par\nobreak\noindent\key{【详解】}%
+因 $\sum_j\bar x_j=1$，可取 $i$ 使 $\bar x_i>0$。任取 $j\ne i$，线段 $x(t)=\bx+t(e_j-e_i)$ 在 $0\le t\le\bar x_i$ 上可行。由局部最优性可得
+\[
+ 0\le\left.\frac{\mathrm d}{\mathrm dt}f(x(t))\right|_{0+}
+ =f'_j(\bar x_j)-f'_i(\bar x_i).
+\]
+若 $\bar x_j>0$，交换 $i,j$ 得反向不等式，故两导数相等。取 $\bar v=f'_i(\bar x_i)$ 即得结论。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2021–2022 回忆版}{year21}
+\beginpaper{q}{21}{2021–2022}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}（每空 3 分）
+\itm{1}写出下列线性规划的对偶问题。
+\[
+\begin{aligned}
+ \max\quad &6x\\
+ s.t.\quad &x\le2\\
+ &2x\ge-1\\
+ &3x\le0\\
+ &x\text{ 无符号限制}
+\end{aligned}
+\]
+对偶问题为\blank[28]。
+\itm{2}设 $S\subseteq\R^n$。若 $S$ 不是开集，则 $S$ 是闭集。\tf
+\itm{3}非线性优化问题的拉格朗日对偶问题是凸规划。\tf
+\itm{5}设 $f_1,f_2$ 为凸函数。$\min\{f_1,f_2\}$ 为凸函数。\tf\follow $\max\{f_1,f_2\}$ 为凸函数。\tf
+\itm{6}设 $f(x)=\fneg$。在 $(1,1)\T$ 处，最速下降方向为\blank[6]，\hfil\break 牛顿方向为\blank[6]。在无约束情形下，原点处的一个可行下降方向为\blank[5]。\follow 从原点沿 $(-1,1)\T$ 作精确一维搜索，步长 $\lambda=$\blank[5]。
+\itm{7}考虑非线性规划问题
+\[
+\begin{aligned}
+ \min\quad &\tfrac12x_1^2+\tfrac12x_2^2-x_1-2x_2\\
+ s.t.\quad &x_1+x_2-1\ge0
+\end{aligned}
+\]
+取 $D$ 为正象限，对偶函数 $\theta=$\blank[11]，对偶问题为\blank[8]。
+\itm{8}已知 $c\in\R^n$ 且 $c\ne0$。问题 $\min\{c\T x\mid x\T x\le1\}$ 的最优解为\blank[7]。
+\orig{二、}给定下列线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &{-}2x_1-3x_2+5x_3\\
+ s.t.\quad &x_1+x_2+x_3=7\\
+ &2x_1+5x_2+x_3\ge10\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\ii{1}用单纯形法求原问题的最优解和最优值。
+\ii{2}右端向量由 $(7,10)\T$ 变为 $(1,-7)\T$ 时，重新求出最优解和最优值。
+\ii{3}目标系数 $c_1$ 在什么范围内改变时，原问题的最优基不变？
+\newpage
+\orig{三、}求下列问题的所有 KKT 点，并判断是否为局部最优解。
+\[
+\begin{aligned}
+ \min\quad &x_1x_2\\
+ s.t.\quad &{-}2x_1+x_2+3\ge0
+\end{aligned}
+\]
+\orig{四、}用对偶原理证明下列问题无界。
+\[
+\begin{aligned}
+ \max\quad &x_1+x_2\\
+ s.t.\quad &{-}x_1+x_2+x_3\le2\\
+ &{-}2x_1+x_2-x_3\le1\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\orig{五、}\rosen
+\ii{1}若 $d=0$ 且 $u\ge0$，证明 $\bx$ 为 KKT 点。
+\ii{2}若 $d\ne0$，证明 $d$ 是下降可行方向。
+\orig{六、}（10 分）\lineconv
+\endgroup
+\finish
+\beginpaper{s}{21}{2021–2022}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}由原约束方向判断乘子符号，由自由变量确定对偶等式。\par\nobreak\noindent\key{【详解】}对三个约束分别取 $u\ge0,v\le0,w\ge0$。原变量自由，所以对偶约束为等式。对偶是
+\[
+\begin{aligned}
+ \min\quad &2u-v\\
+ s.t.\quad &u+2v+3w=6\\
+ &u,w\ge0\\
+ &v\le0
+\end{aligned}
+\]
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}找一个只包含部分边界点的区间。\par\nobreak\noindent\key{【详解】}错。区间 $[0,1)$ 既不开也不闭。左端点 $0$ 的每个开邻域都含负数，故该区间不开。区间中的序列 $1-\tfrac1n$ 收敛到区间外的 $1$，故它也不闭。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}把对偶函数写成一族仿射函数的逐点下确界。\par\nobreak\noindent\key{【详解】}对。固定 $x$ 时，$L(x,v)$ 关于乘子 $v$ 是仿射函数。记 $\theta(v)=\inf_{x\in D}L(x,v)$，对 $0\le t\le1$ 有
+\[
+\theta(tv+(1-t)w)=\inf_{x\in D}\bigl[tL(x,v)+(1-t)L(x,w)\bigr]\ge t\theta(v)+(1-t)\theta(w).
+\]
+故 $\theta$ 是凹函数。在乘子的凸可行域上最大化 $\theta$，即为凸规划。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}用两条相交直线检验最小值。最大值可从上图集判断。\par\nobreak\noindent\key{【详解】}错、对。取 $f_1(t)=t$、$f_2(t)=-t$。两者的最小值 $-|t|$ 在 $-1,1$ 处均为 $-1$，在中点为 $0>-1$，故不凸。而 $\max\{f_1,f_2\}$ 的上图集是两个凸上图集的交，故最大值函数凸。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}分别在指定两点求梯度，沿给定射线还需判断一元函数有无下界。\par\nobreak\noindent\key{【详解】}在 $(1,1)\T$ 处，$g=(-2,0)\T$。由 $d_{\rm SD}=-g$ 和 $Hd_{\rm N}=-g$ 得
+\[
+ H=\m{-4&-2\\-2&-4},\qquad d_{\rm SD}=(2,0)\T,\qquad d_{\rm N}=\left(-\frac{2}{3},\frac{1}{3}\right)\T .
+\]
+原点可取 $d=(-1,0)\T$，因为 $(4,6)d=-4$。
+\par 沿 $(-1,1)\T$ 有
+\[
+ \phi(\lambda)=-2\lambda^2+2\lambda.
+\]
+驻点 $\lambda=\tfrac{1}{2}$ 是极大点，$\phi$ 下方无界，故没有有限的极小化步长。
+\par\needspace{5.7\baselineskip}\si{（7）}\par\nobreak\noindent\key{【思路】}只松弛线性不等式，求出驻点后确认它属于正象限。\par\nobreak\noindent\key{【详解】}取乘子 $u\ge0$。在正象限内最小化拉格朗日函数
+\[
+ L=\tfrac12(x_1^2+x_2^2)-(1+u)x_1-(2+u)x_2+u .
+\]
+$L$ 关于 $x$ 严格凸，驻点 $(1+u,2+u)\T$ 位于正象限，故对偶函数及对偶问题为
+\[
+ \max_{u\ge0}\ \theta(u)=u-\tfrac12\big[(1+u)^2+(2+u)^2\big].
+\]
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}先用柯西不等式定下界，再看何时能同时取等。\par\nobreak\noindent\key{【详解】}柯西不等式给出 
+\[
+ c\T x\ge-\nn c\,\nn x\ge-\nn c.
+\]
+两步均取等须 ${x^*=-\tfrac{c}{\nn{c}}}$。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}等式约束和减去剩余变量的约束都需要构造初始基。先求人工变量之和的最小值，再恢复原目标。右端的变化看基值，目标系数的变化看检验数。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}第二行减去剩余变量 $x_4$。给两行分别加入人工变量 $a_1,a_2$，第一阶段求
+\[\begin{aligned}\min\quad &w=a_1+a_2\\
+ s.t.\quad &x_1+x_2+x_3+a_1=7\\
+ &2x_1+5x_2+x_3-x_4+a_2=10\\
+ &x_1,x_2,x_3,x_4,a_1,a_2\ge0 
+\end{aligned}\]
+以 $(a_1,a_2)$ 为基，初值 $(7,10)\T$。各表记 $\bar A=B^{-1}A$，$\bar b=B^{-1}b$，底行 $\sigma_j=c_B\T\bar a_j-c_j$，右下角为当前目标值 $c_B\T\bar b$。极小化时正检验数对应可改进的列。例如初表 $\sigma_1=1+2=3$。每次消元后按新基成本重算底行。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&a_1&a_2&\bar b\\\midrule
+a_1&1&1&1&1&0&1&0&7\\
+a_2&1&\ans{2}&5&1&-1&0&1&10\\\midrule
+\sigma&&3&6&2&-1&0&0&17\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $3$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ \frac{7}{1}=7,\qquad a_2\colon\ \frac{10}{2}=5.
+\]
+故 $a_2$ 出基，主元为 $2$。依次作行变换
+\[
+ R_{2}\gets \frac{1}{2}R_{2},\qquad R_{1}\gets R_{1}-R_{2}.
+\]\par
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&a_1&a_2&\bar b\\\midrule
+a_1&1&0&-\frac{3}{2}&\frac{1}{2}&\ans{\frac{1}{2}}&1&-\frac{1}{2}&2\\
+x_1&0&1&\frac{5}{2}&\frac{1}{2}&-\frac{1}{2}&0&\frac{1}{2}&5\\\midrule
+\sigma&&0&-\frac{3}{2}&\frac{1}{2}&\frac{1}{2}&0&-\frac{3}{2}&2\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_4$ 入基，检验数为 $\frac{1}{2}$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ 2 \div \frac{1}{2}=4.
+\]
+故 $a_1$ 出基，主元为 $\frac{1}{2}$。依次作行变换
+\[
+ R_{1}\gets 2R_{1},\qquad R_{2}\gets R_{2}+\frac{1}{2}R_{1}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&a_1&a_2&\bar b\\\midrule
+x_4&0&0&-3&1&1&2&-1&4\\
+x_1&0&1&1&1&0&1&0&7\\\midrule
+\sigma&&0&0&0&0&-1&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+$w=0$ 且人工变量都已出基。删去这两列，恢复极小化目标 $-2x_1-3x_2+5x_3$，此时基成本为 $(0,-2)\T$，故 $\sigma_2=-2-(-3)=1$。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_4&0&0&-3&1&1&4\\
+x_1&-2&1&\ans{1}&1&0&7\\\midrule
+\sigma&&0&1&-7&0&-14\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $1$。对该列正系数作最小比值检验，得到
+\[
+ x_1\colon\ \frac{7}{1}=7.
+\]
+故 $x_1$ 出基，主元为 $1$。依次作行变换
+\[
+ R_{1}\gets R_{1}+3R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_4&0&3&0&4&1&25\\
+x_2&-3&1&1&1&0&7\\\midrule
+\sigma&&-1&0&-8&0&-21\\\bottomrule
+\end{array}
+\]\endgroup\par
+此时检验数全非正。令 $x_1=x_3=0$，读得 $x_4=25$，$x_2=7$。原解为 $x^*=(0,7,0)\T$，最优值 $-21$。
+\par\needspace{3.3\baselineskip}\si{（2）}由最终基 $(x_4,x_2)$ 求
+\[B=\m{0&1\\-1&5},\qquad B^{-1}=\m{5&-1\\1&0},\qquad B^{-1}b'=\m{5&-1\\1&0}\m{1\\-7}=\m{12\\1}.\]
+右端改变不影响检验数。新基值均为正，故原基仍最优，$x^*=(0,1,0)\T$，$z^*=-3$。
+\par\needspace{3.3\baselineskip}\si{（3）}回到原右端。$x_1$ 为非基变量，改变其成本不改变 $c_B$。由终表 $x_1$ 列的第二项为 $1$，得 $\sigma_1=0\cdot3-3\cdot1-c_1=-3-c_1$。其余检验数不变，故原基保持最优当且仅当 $c_1\ge-3$。在端点 $c_1=-3$，$x_1$ 的检验数为零，允许有其他最优基。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}用互补条件区分内点与边界点。对边界点在其邻域内固定 $x_1$ 的符号，把约束代入目标作下界估计。\par\nobreak\noindent\key{【详解】}%
+约束 $h=-2x_1+x_2+3$ 的梯度为 $(-2,1)\T\ne0$，活动时满足约束规范条件。KKT 要求 $h\ge0$，并有下列条件。
+取乘子 $u\ge0$，拉格朗日函数为
+\[
+ L=x_1x_2-u(-2x_1+x_2+3).
+\]
+由驻点条件和互补松弛条件得
+\[
+ x_2=-2u,\qquad x_1=u,\qquad u(3-4u)=0 .
+\]
+若 $u=0$，原点为内点，沿 $(t,t)$ 与 $(t,-t)$ 取值异号，故不是局部极小点。
+\par 若 $u=\tfrac{3}{4}$，得 $(\tfrac{3}{4},-\tfrac{3}{2})\T$。附近 $x_1>0$，故 
+\[
+ f\ge x_1(2x_1-3)=2\left(x_1-\frac{3}{4}\right)^2-\frac{9}{8}.
+\]
+仅此点取等，为严格局部极小点。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}由原问题可行、对偶问题不可行，利用强对偶定理判定无界。\par\nobreak\noindent\key{【详解】}%
+原点可行。原问题的对偶为
+\[
+\begin{aligned}
+ \min\quad &2u+v\\
+ s.t.\quad &{-}u-2v\ge1\\
+ &u+v\ge1\\
+ &u-v\ge0\\
+ &u,v\ge0
+\end{aligned}
+\]
+第一条约束与 $u,v\ge0$ 矛盾。由强对偶定理，原问题没有有限最优值，故上方无界。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}投影为零时构造 KKT 乘子。投影非零时验证小步可行，再用投影的幂等性判断下降性。\par\nobreak\noindent\key{【详解】}%
+记 $g=\g f(\bx)$，$M=A_1A_1\T$。由行满秩，非零 $z$ 满足 $z\T Mz=\nn{A_1\T z}^2>0$，故 $M$ 可逆。由定义逐项相乘得
+\[P\T=P,\qquad A_1P=A_1-MM^{-1}A_1=0,\qquad
+ P^2=P-A_1\T M^{-1}A_1P=P.\]
+\si{（1）}若 $d=0$，则
+\[0=Pg=g-A_1\T M^{-1}A_1g=g-A_1\T u.\]
+对活动行取乘子 $u$，其余行乘子取零。由 $u\ge0$ 知乘子符号正确，上式即驻点条件。活动行余量为零，非活动行乘子为零，故逐项互补。结合 $\bx$ 可行，KKT 条件全部成立。
+\si{（2）}若 $d\ne0$，由 $A_1d=-A_1Pg=0$ 得 $A_1(\bx+td)=b_1$。因 $A_2\bx>b_2$ 且非活动约束只有有限条，由连续性，充分小的 $t>0$ 仍使 $A_2(\bx+td)>b_2$。又有
+\[g\T d=-g\T Pg=-g\T P\T Pg=-\nn{Pg}^2<0.\]
+故 $d$ 是下降可行方向。
+
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}正向把线段上两个点的凸组合写成参数的凸组合，反向只需选参数区间的两个端点。\par\nobreak\noindent\key{【详解】}%
+设 $z(t)=tx+(1-t)y$。因 $D$ 凸，$t\in[0,1]$ 时 $z(t)\in D$。
+\par \key{必要性。}若 $f$ 凸，对任意 $s,t,\theta\in[0,1]$，展开两边系数即有
+\[z(\theta s+(1-\theta)t)=\theta z(s)+(1-\theta)z(t).\]
+故
+\[\begin{aligned}\varphi(\theta s+(1-\theta)t)
+ &=f\bigl(\theta z(s)+(1-\theta)z(t)\bigr)\\
+ &\le\theta f(z(s))+(1-\theta)f(z(t))
+ =\theta\varphi(s)+(1-\theta)\varphi(t).\end{aligned}\]
+这就证明了 $\varphi$ 在 $[0,1]$ 上凸。
+\par \key{充分性。}任取 $x,y\in D$，相应的 $\varphi$ 凸，且 $\varphi(1)=f(x)$，$\varphi(0)=f(y)$。对任意 $\alpha\in[0,1]$，
+\[\begin{aligned}
+ f(\alpha x+(1-\alpha)y)&=\varphi\bigl(\alpha\cdot1+(1-\alpha)\cdot0\bigr)\\
+ &\le\alpha\varphi(1)+(1-\alpha)\varphi(0)=\alpha f(x)+(1-\alpha)f(y).
+\end{aligned}\]
+这正是 $f$ 在 $D$ 上的凸性。
+\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2020–2021 原卷}{year20}
+\beginpaper{q}{20}{2020–2021}{原卷}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空题：}下面有陈述和填空两类题。对于陈述题，若正确，则在后面的括号内打$\surd$，若不正确，则打$\times$。对于填空题，则将答案填在横线处。（42 分）
+\itm{1}考虑线性规划问题
+\[
+\begin{aligned}
+ \min\quad &2x_1-x_2\\
+ s.t.\quad &x_1+2x_2+3x_3=6\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+则它的对偶问题为\blank[19]；
+\follow 它的一个基本可行解为\blank[8]；与该基本可行解对应的基矩阵 $B=$\blank[4]。
+\itm{2}在牛顿法中，每次的迭代方向都是下降方向。\tf
+\itm{3}若$x$是某线性规划问题的最优解，则$x$必为该线性规划问题可行域的某一个极点。\tf
+\itm{4}线性规划的解集合是凸集。\tf
+\itm{5}设$f(x)$是凹函数，则$S=\{x\mid f(x)\ge0\}$是凸集。\tf
+\itm{6}设$f_1(x),f_2(x)$是两个凸函数，$a_1,a_2$是两个实数，则$a_1f_1(x)+a_2f_2(x)$也是凸函数。\tf
+\itm{7}已知非线性规划问题
+\[
+\begin{aligned}
+ \min\quad &x_1^2+x_2^2-2x_1-4x_2\\
+ s.t.\quad &{-}x_1-x_2+2\ge0\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+则在点$(0,2)^T$处起作用约束有\blank[11]，\follow 在点$(0,2)^T$处的一个可行下降方向为\blank[6]，\follow 若取集约束$D=\{(x_1,x_2)^T\mid x_1\ge0,x_2\ge0\}$，\follow 则该非线性规划问题的 Lagrange 对偶问题为\blank[18]。
+\itm{8}函数$f(x)=x_1^2+x_2^2-2x_1x_2+4x_1+6x_2$在点$x^{(1)}=(1,1)^T$处的最速下降方向为\blank[6]。%
+\follow 若从点$x^{(1)}=(0,0)^T$出发，沿方向$d^{(1)}=(-4,-6)^T$进行精确一维搜索，\hfil\break 得到点$x^{(2)}=x^{(1)}+\lambda_1d^{(1)}$，则\nobreak\hspace{.25em}\mbox{$\lambda_1=$\blank[5]}。
+\itm{9}设$D\subseteq R^n$，$f(x)$是定义在D上的函数，$x^*\in R^n$，如果对任意的$x\in R^n$，均有$f(x^*)\le f(x)$，则$x^*$是问题$\min_{x\in D}f(x)$的全局最优解。\tf
+\newpage
+\orig{二、}（15 分）给定线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &2x_1-3x_2+4x_3\\
+ s.t.\quad &x_1+x_2+x_3\le9\\
+ &{-}x_1+2x_2-x_3\ge5\\
+ &{-}2x_1-x_2\le7\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\ii{1}运用单纯形法求该问题的最优解；
+\ii{2}写出对偶问题并通过互补松弛条件给出对偶问题的最优解；
+\ii{3}若增加新约束$-x_1+x_2-x_3\le5$，求新问题的最优解。
+\orig{三、}（13 分）用 KKT 条件求解下列约束问题：
+\[
+\begin{aligned}
+ \min\quad &f(x)=x_1^2+x_2^2\\
+ s.t.\quad &x_1^2+x_2-1\ge0
+\end{aligned}
+\]
+（要求：求出所有 KKT 点，并判断 KKT 点是否是局部最优解）。
+\orig{四、}（10 分）假设$S_1,S_2$是两个非空凸集，定义
+\[
+ S_1-S_2=\{x^{(1)}-x^{(2)}\mid x^{(1)}\in S_1,x^{(2)}\in S_2\}.
+\]
+证明：$S_1-S_2$也是凸集。
+\orig{五、}（10 分）考虑下面的线性规划问题：
+\[
+ (1)\left\{\begin{aligned}&\min\ cx\\ &s.t.\ \ Ax=b\\ &\phantom{s.t.\ \ A}x\ge0\end{aligned}\right.
+ \qquad\qquad
+ (2)\left\{\begin{aligned}&\min\ cx\\ &s.t.\ \ Ax=b'\\ &\phantom{s.t.\ \ A}x\ge0\end{aligned}\right.
+\]
+证明：如果问题（1）有最优解，则对于任一向量$b'$，\hfil\break 问题（2）要么无解，要么有最优解，而不可能无界。
+\orig{六、}（10 分）设$f(x)=\frac12 x^T Ax-b^T x+\gamma x^T x$，其中$A\in R^{n\times n}\ (n\ge1)$为实对称矩阵，$b\in R^n,\gamma\in R$，假设$A$的特征值为$\lambda_1\le\lambda_2\le\cdots\le\lambda_n$。证明：若$\lambda_1+2\gamma>0$，则$\min_{x\in R^n} f(x)$存在唯一最优解。
+\endgroup
+\finish
+\beginpaper{s}{20}{2020–2021}{原卷}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空题}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}等式对应自由乘子，每个非负变量对应一条对偶不等式。只有一行约束，选一列非零列即可构成基。\par\nobreak\noindent\key{【详解】}等式乘子 $y$ 自由，故对偶是 $\max\{6y\mid y\le2,\ 2y\le-1,\ 3y\le0\}$。以第二列为基，$B=[2]$，非基变量取零，得基本可行解 $(0,3,0)\T$。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}用负曲率的二次函数检验牛顿方程所给方向的符号。\par\nobreak\noindent\key{【详解】}错。令 $f(t)=-t^2$。在 $t=1$ 处有 $f'=-2$，$f''=-2$，牛顿方程 $-2d=2$ 给出 $d=-1$。方向导数为 $f'd=2>0$，沿此方向取充分小的正步反而使函数值增大。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}考察整段都最优时的内部点。\par\nobreak\noindent\key{【详解】}错。在区间 $[0,1]$ 最小化零函数，中点最优但不是极点。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}分别考虑可行性和目标取相同最优值这两个条件。\par\nobreak\noindent\key{【详解】}对。设 $x,y$ 都是最优解，最优值为 $v$。当 $0\le t\le1$ 时，$tx+(1-t)y$ 满足所有线性约束，且目标值为 $tv+(1-t)v=v$，故仍是最优解。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}把两个端点的非负函数值代入凹性不等式。\par\nobreak\noindent\key{【详解】}对。若 $f(x),f(y)\ge0$，则 $f(tx+(1-t)y)\ge tf(x)+(1-t)f(y)\ge0$。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}判断任意实系数能否保证凸性，关键看负系数。\par\nobreak\noindent\key{【详解】}错。取 $f_1(t)=t^2,\ f_2(t)=0$，令 $a_1=-1$，所得 $-t^2$ 不凸。
+\par\needspace{5.7\baselineskip}\si{（7）}\par\nobreak\noindent\key{【思路】}先找活动行限制下的可行下降方向。对偶函数按两个坐标分别在非负半轴上求最小值。\par\nobreak\noindent\key{【详解】}活动约束为 $x_1+x_2=2$ 和 $x_1=0$。在 $(0,2)\T$ 梯度为 $(-2,0)\T$，取 $d=(1,-1)\T$ 保持两变量之和，小步可行，梯度内积为 $-2$。
+\par 将第一条约束乘以 $-u$ 加入目标，$u\ge0$，得
+\[
+ L=x_1^2-(2-u)x_1+x_2^2-(4-u)x_2-2u .
+\]
+记 $[a]_+=\max\{a,0\}$。逐项在非负半轴配方得 
+\[
+ \inf_{t\ge0}(t^2-at)=-\frac{[a]_+^2}{4}.
+\]
+所求对偶为
+\[
+ {\max_{u\ge0}\left\{-2u-\tfrac14[2-u]_+^2-\tfrac14[4-u]_+^2\right\}} .
+\]
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}把二次项配成平方，再把射线方程代入目标。\par\nobreak\noindent\key{【详解】}把目标写为 $(x_1-x_2)^2+4x_1+6x_2$，在 $(1,1)\T$ 处的梯度为 $(4,6)\T$，故最速下降方向为 $(-4,-6)\T$。从原点出发，代入 $x=(-4t,-6t)\T$ 得
+\[
+ \phi(t)=(-4t+6t)^2-16t-36t=4t^2-52t,\qquad
+ \phi'(t)=8t-52.
+\]
+由 $\phi'(t)=0$ 得 $\lambda_1=\tfrac{13}{2}$。它为正，且 $\phi''=8>0$，确为射线上的唯一最小点。
+\par\needspace{5.7\baselineskip}\si{（9）}\par\nobreak\noindent\key{【思路】}检查定义域和可行性是否包含在题设中。\par\nobreak\noindent\key{【详解】}错。全局最优解须满足 $x^*\in D$。若 $f$ 只定义在 $D$ 上，不能对域外点作比较。即使延拓到全空间，取 $D=[1,2]$、$f(t)=t^2$，全空间最小点 $0$ 也不在 $D$ 内。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}给第二行加入人工变量求初始可行基。得到最优表后用互补松弛求对偶解。新增约束时先消去旧基变量，再从负右端所在行换基。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}第一、三行加松弛变量 $x_4,x_6$，第二行减剩余变量 $x_5$。第二行的 $-1$ 不能直接给出非负初值，故引入人工变量 $a$。第一阶段为
+\[\begin{aligned}
+ \min\quad &w=a\\
+ s.t.\quad &x_1+x_2+x_3+x_4=9\\
+ &{-}x_1+2x_2-x_3-x_5+a=5\\
+ &{-}2x_1-x_2+x_6=7\\
+ &x_1,x_2,x_3,x_4,x_5,x_6,a\ge0 
+\end{aligned}\]
+取基 $(x_4,a,x_6)$，初值为 $(9,5,7)\T$。表中 $\bar A=B^{-1}A$，$\bar b=B^{-1}b$，检验数 $\sigma_j=c_B\T\bar a_j-c_j$，右下角为目标值。初始基成本为 $(0,1,0)\T$，故第二行减去人工变量的成本行即得检验数行。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+x_4&0&1&1&1&1&0&0&0&9\\
+a&1&-1&\ans{2}&-1&0&-1&0&1&5\\
+x_6&0&-2&-1&0&0&0&1&0&7\\\midrule
+\sigma&&-1&2&-1&0&-1&0&0&5\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $2$。对该列正系数作最小比值检验，得到
+\[
+ x_4\colon\ \frac{9}{1}=9,\qquad a\colon\ \frac{5}{2}=\frac{5}{2}.
+\]
+故 $a$ 出基，主元为 $2$。依次作行变换
+\[
+ R_{2}\gets \frac{1}{2}R_{2},\qquad R_{1}\gets R_{1}-R_{2},\qquad R_{3}\gets R_{3}+R_{2}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+x_4&0&\frac{3}{2}&0&\frac{3}{2}&1&\frac{1}{2}&0&-\frac{1}{2}&\frac{13}{2}\\
+x_2&0&-\frac{1}{2}&1&-\frac{1}{2}&0&-\frac{1}{2}&0&\frac{1}{2}&\frac{5}{2}\\
+x_6&0&-\frac{5}{2}&0&-\frac{1}{2}&0&-\frac{1}{2}&1&\frac{1}{2}&\frac{19}{2}\\\midrule
+\sigma&&0&0&0&0&0&0&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+$w=0$，人工变量已出基，原问题有可行基 $(x_4,x_2,x_6)$。删去人工列，恢复目标 $\min z=2x_1-3x_2+4x_3$，按 $c_B=(0,-3,0)\T$ 重新计算底行。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_4&0&\frac{3}{2}&0&\frac{3}{2}&1&\ans{\frac{1}{2}}&0&\frac{13}{2}\\
+x_2&-3&-\frac{1}{2}&1&-\frac{1}{2}&0&-\frac{1}{2}&0&\frac{5}{2}\\
+x_6&0&-\frac{5}{2}&0&-\frac{1}{2}&0&-\frac{1}{2}&1&\frac{19}{2}\\\midrule
+\sigma&&-\frac{1}{2}&0&-\frac{5}{2}&0&\frac{3}{2}&0&-\frac{15}{2}\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_5$ 入基，检验数为 $\frac{3}{2}$。对该列正系数作最小比值检验，得到
+\[
+ x_4\colon\ \frac{13}{2} \div \frac{1}{2}=13.
+\]
+故 $x_4$ 出基，主元为 $\frac{1}{2}$。依次作行变换
+\[
+ R_{1}\gets 2R_{1},\qquad R_{2}\gets R_{2}+\frac{1}{2}R_{1},\qquad R_{3}\gets R_{3}+\frac{1}{2}R_{1}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_5&0&3&0&3&2&1&0&13\\
+x_2&-3&1&1&1&1&0&0&9\\
+x_6&0&-1&0&1&1&0&1&16\\\midrule
+\sigma&&-5&0&-7&-3&0&0&-27\\\bottomrule
+\end{array}
+\]\endgroup\par
+右端全非负且检验数全非正。非基变量 $x_1,x_3,x_4$ 取零，得 $x^*=(0,9,0)\T$，$z^*=-27$。余下两行的剩余量和松弛量分别为 $13,16$。
+\par\needspace{3.3\baselineskip}\si{（2）}约束依次为 $\le,\ge,\le$ 型，原变量均非负，对偶为
+\[\begin{aligned}
+ \max\quad&9y_1+5y_2+7y_3\\
+ s.t.\quad &y_1-y_2-2y_3\le2\\
+ &y_1+2y_2-y_3\le-3\\
+ &y_1-y_2\le4\\
+ &y_1,y_3\le0,\quad y_2\ge0 
+\end{aligned}\]
+由 $x_5=13>0,x_6=16>0$ 得 $y_2=y_3=0$，又 $x_2=9>0$ 使对偶第二式取等，故 $y_1=-3$。第一、三式左端均为 $-3$，满足不等式。对偶可行点 $y^*=(-3,0,0)\T$ 的值为 $-27$，与原问题相同，故最优。
+\par\needspace{3.3\baselineskip}\si{（3）}原解使新增约束左端等于 $9>5$。加松弛变量 $x_7\ge0$，再减去终表的 $x_2$ 行，可得
+\[\begin{aligned}
+ -x_1+x_2-x_3+x_7&=5\\
+ x_1+x_2+x_3+x_4&=9\\[-2pt]
+ \Longrightarrow\quad -2x_1-2x_3-x_4+x_7&=-4 .
+\end{aligned}\]
+$x_7$ 的成本为零，底行仍满足对偶可行性。增广表如下。
+\par \needspace{190pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&x_7&\bar b\\\midrule
+x_5&0&3&0&3&2&1&0&0&13\\
+x_2&-3&1&1&1&1&0&0&0&9\\
+x_6&0&-1&0&1&1&0&1&0&16\\
+x_7&0&\ans{-2}&0&-2&-1&0&0&1&-4\\\midrule
+\sigma&&-5&0&-7&-3&0&0&0&-27\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_7$ 行的负右端 $-4$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_1\colon\ \frac{-5}{-2}=\frac{5}{2},\qquad x_3\colon\ \frac{-7}{-2}=\frac{7}{2},\qquad x_4\colon\ \frac{-3}{-1}=3.
+\]
+故 $x_1$ 入基，主元为 $-2$。依次作行变换
+\[
+ R_{4}\gets -\frac{1}{2}R_{4},\qquad R_{1}\gets R_{1}-3R_{4},\qquad R_{2}\gets R_{2}-R_{4},\qquad R_{3}\gets R_{3}+R_{4}.
+\]\par
+\par \needspace{134pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&x_7&\bar b\\\midrule
+x_5&0&0&0&0&\frac{1}{2}&1&0&\frac{3}{2}&7\\
+x_2&-3&0&1&0&\frac{1}{2}&0&0&\frac{1}{2}&7\\
+x_6&0&0&0&2&\frac{3}{2}&0&1&-\frac{1}{2}&18\\
+x_1&2&1&0&1&\frac{1}{2}&0&0&-\frac{1}{2}&2\\\midrule
+\sigma&&0&0&-2&-\frac{1}{2}&0&0&-\frac{5}{2}&-17\\\bottomrule
+\end{array}
+\]\endgroup\par
+恢复可行后，底行仍全非正。因此新解为 $x^*=(2,7,0)\T$，最优值 $2\cdot2-3\cdot7=-17$。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}先排除约束不活动的情形，再按驻点方程的两个因子分类。用边界曲线排除一个候选点，再用全域下界确认其余两点。\par\nobreak\noindent\key{【详解】}%
+约束函数 $g=x_1^2+x_2-1$ 的梯度为 $(2x_1,1)\T$，处处非零。取乘子 $u\ge0$，并要求 $g\ge0$。
+构造拉格朗日函数
+\[L=x_1^2+x_2^2-u(x_1^2+x_2-1).\]
+令两个偏导数为零，再列互补松弛式，得到
+\[ L_{x_1}=2x_1(1-u)=0,\qquad L_{x_2}=2x_2-u=0,\qquad u(x_1^2+x_2-1)=0.\]
+若 $u=0$，驻点方程给出原点，代入约束得 $-1<0$，不可行。因此 $u>0$ 且 $x_1^2+x_2=1$。第一式要求 $x_1=0$ 或 $u=1$。
+\par 若 $x_1=0$，则 $x_2=1$，$u=2$。沿边界曲线 $(t,1-t^2)\T$ 有 $f=t^2+(1-t^2)^2=1-t^2+t^4$。任取 $0<|t|<1$，该值均小于 $f(0,1)=1$。故 $(0,1)\T$ 不是局部极小点。
+\par 若 $u=1$，则 $x_2=\tfrac12$，$x_1^2=1-\tfrac12=\tfrac12$，得到两个 KKT 点
+\[\left(\frac1{\sqrt2},\frac12\right)\T,\qquad\left(-\frac1{\sqrt2},\frac12\right)\T.\]
+任一可行点都有 $x_1^2\ge1-x_2$，所以
+\[f=x_1^2+x_2^2\ge1-x_2+x_2^2=\left(x_2-\frac12\right)^2+\frac34.\]
+达到下界要求 $x_2=\tfrac12$ 且约束取等，恰好得到上述两点。两点均为全局极小点，最小值为 $\tfrac34$。因取等点彼此孤立，它们也各自为严格局部极小点。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}把差集中的两点分别写成两个集合中元素之差，再将同一集合中的项分组。\par\nobreak\noindent\key{【详解】}%
+取任意 $u,v\in S_1-S_2$。按定义可写 $u=a_1-a_2,\ v=b_1-b_2$，其中 $a_i,b_i\in S_i$。对任意 $0\le t\le1$，
+\[
+ tu+(1-t)v=\underbrace{[ta_1+(1-t)b_1]}_{\in S_1}
+           -\underbrace{[ta_2+(1-t)b_2]}_{\in S_2}.
+\]
+右端两个向量分别属于 $S_1,S_2$，故该差属于 $S_1-S_2$。这就验证了凸性的定义。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}改动等式右端不会改变对偶的可行域。用原对偶可行点为新问题构造一个与决策变量无关的下界。\par\nobreak\noindent\key{【详解】}%
+把行向量 $c$ 的转置记为 $c\T$。问题（1）的对偶为
+\[
+\begin{aligned}
+ \max_y\quad &b\T y\\
+ s.t.\quad &A\T y\le c\T\\
+ &y\text{ 自由}
+\end{aligned}
+\]
+问题（1）有最优解，故强对偶定理保证存在对偶可行点 $\hat y$。当 $b$ 变为 $b'$，对偶只改变目标，$\hat y$ 仍可行。于是对问题（2）的每个可行点，
+\[
+ cx\ge\hat y\T Ax=\hat y\T b' .
+\]
+下界有限且与 $x$ 无关。若新可行域为空，问题无解。否则线性函数在非空多面体上有有限下界时能取到最小值，故问题（2）有最优解。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}将正则项并入二次型，求出新矩阵的最小特征值。再配方证明驻点存在并且只有该点能达到最小值。\par\nobreak\noindent\key{【详解】}%
+令 $H=A+2\gamma I$，则 $f(x)=\tfrac12x\T Hx-b\T x$。
+\par 因 $A$ 对称，存在正交阵 $U$ 使 $U\T AU=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。因此
+\[
+ z\T Hz=\sum_{i=1}^n(\lambda_i+2\gamma)(U\T z)_i^2
+ \ge(\lambda_1+2\gamma)\nn z^2>0\qquad(z\ne0).
+\]
+$H$ 正定可逆，方程 $Hx=b$ 有唯一解 $x^*=H^{-1}b$。配方得
+\[
+ f(x)=\tfrac12(x-x^*)\T H(x-x^*)-\tfrac12 b\T H^{-1}b .
+\]
+第一项非负且只在 $x=x^*$ 为零，故 ${x^*=(A+2\gamma I)^{-1}b}$ 为唯一全局最优解。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2018–2019 回忆版}{year18}
+\beginpaper{q}{18}{2018–2019}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}
+\itm{1}考虑线性规划
+\[
+\begin{aligned}
+ \min\quad &2x_1-x_2\\
+ s.t.\quad &x_1+x_2+x_3=1\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+其对偶问题为\blank[13]，一个基本可行解为\blank[6]。
+\itm{2}若 $x$ 是线性规划问题的最优解，则 $x$ 一定对应该线性规划问题可行域的一个极点。\tf
+\itm{3}在极小化线性规划中，原变量 $x_i\le0$ 对应的对偶约束为“$\ge$”型。\tf
+\itm{4}若 $f(x)$ 是凸集上的凸函数，$\alpha$ 为实数，则 $\alpha f(x)$ 为凸函数。\tf
+\itm{5}若 $f(x)$ 是凸集上的凸函数，$\alpha$ 为实数，则 $S=\{x\mid f(x)\ge\alpha\}$ 为凸集。\tf
+\itm{6}$A$ 为对称正定矩阵，$\alpha,\beta,\gamma$ 为非零向量。若 $\alpha,\beta$ 关于矩阵 $A$ 共轭，$\beta,\gamma$ 关于矩阵 $A$ 共轭，则向量 $\alpha,\beta,\gamma$ 必定线性无关。\tf
+\itm{7}对非线性规划问题
+\[
+\begin{aligned}
+ \min\quad &x_1^2+x_2^2-2x_1\\
+ s.t.\quad &2x_1+x_2\ge4\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+在 $(0,4)\T$ 处，活动约束为\blank[9]，一个可行方向为\blank[6]。\follow 一个下降方向为\blank[5]，一个可行下降方向为\blank[6]。\follow 取 $D=\{x\mid x_1,x_2\ge0\}$，拉格朗日对偶问题为\blank[16]。
+\itm{8}设 $f(x)=2x_1^2-x_2^2+x_1x_2+x_1+x_2$。在 $(0,1)\T$ 处，牛顿方向为\blank[6]，\hfil\break 该方向\blank[3]此处的下降方向，最速下降方向为\blank[6]。
+\newpage
+\orig{二、}给定下列线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &{-}2x_1-x_2\\
+ s.t.\quad &x_1+x_2\ge3\\
+ &{-}x_1+x_2\ge1\\
+ &x_1+2x_2+x_3=8\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\ii{1}利用单纯形法求解该线性规划问题的最优解。
+\ii{2}求当目标函数中 $x_2$ 的系数 $c_2$ 在什么范围内变化时，最优基不变。
+\ii{3}若增加一条新的约束 $x_1+x_2\le1$，求解新问题。
+\orig{三、}考虑下列优化问题：
+\[
+\begin{aligned}
+ \min\quad &x_1x_2-2x_2\\
+ s.t.\quad &x_1^2-x_2^2=0
+\end{aligned}
+\]
+求出该问题的所有 KKT 点，并判断是否为局部最优解。
+\orig{四、}$K$ 为空间内一凸集。证明 $K$ 内一点 $\bx$ 是 $K$ 的极点的充要条件是 $K\setminus\{\bx\}$ 为凸集。
+\orig{五、}设 $f$ 为连续可微凸函数，
+\[
+\begin{gathered}
+ B=\m{b&0\\0&2},\qquad x^{(k+1)}=x^{(k)}-\lambda_k B\g f(x^{(k)}),\\
+ \text{且}\quad f(x^{(k)}-\lambda_k B\g f(x^{(k)}))=\min_{\lambda\in\R} f(x^{(k)}-\lambda B\g f(x^{(k)})).
+\end{gathered}
+\]
+当 $b\ge-4$ 时，是否必有 $\lambda_k\ge0$？请说明理由。
+\orig{六、}考虑 $\min\{f(x)\mid Ax=b\}$。设 $f$ 连续可微，$A=(B,N)$，$B$ 可逆，$x=(x_B\T,x_N\T)\T$ 可行。由 $x_B=B^{-1}(b-Nx_N)$ 定义既约梯度
+\[
+ r_N(x_N)=\g_{x_N}f(x_B(x_N),x_N)-(B^{-1}N)\T\g_{x_B} f(x_B(x_N),x_N).
+\]
+令 $d_N=-r_N,\ d_B=-B^{-1}Nd_N$。证明 $d=0$ 的充要条件是 $x$ 为原问题的 KKT 点。
+\endgroup
+\finish
+\beginpaper{s}{18}{2018–2019}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}等式对应自由乘子。取一个非零列作基，其他变量置零。\par\nobreak\noindent\key{【详解】}对偶为 
+\[
+ \max\{y\mid y\le2,\ y\le-1,\ y\le0,\ y\in\R\}.
+\]
+选第二列为基，其余变量置零，得基本可行解 $(0,1,0)\T$。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}考虑目标恰好在整条线段上为常数的情形。\par\nobreak\noindent\key{【详解】}错。目标为零、可行域为 $[0,1]$ 时，中点是最优解但不是极点。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}从弱对偶要求的逐项不等式反推约束方向。\par\nobreak\noindent\key{【详解】}对。按原问题极小、对偶极大的约定，若 $x_i\le0$，要保证 $x_i(a_i\T y)\le x_ic_i$，应有 $a_i\T y\ge c_i$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}检验乘上负数后凸性是否仍成立。\par\nobreak\noindent\key{【详解】}错。令 $f(t)=t^2$、$\alpha=-1$，则 $g(t)=\alpha f(t)=-t^2$。有 $g(0)=0>\tfrac12[g(-1)+g(1)]=-1$，违反中点凸性。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}取一元凸函数的上水平集，检验两个点的中点。\par\nobreak\noindent\key{【详解】}错。取 $f(t)=t^2,\ \alpha=1$，集合包含 $-1,1$ 而不含 $0$。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}条件没有要求第一、第三个向量互相共轭，允许它们相等。\par\nobreak\noindent\key{【详解】}错。取
+\[
+ A=\m{1&0\\0&1},\qquad \alpha=\gamma=\m{1\\0},\qquad \beta=\m{0\\1}.
+\]
+此时 $\alpha\T A\beta=\beta\T A\gamma=0$，但 $\alpha=\gamma$，故三个向量线性相关。
+\par\needspace{5.7\baselineskip}\si{（7）}\par\nobreak\noindent\key{【思路】}可行方向由活动行限制，下降方向由梯度决定。对偶函数要在题定的非负象限求下确界。\par\nobreak\noindent\key{【详解】}活动约束为 $2x_1+x_2=4$ 和 $x_1=0$，因而可行方向满足 $2d_1+d_2\ge0,\ d_1\ge0$。
+\par 梯度为 $(-2,8)\T$。可行方向取 $(0,1)\T$，下降方向取 $(0,-1)\T$，可行下降方向取 $(1,0)\T$。
+\par 保留 $x_1,x_2\ge0$，将第一条约束以乘子 $u\ge0$ 松弛，得
+\[
+ L=x_1^2-(2+2u)x_1+x_2^2-ux_2+4u .
+\]
+最小点为 $(1+u,\tfrac{u}{2})\T$，两分量非负。故对偶为 
+\[
+ \max_{u\ge0}\left\{4u-(1+u)^2-\frac{u^2}{4}\right\}.
+\]
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}解牛顿方程后，若方向导数为零，再检验沿该方向的二次项。\par\nobreak\noindent\key{【详解】}在 $(0,1)\T$ 处，$g=(2,-1)\T$。由 $Hd_{\rm N}=-g$ 得
+\[
+ H=\m{4&1\\1&-2},\qquad d_{\rm N}=\left(-\frac{1}{3},-\frac{2}{3}\right)\T,\qquad d_{\rm SD}=(-2,1)\T .
+\]
+因 $g\T d_{\rm N}=0$ 且 $d_{\rm N}\T H d_{\rm N}=0$，沿牛顿方向的二次函数为常数，故它不是下降方向。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}用两阶段单纯形法求最优基，由非基变量的约化成本确定 $c_2$ 的范围。最后比较新旧约束。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}对前两行分别减去剩余变量 $x_4,x_5$，再加人工变量 $a_1,a_2$。第三行已有独立的单位列 $x_3$。第一阶段为
+\[\begin{aligned}
+ \min\quad&w=a_1+a_2\\
+ s.t.\quad&x_1+x_2-x_4+a_1=3\\
+ &{-}x_1+x_2-x_5+a_2=1\\
+ &x_1+2x_2+x_3=8\\
+ &x_1,x_2,x_3,x_4,x_5,a_1,a_2\ge0 
+\end{aligned}\]
+基 $(a_1,a_2,x_3)$ 的初值为 $(3,1,8)\T$。每张表用 $\sigma_j=c_B\T B^{-1}a_j^{\rm col}-c_j$ 作检验数，其中 $a_j^{\rm col}$ 表示第 $j$ 列。右下角记当前目标值。初表的检验数由前两行之和减去第一阶段成本行得到。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&a_1&a_2&\bar b\\\midrule
+a_1&1&1&1&0&-1&0&1&0&3\\
+a_2&1&-1&\ans{1}&0&0&-1&0&1&1\\
+x_3&0&1&2&1&0&0&0&0&8\\\midrule
+\sigma&&0&2&0&-1&-1&0&0&4\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $2$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ \frac{3}{1}=3,\qquad a_2\colon\ \frac{1}{1}=1,\qquad x_3\colon\ \frac{8}{2}=4.
+\]
+故 $a_2$ 出基，主元为 $1$。依次作行变换
+\[
+ R_{1}\gets R_{1}-R_{2},\qquad R_{3}\gets R_{3}-2R_{2}.
+\]\par
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&a_1&a_2&\bar b\\\midrule
+a_1&1&\ans{2}&0&0&-1&1&1&-1&2\\
+x_2&0&-1&1&0&0&-1&0&1&1\\
+x_3&0&3&0&1&0&2&0&-2&6\\\midrule
+\sigma&&2&0&0&-1&1&0&-2&2\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $2$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ \frac{2}{2}=1,\qquad x_3\colon\ \frac{6}{3}=2.
+\]
+故 $a_1$ 出基，主元为 $2$。依次作行变换
+\[
+ R_{1}\gets \frac{1}{2}R_{1},\qquad R_{2}\gets R_{2}+R_{1},\qquad R_{3}\gets R_{3}-3R_{1}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&a_1&a_2&\bar b\\\midrule
+x_1&0&1&0&0&-\frac{1}{2}&\frac{1}{2}&\frac{1}{2}&-\frac{1}{2}&1\\
+x_2&0&0&1&0&-\frac{1}{2}&-\frac{1}{2}&\frac{1}{2}&\frac{1}{2}&2\\
+x_3&0&0&0&1&\frac{3}{2}&\frac{1}{2}&-\frac{3}{2}&-\frac{1}{2}&3\\\midrule
+\sigma&&0&0&0&0&0&-1&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+人工变量都出基且 $w=0$。删去人工列，恢复目标 $\min z=-2x_1-x_2$，得 $c_B=(-2,-1,0)\T$。例如 $\sigma_4=(-2)(-\tfrac12)+(-1)(-\tfrac12)=\tfrac32$。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_1&-2&1&0&0&-\frac{1}{2}&\frac{1}{2}&1\\
+x_2&-1&0&1&0&-\frac{1}{2}&-\frac{1}{2}&2\\
+x_3&0&0&0&1&\ans{\frac{3}{2}}&\frac{1}{2}&3\\\midrule
+\sigma&&0&0&0&\frac{3}{2}&-\frac{1}{2}&-4\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_4$ 入基，检验数为 $\frac{3}{2}$。对该列正系数作最小比值检验，得到
+\[
+ x_3\colon\ 3 \div \frac{3}{2}=2.
+\]
+故 $x_3$ 出基，主元为 $\frac{3}{2}$。依次作行变换
+\[
+ R_{3}\gets \frac{2}{3}R_{3},\qquad R_{1}\gets R_{1}+\frac{1}{2}R_{3},\qquad R_{2}\gets R_{2}+\frac{1}{2}R_{3}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_1&-2&1&0&\frac{1}{3}&0&\frac{2}{3}&2\\
+x_2&-1&0&1&\frac{1}{3}&0&-\frac{1}{3}&3\\
+x_4&0&0&0&\frac{2}{3}&1&\frac{1}{3}&2\\\midrule
+\sigma&&0&0&-1&0&-1&-7\\\bottomrule
+\end{array}
+\]\endgroup\par
+检验数全非正且右端非负，令 $x_3=x_5=0$ 得 $x_1=2,x_2=3,x_4=2$。故最优解为 $(2,3,0)\T$，最优值为 $-2\cdot2-3=-7$。
+\par\needspace{3.3\baselineskip}\si{（2）}从上表前两行解出
+\[ x_1=2-\frac{x_3}3-\frac{2x_5}3,\qquad
+ x_2=3-\frac{x_3}3+\frac{x_5}3.\]
+改变的是基变量 $x_2$ 的成本，需同时重算两个非基变量的系数。代入得
+\[ z=-2x_1+c_2x_2=-4+3c_2+\frac{2-c_2}3 x_3+\frac{4+c_2}3 x_5.\]
+原基值不变，极小化问题要求这两个约化成本都非负，即 $2-c_2\ge0$ 且 $4+c_2\ge0$。解得 $-4\le c_2\le2$。端点允许有零检验数，原基仍然最优。
+\par\needspace{3.3\baselineskip}\si{（3）}原约束要求 $x_1+x_2\ge3$，与新增约束 $x_1+x_2\le1$ 矛盾，故新问题无可行解。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}单独检验两直线的交点，再分支求驻点，用配方判断局部最优性。\par\nobreak\noindent\key{【详解】}%
+取等式乘子 $v\in\R$，则
+\[L=x_1x_2-2x_2-v(x_1^2-x_2^2),\qquad
+\begin{cases}
+ L_{x_1}=x_2-2vx_1=0,\\
+ L_{x_2}=x_1-2+2vx_2=0,\\
+ x_1^2-x_2^2=0.
+\end{cases}\]
+若 $x_1=0$，可行性要求 $x_2=0$，第二个偏导却为 $-2$，故原点不是 KKT 点。其余可行点写作 $x_2=sx_1$，$s\in\{1,-1\}$。第一式给 $2v=s$，代入第二式得 $(1+s^2)x_1-2=0$，即 $x_1=1$。因此只有两个 KKT 点。
+\par 在 $(1,1)\T$ 处 $v=\tfrac12$。足够小的邻域内可行点只在 $x_2=x_1$ 上，故 $f=x_1^2-2x_1=(x_1-1)^2-1$，此点为严格局部极小点。
+\par 在 $(1,-1)\T$ 处 $v=-\tfrac12$。附近可行点只在 $x_2=-x_1$ 上，故 $f=-x_1^2+2x_1=1-(x_1-1)^2$，此点为严格局部极大点，不能使目标局部极小。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}把极点定义中的非平凡凸组合与删去一点后线段是否完整直接对应。\par\nobreak\noindent\key{【详解】}%
+若 $\bx$ 是极点，$K\setminus\{\bx\}$ 中任意两点的线段仍在 $K$ 内，且内部不可能含 $\bx$，因此去点后仍凸。
+\par 反之，若 $\bx$ 不是极点，则有 $u\ne v$ 属于 $K$，使 $\bx=tu+(1-t)v$，$0<t<1$。去点后两个端点都保留而线段缺一点，故不凸。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}取 $b<0$，构造精确一维搜索的最优步长为负的反例。\par\nobreak\noindent\key{【详解】}%
+不成立。取凸函数 $f(x)=\tfrac12(x_1^2+x_2^2)$，$x^{(k)}=(1,0)\T$，$b=-1\ge-4$。有
+\[
+ B=\m{-1&0\\0&2},\qquad g=\g f(x^{(k)})=\m{1\\0},\qquad Bg=\m{-1\\0}.
+\]
+故沿搜索方向有
+\[
+ \phi(\lambda)=\tfrac12(1+\lambda)^2,\qquad \lambda_k=-1<0.
+\]
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}将驻点方程按基变量和非基变量分块，消去乘子后与既约梯度比较。\par\nobreak\noindent\key{【详解】}%
+记 $g_B=\g_{x_B}f$、$g_N=\g_{x_N}f$。由链式法则，
+\[r_N=g_N+\left(\frac{\partial x_B}{\partial x_N}\right)\T g_B=g_N-N\T B^{-T}g_B.\]
+由 $d_N=-r_N$、$d_B=-B^{-1}Nd_N$ 知 $d=0\iff r_N=0$。
+\par 因 $Ax=b$，$x$ 是 KKT 点当且仅当存在 $v$ 满足驻点方程 $B\T v=g_B$、$N\T v=g_N$。第一式唯一确定 $v=B^{-T}g_B$，代入第二式恰得 $r_N=0$。故 $x$ 是 KKT 点当且仅当 $d=0$。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2014–2015 回忆版}{year14}
+\beginpaper{q}{14}{2014–2015}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}（每空 3 分）
+\itm{1}牛顿方向一定是下降方向。\tf
+\itm{2}已知
+\[
+ A=\m{1&0&0\\0&2&0\\0&0&3},\qquad d^{(1)}=(-2,1,0)\T,\qquad d^{(2)}=(1,1,1)\T.
+\]
+求与 $d^{(1)},d^{(2)}$ 关于 $A$ 共轭的方向\blank[9]。
+\itm{3}设 $f(x)=2x_1^2-2x_1x_2+x_2^2+x_1+x_2$。求原点处的最速下降方向\blank[7]。\follow 从原点沿 $d=(-1,-1)\T$ 作精确一维搜索，最优步长 $\lambda_1=$\blank[5]。
+\itm{4}$x,y$ 是线性规划的最优解，则 $\lambda x+(1-\lambda)y$ 也是最优解，$\lambda$ 是任意正实数。\tf
+\itm{5}已知非线性规划的约束条件为
+\[
+\begin{aligned}
+ &x_1^2+x_2^2\le1\\
+ &{-}x_1+x_2\ge0\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+该问题在 $(0,1)\T$ 处的起作用约束是\blank[12]。\follow 在 $(\tfrac{\sqrt{2}}{2},\tfrac{\sqrt{2}}{2})\T$ 处，$d=(-1,-2)\T$ 是下降可行方向。\tf
+\orig{三、}（14 分）求下述非线性规划的局部最优解。
+\[
+\begin{aligned}
+ \min\quad &x_1x_2\\
+ s.t.\quad &x_1^2+x_2^2=1
+\end{aligned}
+\]
+\orig{四、}（10 分）考虑 $\min\{cx\mid Ax\ge c\T,\ x\ge0\}$。设 $A$ 为对称矩阵，已知存在 $\bx$ 使 $A\bx=c\T,\ \bx\ge0$ 成立。证明 $\bx$ 是原问题的最优解。
+\orig{五、}（10 分）设各 $f_i$ 可微，且下列问题存在最优解 $x^*$。
+\[
+\begin{aligned}
+ \min\quad &f_1(x_1)+f_2(x_2)+\cdots+f_n(x_n)\\
+ s.t.\quad &\sum_{i=1}^n x_i=M\\
+ &x_i\ge0
+\end{aligned}
+\]
+证明存在等式约束乘子 $v$，使 $x_j^*>0$ 时 $f'_j(x_j^*)=v$，$x_j^*=0$ 时 $f'_j(x_j^*)\ge v$。
+\orig{六、}（10 分）已知对 $k>0$ 有 $f(kx)=kf(x)$。证明 $f$ 为凸函数的充要条件是
+\[
+ f(x+y)\le f(x)+f(y).
+\]
+\endgroup
+\finish
+\beginpaper{s}{14}{2014–2015}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}当二阶导数为负时，检验牛顿方向与梯度的乘积。\par\nobreak\noindent\key{【详解】}错。取 $f(t)=-t^2$。在 $t=1$ 处 $f'=-2$，$f''=-2$，牛顿方程 $f''d=-f'$ 给出 $d=-1$。方向导数 $f'd=2>0$，故它是上升方向。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}把两个共轭条件写成关于未知方向分量的线性方程。\par\nobreak\noindent\key{【详解】}设 $d=(a,b,c)\T$。分别计算 $(d^{(1)})\T Ad$ 和 $(d^{(2)})\T Ad$，由共轭要求得到
+\[
+ \m{-2&1&0\\1&1&1}\m{1&0&0\\0&2&0\\0&0&3}\m{a\\b\\c}
+ =\m{-2a+2b\\a+2b+3c}=\m{0\\0}.
+\]
+第一行得 $a=b$，第二行给出 $c=-a$。取 $a=1$ 即得所求方向 $(1,1,-1)\T$。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}求出负梯度，再沿指定射线配方。\par\nobreak\noindent\key{【详解】}$\g f=(4x_1-2x_2+1,-2x_1+2x_2+1)\T$，在原点取负梯度得 $(-1,-1)\T$。沿此方向有
+\[
+ f(-t,-t)=2t^2-2t^2+t^2-2t=(t-1)^2-1.
+\]
+故最优步长为 $\lambda_1=1$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}若权重超过 $1$，组合点会越过线段端点。\par\nobreak\noindent\key{【详解】}错。在 $[0,1]$ 上最小化常数，若 $x=1,y=0,\lambda=2$，组合点 $2$ 不可行。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}先代入找活动约束。检验第二个点时，只要有一个活动约束被破坏就能判断方向不可行。\par\nobreak\noindent\key{【详解】}在 $(0,1)\T$ 处取等的是 $x_1^2+x_2^2=1$ 和 $x_1=0$。在另一点处沿 $d$ 移动 $t>0$ 后，$-x_1+x_2=-t<0$，故不是下降可行方向。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}圆周上约束梯度处处非零，故局部极值一定满足拉格朗日乘子条件。解出候选点后，用平方和判断各点的类型。\par\nobreak\noindent\key{【详解】}%
+记 $h=x_1^2+x_2^2-1$。可行点满足 $\nn{\g h}=2$，故所有局部极小点必在下列驻点中。
+\[ L=x_1x_2+\lambda(x_1^2+x_2^2-1),\quad
+\begin{cases}L_{x_1}=x_2+2\lambda x_1=0,\\
+ L_{x_2}=x_1+2\lambda x_2=0,\\
+ x_1^2+x_2^2=1.\end{cases}\]
+前两式构成齐次线性方程组，因 $(x_1,x_2)\T\ne(0,0)\T$，其系数行列式 $4\lambda^2-1$ 必为零。若 $\lambda=\tfrac12$，则 $x_2=-x_1$。若 $\lambda=-\tfrac12$，则 $x_2=x_1$。代入约束，两种情形都有 $2x_1^2=1$。
+\par 设 $a=\tfrac1{\sqrt 2}$。由 $(x_1+x_2)^2\ge0$ 与 $(x_1-x_2)^2\ge0$ 得
+\[ -1=-(x_1^2+x_2^2)\le 2x_1x_2\le x_1^2+x_2^2=1.\]
+左端仅在 $(a,-a)\T,(-a,a)\T$ 取等，故两者均为全局极小点，值为 $-\tfrac12$。两个取等点彼此孤立，各自也是严格局部极小点。另两点 $(a,a)\T,(-a,-a)\T$ 取到右端，是严格局部极大点。至此已穷尽所有候选点。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}用已知的非负向量左乘任意可行点的约束，再利用矩阵对称性将左端化为目标值。\par\nobreak\noindent\key{【详解】}%
+任取可行点 $x$，有 $Ax\ge c\T$。左乘非负行向量 $\bx\T$ 得 $\bx\T Ax\ge\bx\T c\T$。由 $A$ 对称且 $A\bx=c\T$，有
+\[
+ cx=(A\bx)\T x=\bx\T Ax\ge\bx\T c\T=c\bx .
+\]
+因此可行点 $\bx$ 达到最小值。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}正分量之间可双向转移，因而边际导数相同。对零分量只能从正分量向它转移，故得到单侧不等式。\par\nobreak\noindent\key{【详解】}%
+由可行性有 $M\ge0$。若 $M>0$，选 $i$ 使 $x_i^*>0$。任取 $j\ne i$，令 $x(t)=x^*+t(e_j-e_i)$，其中 $0\le t\le x_i^*$。此时总和保持 $M$，各分量非负。由最优性，
+\[0\le\left.\frac{\mathrm d}{\mathrm dt}\sum_{k=1}^n f_k(x_k(t))\right|_{0+}
+ =f_j'(x_j^*)-f_i'(x_i^*).\]
+若 $x_j^*>0$，可交换 $i,j$ 得反向不等式。故取 $v=f_i'(x_i^*)$，所有正分量的导数等于 $v$，零分量的导数不小于 $v$。若 $M=0$，则各分量全为零，取 $v=\min_j f'_j(0)$ 也满足要求。
+\par 为验证 $v$ 确为等式乘子，令 $u_j=f'_j(x_j^*)-v$。上面已证 $u_j\ge0$ 且 $u_jx_j^*=0$。对
+\[L=\sum_j f_j(x_j)-v\Big(\sum_j x_j-M\Big)-\sum_j u_jx_j,\]
+有 $L_{x_j}(x^*)=f'_j(x_j^*)-v-u_j=0$，故这些乘子满足全部 KKT 条件。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}从凸性出发取中点，再用正齐次性消去系数。反向将凸组合拆成两个向量相加，最后单独处理端点。\par\nobreak\noindent\key{【详解】}%
+若 $f$ 凸，由正齐次性以及中点处的凸性，
+\[
+ f(x+y)=2f\bigl(\frac{x+y}{2}\bigr)\le f(x)+f(y).
+\]
+反之，若次可加，对 $0<t<1$ 有 
+\[
+ f(tx+(1-t)y)\le f(tx)+f((1-t)y)=tf(x)+(1-t)f(y).
+\]
+端点取等，故 $f$ 凸。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2013–2014 回忆版}{year13}
+\beginpaper{q}{13}{2013–2014}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}（每空 3 分）
+\itm{1}线性规划的最优解一定是某个极点。\tf
+\itm{2}给定
+\[
+ A=\m{2&0&0\\0&1&0\\0&0&1},\qquad d^{(1)}=\m{-1\\-2\\0}.
+\]
+求与 $d^{(1)}$ 关于 $A$ 共轭的一个方向 $d^{(2)}=$\blank[8]。
+\itm{3}设 $f(x)=2x_1^2-2x_1x_2+x_2^2+x_1+x_2$。\follow 在 $x=(0,0)\T$ 处，牛顿方向为\blank[7]，最速下降方向为\blank[7]。
+\itm{4}集合 $\{x\mid Ax=b,\ x\ge0\}$ 为凸集。\tf\follow 线性规划可行，则其对偶一定可行。\tf
+\itm{5}$x_1^2+x_2^2-4x_1x_2-x_1-x_2$ 是 $\R^2$ 上的凸函数。\tf
+\itm{6}设 $f(x)=(x_1-6)^2+(x_2-2)^2$，约束为 $-x_1+2x_2\le4,\ x_1,x_2\ge0$。\follow 在 $(0,2)\T$ 处的一个下降可行方向为\blank[8]。
+\itm{8}$S$ 为凸集，$f$ 为凹函数，$\alpha\in\R$，则 $\{x\mid x\in S,\ f(x)\ge\alpha\}$ 是凸集。\tf
+\itm{9}设集约束 $D=\{x\mid x_1,x_2\ge0\}$。问题
+\[
+\begin{aligned}
+ \min\quad &x_1^2+x_2^2-2x_1-2x_2\\
+ s.t.\quad &x_1+x_2-4\ge0\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+的对偶问题为\blank[22]。
+\newpage
+\orig{二、}（20 分）给定下列线性规划问题：
+\[
+\begin{aligned}
+ \max\quad &11y_1+3y_2+y_3\\
+ s.t.\quad &y_1-4y_2-y_3\le-3\\
+ &{-}2y_1+y_2\le1\\
+ &y_1+2y_2+y_3\le1\\
+ &y_1\le0\\
+ &y_2\ge0\\
+ &y_3\text{ 无限制}
+\end{aligned}
+\]
+\ii{1}写出对偶问题。
+\ii{2}用单纯形法求解对偶问题。
+\ii{3}用互补松弛定理求解原问题。
+\ii{4}原问题的价格系数由 $c=(11,3,1)\T$ 变为 $c'=(11,3,3)\T$，对偶问题的最优解如何变化？
+\orig{三、}（20 分）考虑下列优化问题：
+\[
+\begin{aligned}
+ \max\quad &(x_1-3)^6+(x_2-4)^6\\
+ s.t.\quad &x_1^2+x_2^2\le25\\
+ &x_1+x_2\ge7\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+说明 $x^{(1)}=(3,4)\T$ 和 $x^{(2)}=(4,3)\T$ 是否为局部最优解。
+\orig{四、}（10 分）用凸集分离定理证明，设 $A$ 为 $m\times n$ 矩阵，则 $Ax<0$ 有解的充要条件是不存在非零向量 $y\ge0$ 使得 $A\T y=0$。
+\orig{五、}（10 分）设 $x^*$ 是 $\min\{\nn{Ax-b}^2\mid x\ge0\}$ 的最优解。利用 KKT 条件证明 $A\T Ax^*\ge A\T b$。
+\orig{六、}（10 分）设 $f(x)=\tfrac12 x\T Qx+cx$，其中 $Q$ 为对称矩阵。从初始点 $x^{(1)}$ 沿方向 $d$ 作精确一维搜索，得到 $x^{(2)}=x^{(1)}+\lambda d$。证明若 $d\T Qd=1$，则 $\lambda^2=2[f(x^{(1)})-f(x^{(2)})]$。
+\endgroup
+\finish
+\beginpaper{s}{13}{2013–2014}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}用常数目标区分最优解与极点。\par\nobreak\noindent\key{【详解】}错。在 $[0,1]$ 上最小化常数函数 $0$，中点 $\frac12$ 是最优解，但不是极点。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}把共轭条件化成一个关于方向分量的线性方程。\par\nobreak\noindent\key{【详解】}设 $d^{(2)}=(a,b,c)\T$。计算
+\[ (d^{(1)})\T A d^{(2)}=(-1,-2,0)\m{2&0&0\\0&1&0\\0&0&1}\m{a\\b\\c}=-2a-2b .\]
+令 $a=1$、$b=-1$、$c=0$，内积为零，故可取 $d^{(2)}=(1,-1,0)\T$。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}先求梯度和海森矩阵，再解牛顿方程。\par\nobreak\noindent\key{【详解】}有 $\g f(x)=(4x_1-2x_2+1,-2x_1+2x_2+1)\T$，在原点为 $(1,1)\T$，所以最速下降方向取 $(-1,-1)\T$。设牛顿方向为 $(a,b)\T$，解方程
+\[\m{4&-2\\-2&2}\m{a\\b}=\m{-1\\-1}\quad\Longleftrightarrow\quad 4a-2b=-1,\quad -2a+2b=-1.\]
+相加得 $a=-1$，代得 $b=-\frac32$，故牛顿方向为 $(-1,-\frac32)\T$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}用凸组合验证集合的凸性，再用原问题无界检验对偶可行性。\par\nobreak\noindent\key{【详解】}对、错。若 $Ax=Ay=b$、$x,y\ge0$，则对 $0\le t\le1$，有 $A(tx+(1-t)y)=tb+(1-t)b=b$，且 $tx+(1-t)y\ge0$，故所给集合为凸集。另取 $\min\{-x\mid 0x=0,\ x\ge0\}$，$x=0$ 可行，沿 $x\to+\infty$ 目标趋于 $-\infty$。其对偶为 $\max\{0y\mid 0y\le-1,\ y\in\R\}$，没有可行解。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}把函数限制在直线 $x_1=x_2$ 上。\par\nobreak\noindent\key{【详解】}错。令 $x_1=x_2=t$，限制函数为 $\phi(t)=-2t^2-2t$，其二阶导数为 $-4<0$，不凸。凸函数在线上的限制应为凸函数，故原函数不凸。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}把活动约束的方向条件与梯度内积的符号合在一起。\par\nobreak\noindent\key{【详解】}在 $(0,2)\T$，活动约束为 $-x_1+2x_2\le4$ 和 $x_1\ge0$，所以可行方向须满足 $-d_1+2d_2\le0,\ d_1\ge0$。此点梯度为 $(-12,0)\T$，因此方向导数为 $-12d_1$。取 $d=(1,0)\T$，则 $(0,2)\T+td=(t,2)\T$ 对 $t>0$ 可行，且方向导数为 $-12<0$，故是下降可行方向。
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}在可行线段上应用凹性不等式。\par\nobreak\noindent\key{【详解】}对。任取该集合的两点 $x,y$ 与 $0\le t\le1$。由 $S$ 凸，$tx+(1-t)y\in S$。由 $f$ 凹，
+\[ f(tx+(1-t)y)\ge t f(x)+(1-t)f(y)\ge t\alpha+(1-t)\alpha=\alpha.\]
+故线段上每一点均在原集合中，集合为凸集。
+\par\needspace{5.7\baselineskip}\si{（9）}\par\nobreak\noindent\key{【思路】}保留非负约束，只对 $x_1+x_2\ge4$ 引入乘子。\par\nobreak\noindent\key{【详解】}对 $4-x_1-x_2\le0$ 取乘子 $u\ge0$，令
+\[L=x_1^2-(2+u)x_1+x_2^2-(2+u)x_2+4u.\]
+在 $x_1,x_2\ge0$ 上，驻点满足 $2x_1-(2+u)=2x_2-(2+u)=0$，解得 $x_1=x_2=\frac{2+u}{2}>0$。两平方项的系数为正，该驻点达到极小值。代回得对偶问题
+\[\max_{u\ge0}\left\{4u-\frac{(2+u)^2}{2}\right\}.\]
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}由原变量的符号写出对偶约束。用两阶段单纯形法解对偶，再用互补松弛还原原解。改价后更新对偶表右端，用对偶单纯形法恢复可行性。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}三条原约束均为“$\le$”型，原问题求极大，故以 $x_1,x_2,x_3\ge0$ 分别对应三行。原变量 $y_1\le0$、$y_2\ge0$、$y_3$ 自由，故对偶对应的约束依次为“$\le$”“$\ge$”和“$=$”。将 $y_3$ 的目标系数暂记为 $a$，则对偶为
+\[\begin{aligned}
+\min\quad &{-}3x_1+x_2+x_3\\
+s.t.\quad &x_1-2x_2+x_3\le11\\
+&{-}4x_1+x_2+2x_3\ge3\\
+&{-}x_1+x_3=a\\
+&x_1,x_2,x_3\ge0 
+\end{aligned}\]
+本小问取 $a=1$。
+\par\needspace{3.3\baselineskip}\si{（2）}第一行加松弛变量 $s_1$，第二行减剩余变量 $s_2$ 后加人工变量 $a_1$，第三行加人工变量 $a_2$。第一阶段求
+\[\begin{aligned}
+\min\quad &w=a_1+a_2\\
+s.t.\quad &x_1-2x_2+x_3+s_1=11\\
+&{-}4x_1+x_2+2x_3-s_2+a_1=3\\
+&{-}x_1+x_3+a_2=1\\
+&x_1,x_2,x_3,s_1,s_2,a_1,a_2\ge0 
+\end{aligned}\]
+初始基为 $(s_1,a_1,a_2)$，基值为 $(11,3,1)\T$。表中 $\bar b=B^{-1}b$、$\bar a_j=B^{-1}a_j^{\rm col}$，其中 $a_j^{\rm col}$ 为该变量的原列。检验数取 $\sigma_j=c_B\T\bar a_j-c_j$。极小化时，正检验数的列可用于改进，基值非负且检验数全非正时基最优。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&a_1&a_2&\bar b\\\midrule
+s_1&0&1&-2&1&1&0&0&0&11\\
+a_1&1&-4&1&2&0&-1&1&0&3\\
+a_2&1&-1&0&\ans{1}&0&0&0&1&1\\\midrule
+\sigma&&-5&1&3&0&-1&0&0&4\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_3$ 入基，检验数为 $3$。对该列正系数作最小比值检验，得到
+\[
+ s_1\colon\ \frac{11}{1}=11,\qquad a_1\colon\ \frac{3}{2}=\frac{3}{2},\qquad a_2\colon\ \frac{1}{1}=1.
+\]
+故 $a_2$ 出基，主元为 $1$。依次作行变换
+\[
+ R_{1}\gets R_{1}-R_{3},\qquad R_{2}\gets R_{2}-2R_{3}.
+\]\par
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&a_1&a_2&\bar b\\\midrule
+s_1&0&2&-2&0&1&0&0&-1&10\\
+a_1&1&-2&\ans{1}&0&0&-1&1&-2&1\\
+x_3&0&-1&0&1&0&0&0&1&1\\\midrule
+\sigma&&-2&1&0&0&-1&0&-3&1\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $1$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ \frac{1}{1}=1.
+\]
+故 $a_1$ 出基，主元为 $1$。依次作行变换
+\[
+ R_{1}\gets R_{1}+2R_{2}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&a_1&a_2&\bar b\\\midrule
+s_1&0&-2&0&0&1&-2&2&-5&12\\
+x_2&0&-2&1&0&0&-1&1&-2&1\\
+x_3&0&-1&0&1&0&0&0&1&1\\\midrule
+\sigma&&0&0&0&0&0&-1&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+第一阶段最优值为 $0$，两个人工变量均已出基，故原对偶可行。删除人工变量列，以 $(s_1,x_2,x_3)$ 为第二阶段初始基，恢复成本 $(-3,1,1,0,0)\T$，用基成本 $(0,1,1)\T$ 重算检验数。
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&\bar b\\\midrule
+s_1&0&-2&0&0&1&-2&12\\
+x_2&1&-2&1&0&0&-1&1\\
+x_3&1&-1&0&1&0&0&1\\\midrule
+\sigma&&0&0&0&0&-1&2\\\bottomrule
+\end{array}
+\]\endgroup\par
+所有检验数非正。终表对应
+\[s_1=12+2x_1+2s_2,\qquad x_2=1+2x_1+s_2,\qquad x_3=1+x_1,\qquad z=2+s_2.\]
+任取 $x_1,s_2\ge0$，三个基变量均非负。故最优值为 $2$，全部最优解为 $(t,1+2t,1+t)\T$，其中 $t\ge0$。
+\par\needspace{3.3\baselineskip}\si{（3）}取对偶最优解 $(0,1,1)\T$。其第一条约束左端为 $-1<11$，故互补松弛要求 $y_1=0$。由 $x_2=x_3=1>0$ 知原问题的第二、三条约束必须取等，解得
+\[-2y_1+y_2=1,\qquad y_1+2y_2+y_3=1
+\quad\Longrightarrow\quad y_2=1,\quad y_3=-1.\]
+代入原约束，三行左端依次为 $-3,1,1$，并且 $y_1=0$、$y_2=1\ge0$、$y_3$ 自由。原目标值为 $11\cdot0+3\cdot1+(-1)=2$，等于对偶最优值。由弱对偶，$y^*=(0,1,-1)\T$ 最优。
+\par\needspace{3.3\baselineskip}\si{（4）}改价只把对偶第三行右端由 $1$ 改为 $3$，原基的系数列与成本都不变。按 $(s_1,x_2,x_3)$ 排列，
+\[
+ B=\m{1&-2&1\\0&1&2\\0&0&1},\qquad
+ B^{-1}=\m{1&2&-5\\0&1&-2\\0&0&1},\qquad
+ B^{-1}\m{11\\3\\3}=\m{1&2&-5\\0&1&-2\\0&0&1}\m{11\\3\\3}=\m{2\\-3\\3}.
+\]
+检验数仍全非正，但 $x_2$ 的基值为负，须用对偶单纯形法换基。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&\bar b\\\midrule
+s_1&0&-2&0&0&1&-2&2\\
+x_2&1&\ans{-2}&1&0&0&-1&-3\\
+x_3&1&-1&0&1&0&0&3\\\midrule
+\sigma&&0&0&0&0&-1&0\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_2$ 行的负右端 $-3$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_1\colon\ \frac{0}{-2}=0,\qquad s_2\colon\ \frac{-1}{-1}=1.
+\]
+故 $x_1$ 入基，主元为 $-2$。依次作行变换
+\[
+ R_{2}\gets -\frac{1}{2}R_{2},\qquad R_{1}\gets R_{1}+2R_{2},\qquad R_{3}\gets R_{3}+R_{2}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&s_1&s_2&\bar b\\\midrule
+s_1&0&0&-1&0&1&-1&5\\
+x_1&-3&1&-\frac{1}{2}&0&0&\frac{1}{2}&\frac{3}{2}\\
+x_3&1&0&-\frac{1}{2}&1&0&\frac{1}{2}&\frac{9}{2}\\\midrule
+\sigma&&0&0&0&0&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+新基值非负、检验数全非正。终表给出
+\[s_1=5+x_2+s_2,\qquad
+x_1=\frac32+\frac{x_2}{2}-\frac{s_2}{2},\qquad
+x_3=\frac92+\frac{x_2}{2}-\frac{s_2}{2},\qquad z=s_2.\]
+令 $s_2=0$ 得最优值 $0$。取 $t=x_1$，此时 $x_2=2t-3$、$x_3=t+3$，因此最优解集合变为 $\{(t,2t-3,t+3)\T\mid t\ge\frac32\}$。原问题的 $y^*$ 在改价后目标值也为 $0$，仍为最优解。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}用 KKT 方程核验两个候选点，再沿可行线段排除第一个点，利用可行坐标的上下界验证第二个点的最优性。\par\nobreak\noindent\key{【详解】}%
+两点都满足 $x_1^2+x_2^2=25$、$x_1+x_2=7$ 且 $x_1,x_2>0$。令 $\lambda,\mu,\nu_1,\nu_2\ge0$ 对应 $x_1^2+x_2^2-25,\ 7-x_1-x_2,\ -x_1,\ -x_2$ 四个非正约束，极大化的拉格朗日函数为
+\[
+ L=(x_1-3)^6+(x_2-4)^6-\lambda(x_1^2+x_2^2-25)-\mu(7-x_1-x_2)+\nu_1x_1+\nu_2x_2.
+\]
+驻点及互补松弛方程为
+\[
+\begin{aligned}
+6(x_1-3)^5-2\lambda x_1+\mu+\nu_1&=0,&
+6(x_2-4)^5-2\lambda x_2+\mu+\nu_2&=0,\\
+\lambda(x_1^2+x_2^2-25)&=0,&\mu(7-x_1-x_2)&=0,\\
+\nu_1 x_1&=0,&\nu_2x_2&=0 .
+\end{aligned}
+\]
+两点均有 $\nu_1=\nu_2=0$。在 $(3,4)\T$，驻点式为 $-6\lambda+\mu=0$、$-8\lambda+\mu=0$，故 $\lambda=\mu=0$。在 $(4,3)\T$，驻点式为 $6-8\lambda+\mu=0$、$-6-6\lambda+\mu=0$，相减得 $\lambda=6$，代回得 $\mu=42$，即
+\[\m{6\\-6}=6\m{8\\6}+42\m{-1\\-1}.\]
+这两组乘子均非负，且球约束与和约束均取等，满足互补松弛。极大化目标是凸函数，需另行判断局部最优性。
+\par $x^{(1)}$ 沿 $x(t)=(3+t,4-t)\T$ 移动。取 $0<t<1$，则两个分量均为正，且 $x_1(t)+x_2(t)=7$，$x_1(t)^2+x_2(t)^2=25-2t(1-t)<25$。这些可行点趋于 $x^{(1)}$，目标值为 $2t^6>0=f(x^{(1)})$。故 $x^{(1)}$ 不是局部极大点。
+\par 对任意可行点，由非负性与球约束知 $x_1,x_2\le5$。于是 $x_2\ge7-x_1\ge2$，从而
+\[x_1^2+(7-x_1)^2\le x_1^2+x_2^2\le25
+\ \Longrightarrow\ 2(x_1-3)(x_1-4)\le0.\]
+故 $3\le x_1\le4$。同样，由 $x_1\ge7-x_2\ge2$ 得 $2(x_2-3)(x_2-4)\le0$，所以 $3\le x_2\le4$。由此 $(x_1-3)^6\le1$、$(x_2-4)^6\le1$，同时取等恰需 $x_1=4$、$x_2=3$。所以 $x^{(2)}$ 是严格全局极大点，当然也是严格局部极大点，其目标值为 $2$。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}若两个系统同时有解，内积会产生矛盾。反向把列空间和严格负正交象限分离，通过缩放推出分离向量的符号及正交条件。\par\nobreak\noindent\key{【详解】}%
+若 $Ax<0$ 且有 $y\ge0$、$y\ne0$、$A\T y=0$，则每一项 $y_i(Ax)_i\le0$，至少一项严格为负，故 $0=(A\T y)\T x=y\T Ax<0$，矛盾。
+\par 反之，若 $Ax<0$ 无解，则凸集 $M=\{Ax\mid x\in\R^n\}$ 与非空开凸集 $C=\{v\in\R^m\mid v_i<0,\ i=1,\ldots,m\}$ 不交。由凸集分离定理，存在 $y\ne0$ 和 $\alpha\in\R$ 使
+\[y\T Ax\ge\alpha\ge y\T v,\qquad x\in\R^n,\ v\in C.\]
+取 $x=0$ 得 $\alpha\le0$。固定 $v_0\in C$，因 $t v_0\in C$ 对任意 $t>0$ 成立，令 $t\downarrow0$ 可得 $\alpha\ge\lim_{t\downarrow0} t\,y\T v_0=0$，故 $\alpha=0$。若存在 $x_0$ 使 $y\T Ax_0\ne0$，则 $y\T A(tx_0)=t\,y\T Ax_0$ 在适当符号的 $t$ 下为负，与分离式矛盾。因此 $y\T A=0$，即 $A\T y=0$。若有 $y_i<0$，令 $v_i=-t$、其余分量为 $-1$，则 $t>0$ 时 $v\in C$，且 $y\T v=-t y_i-\sum_{j\ne i}y_j\to+\infty$，同样矛盾。故 $y\ge0$，得到所需非零向量。两方向合起来即得充要性。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}将非负约束写成 $-x\le0$，从 KKT 驻点方程读出所求不等式。\par\nobreak\noindent\key{【详解】}%
+令 $F(x)=\nn{Ax-b}^2=(Ax-b)\T(Ax-b)$，则 $\g F(x)=2A\T(Ax-b)$。约束 $-x_i\le0$ 为仿射约束，且全 $1$ 向量严格可行，目标凸且可微，所以最优点满足 KKT 必要条件。取乘子 $u=(u_1,\ldots,u_n)\T\ge0$，
+\[L(x,u)=(Ax-b)\T(Ax-b)-u\T x.\]
+令 $x=x^*$，完整条件为
+\[
+ 2A\T(Ax^*-b)-u=0,\qquad x^*\ge0,\qquad u\ge0,\qquad u_ix_i^*=0\quad(i=1,\ldots,n).
+\]
+由驻点方程有 $A\T Ax^*-A\T b=\frac12u\ge0$，即 $A\T Ax^*\ge A\T b$。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}把目标沿搜索方向展开成一元二次式，利用精确步长的一阶条件消去一次项。\par\nobreak\noindent\key{【详解】}%
+令 $\phi(t)=f(x^{(1)}+td)$。由 $Q\T=Q$ 与 $d\T Qd=1$，
+\[
+\begin{aligned}
+\phi(t)
+ &=\frac12(x^{(1)}+td)\T Q(x^{(1)}+td)+c(x^{(1)}+td)\\
+ &=\frac12(x^{(1)})\T Qx^{(1)}+cx^{(1)}
+   +\frac{t}{2}\big((x^{(1)})\T Qd+d\T Qx^{(1)}\big)+t\,cd
+   +\frac{t^2}{2}d\T Qd\\
+ &=f(x^{(1)})+t\big((x^{(1)})\T Qd+cd\big)+\frac{t^2}{2}.
+\end{aligned}
+\]
+记 $a=(x^{(1)})\T Qd+cd$。因 $\phi''(t)=1>0$，直线搜索的唯一极小点满足 $a+\lambda=0$。若搜索约束为 $t\ge0$，当 $\lambda>0$ 时也满足此式，而 $\lambda=0$ 时 $x^{(2)}=x^{(1)}$，所证两边均为零。在满足 $a+\lambda=0$ 的情形，
+\[f(x^{(2)})=f(x^{(1)})+\lambda a+\frac{\lambda^2}{2}=f(x^{(1)})-\frac{\lambda^2}{2}.\]
+移项即得 $\lambda^2=2[f(x^{(1)})-f(x^{(2)})]$。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2012–2013 回忆版}{year12}
+\beginpaper{q}{12}{2012–2013}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}
+\itm{2}设 $p_1,\ldots,p_n$ 关于 $n$ 阶正定矩阵 $A$ 共轭。若 $x=\sum_{i=1}^n\alpha_i p_i$，则 $\alpha_i=$\blank[9]。
+\itm{3}$f(x)=2x_1^2-x_2^2+x_1x_2+x_1+x_2$ 在原点处的牛顿方向为\blank[7]。\follow 从原点沿 $d=(-1,-1)\T$ 作精确一维搜索，最优步长 $\lambda_1=$\blank[5]。
+\itm{5}牛顿法具有二次终止性。\tf
+\itm{6}$P$ 是投影矩阵，则 $P$ 正定。\tf
+\itm{8}若 $x,y$ 是某线性规划的最优解，则任意正数 $c,d$ 对应的 $cx+dy$ 仍是最优解。\tf
+\itm{9}已知 $S_1,S_2$ 是凸集，则 $S_1\cup S_2$ 也是凸集。\tf
+\orig{二、}（20 分\fn{变量非负为补充假设。}）给定下列线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &x_1+3x_2-2x_3\\
+ s.t.\quad &x_1+x_2+x_3+x_4\le6\\
+ &2x_1+3x_2-3x_3-x_4\ge5\\
+ &x_1,x_2,x_3,x_4\ge0
+\end{aligned}
+\]
+\ii{1}用单纯形法求解此线性规划。
+\ii{2}写出对偶问题。
+\ii{3}用互补松弛定理求解对偶问题。
+\ii{4}若右端向量 $b$ 由 $(6,5)\T$ 变为 $(2,-2)\T$，最优性是否改变？求出新的最优解和最优值。
+\newpage
+\orig{三、}（20 分）用 KKT 条件求解下列问题：
+\[
+\begin{aligned}
+ \min\quad &f(x)=x_1^2+x_2^2-2x_1-x_2\\
+ s.t.\quad &x_1-x_2-k\ge0\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\ii{1}当 $k=4$ 时，验证 $x^*=(4,0)\T$ 是否为最优解。
+\ii{2}若最优解在内点达到，求 $k$ 的取值范围、最优解及最优值。
+\ii{3}若最优点处仅约束 $x_1-x_2-k\ge0$ 起作用，求 $k$ 的取值范围、最优解及最优值。
+\ii{4}取集约束 $D=\{x\mid x_1,x_2\ge0\}$，写出对偶问题。
+\orig{四、}（10 分）设 $f$ 可微，$Ax=b,\ x\ge0$。写 $A=(B,N)$，其中 $B$ 可逆且 $x_B>0$。取
+\[
+ r=\g_N f-N\T B^{-T}\g_B f,\quad
+ d_{Nj}=\begin{cases}-r_j,&x_{Nj}>0\ \text{或}\ r_j<0,\\0,&x_{Nj}=0\ \text{且}\ r_j\ge0,\end{cases}
+ \qquad d_B=-B^{-1}Nd_N.
+\]
+\ii{1}证明若 $d\ne0$，则 $d$ 是下降可行方向。
+\ii{2}证明若 $d=0$，则 $x$ 是 KKT 点。
+\orig{五、}（10 分）考虑 $\min\{cx\mid Ax\le b\}$，$A$ 为 $n$ 阶可逆矩阵，$x$ 无符号限制。证明当 $cA^{-1}\le0$ 时，最优值为 $cA^{-1}b$，否则最优值为 $-\infty$。
+\orig{六、}（10 分）设 $D\subseteq\R^n$ 为凸集。证明 $f$ 在 $D$ 上凸当且仅当对任意 $x,y\in D$，下列函数在 $[0,1]$ 上凸。
+\[
+ \varphi(t)=f(tx+(1-t)y),\qquad 0\le t\le1 .
+\]
+\endgroup
+\finish
+\beginpaper{s}{12}{2012–2013}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}用共轭性消去表示式中的交叉项。\par\nobreak\noindent\key{【详解】}对 $x=\sum_{j=1}^{n}\alpha_jp_j$ 左乘 $p_i\T A$，得 $p_i\T Ax=\sum_{j=1}^{n}\alpha_jp_i\T Ap_j=\alpha_i p_i\T Ap_i$，其中 $j\ne i$ 的项由共轭性消去。因 $p_i\ne0$ 且 $A$ 正定，$p_i\T Ap_i>0$，故 $\alpha_i=\frac{p_i\T Ax}{p_i\T Ap_i}$。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}先解牛顿方程，再把搜索方向代入原函数。\par\nobreak\noindent\key{【详解】}在原点，$\g f(0)=(1,1)\T$。设牛顿方向为 $(a,b)\T$，由
+\[\m{4&1\\1&-2}\m{a\\b}=\m{-1\\-1}\]
+得 $4a+b=-1,\ a-2b=-1$。代入 $b=-1-4a$ 解得 $a=-\frac13,\ b=\frac13$，故牛顿方向为 $(-\frac13,\frac13)\T$。沿搜索方向令 $\phi(t)=f(-t,-t)=2t^2-2t$，则 $\phi'(t)=4t-2$，$\phi''(t)=4>0$，故唯一最优步长 $\lambda_1=\frac12$。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}直接计算非奇异二次函数上的满步更新。\par\nobreak\noindent\key{【详解】}对。对任意正定二次函数 $f(x)=\frac12x\T Hx+c\T x+\beta$，有 $\g f(x)=Hx+c$、$\g^2f(x)=H$。满步牛顿迭代给出 $x^+=x-H^{-1}(Hx+c)=-H^{-1}c$。此点梯度为零，因 $H$ 正定，它是唯一极小点，所以从任意初点均至多一步终止。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}用投影到一条坐标轴的矩阵检验严格正定性。\par\nobreak\noindent\key{【详解】}错。取 $P$ 和 $v=(0,1)\T$，则 $P^2=P$，但 $v\T Pv=0$。
+\[
+ P=\m{1&0\\0&0},\qquad v\T Pv=(0,1)\m{1&0\\0&0}\m{0\\1}=(0,0)\m{0\\1}=0 .
+\]
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}取两个最优点的正系数和并检查可行性。\par\nobreak\noindent\key{【详解】}错。取常数目标和约束 $x_1+x_2=1,\ x_1,x_2\ge0$。$x=(1,0)\T$ 与 $y=(0,1)\T$ 均最优，取 $c=d=1$ 得 $cx+dy=(1,1)\T$，它违反等式约束，因而不是最优解。
+\par\needspace{5.7\baselineskip}\si{（9）}\par\nobreak\noindent\key{【思路】}取两个相异的单点集。\par\nobreak\noindent\key{【详解】}错。取 $S_1=\{0\}$、$S_2=\{1\}$。各集合均为凸集，但 $0,1\in S_1\cup S_2$、$\frac12(0+1)=\frac12\notin S_1\cup S_2$，故并集不凸。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}用两阶段单纯形法得到最优基，再由正的原变量确定紧的对偶约束。改右端后，以原最优基计算新基值。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}第一行加 $x_5$，第二行减 $x_6$ 后加人工变量 $a$。以全部变量非负为条件，第一阶段求
+\[
+\begin{aligned}
+ \min\quad &w=a\\
+ s.t.\quad &x_1+x_2+x_3+x_4+x_5=6\\
+ &2x_1+3x_2-3x_3-x_4-x_6+a=5 
+\end{aligned}
+\]
+初始基为 $(x_5,a)$，非基变量置零得基值 $(6,5)\T$。记 $\bar b=B^{-1}b$、$\bar A=B^{-1}A$，并以 $c_B\T\bar a_j-c_j$ 为检验数 $\sigma_j$。极小化时，正检验数的变量入基可降低目标。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+x_5&0&1&1&1&1&1&0&0&6\\
+a&1&\ans{2}&3&-3&-1&0&-1&1&5\\\midrule
+\sigma&&2&3&-3&-1&0&-1&0&5\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $2$。对该列正系数作最小比值检验，得到
+\[
+ x_5\colon\ \frac{6}{1}=6,\qquad a\colon\ \frac{5}{2}=\frac{5}{2}.
+\]
+故 $a$ 出基，主元为 $2$。依次作行变换
+\[
+ R_{2}\gets \frac{1}{2}R_{2},\qquad R_{1}\gets R_{1}-R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+x_5&0&0&-\frac{1}{2}&\frac{5}{2}&\frac{3}{2}&1&\frac{1}{2}&-\frac{1}{2}&\frac{7}{2}\\
+x_1&0&1&\frac{3}{2}&-\frac{3}{2}&-\frac{1}{2}&0&-\frac{1}{2}&\frac{1}{2}&\frac{5}{2}\\\midrule
+\sigma&&0&0&0&0&0&0&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+第一阶段最优值为 $0$，人工变量 $a$ 已出基，故原问题可行。删除 $a$ 列，保留基 $(x_5,x_1)$，恢复目标 $x_1+3x_2-2x_3$。用基成本 $(0,1)\T$ 重算第二阶段检验数。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_5&0&0&-\frac{1}{2}&\ans{\frac{5}{2}}&\frac{3}{2}&1&\frac{1}{2}&\frac{7}{2}\\
+x_1&1&1&\frac{3}{2}&-\frac{3}{2}&-\frac{1}{2}&0&-\frac{1}{2}&\frac{5}{2}\\\midrule
+\sigma&&0&-\frac{3}{2}&\frac{1}{2}&-\frac{1}{2}&0&-\frac{1}{2}&\frac{5}{2}\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_3$ 入基，检验数为 $\frac{1}{2}$。对该列正系数作最小比值检验，得到
+\[
+ x_5\colon\ \frac{7}{2} \div \frac{5}{2}=\frac{7}{5}.
+\]
+故 $x_5$ 出基，主元为 $\frac{5}{2}$。依次作行变换
+\[
+ R_{1}\gets \frac{2}{5}R_{1},\qquad R_{2}\gets R_{2}+\frac{3}{2}R_{1}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_3&-2&0&-\frac{1}{5}&1&\frac{3}{5}&\frac{2}{5}&\frac{1}{5}&\frac{7}{5}\\
+x_1&1&1&\frac{6}{5}&0&\frac{2}{5}&\frac{3}{5}&-\frac{1}{5}&\frac{23}{5}\\\midrule
+\sigma&&0&-\frac{7}{5}&0&-\frac{4}{5}&-\frac{1}{5}&-\frac{3}{5}&\frac{9}{5}\\\bottomrule
+\end{array}
+\]\endgroup\par
+终表基值非负，检验数全非正。令非基变量 $x_2=x_4=x_5=x_6=0$，得 $x_3=\frac75$、$x_1=\frac{23}{5}$。故最优解为 $(\frac{23}{5},0,\frac75,0)\T$，最优值为 $\frac{23}{5}-2\cdot\frac75=\frac95$。非基变量的检验数严格为负，故它们在任一最优解处都须为零，最优解唯一。
+\par\needspace{3.3\baselineskip}\si{（2）}原问题求极小，第一行是“$\le$”型，故 $y_1\le0$。第二行是“$\ge$”型，故 $y_2\ge0$。四个原变量均非负，故对偶的四条列约束均为“$\le$”型。对偶为
+\[
+\begin{aligned}
+\max\quad &6y_1+5y_2\\
+s.t.\quad &y_1+2y_2\le1\\
+&y_1+3y_2\le3\\
+&y_1-3y_2\le-2\\
+&y_1-y_2\le0\\
+&y_1\le0,\quad y_2\ge0 
+\end{aligned}
+\]
+\par\needspace{3.3\baselineskip}\si{（3）}$x_1,x_3>0$，由互补松弛知 $y_1+2y_2=1$、$y_1-3y_2=-2$。相减得 $5y_2=3$，然后 $y_1=1-2y_2=-\frac15$。代入另两条约束有 $y_1+3y_2=\frac85\le3$，$y_1-y_2=-\frac45\le0$，符号约束也满足。对偶值 $6(-\frac15)+5(\frac35)=\frac95$，与原最优值相同，由弱对偶得 $y^*=(-\frac15,\frac35)\T$。
+\par\Needspace{12\baselineskip}
+\par\needspace{3.3\baselineskip}\si{（4）}按终表基 $(x_3,x_1)$ 的顺序，
+\[B=\m{1&1\\-3&2},\qquad B^{-1}=\m{\frac25&-\frac15\\\frac35&\frac15},\qquad B^{-1}b'=\m{\frac25&-\frac15\\\frac35&\frac15}\m{2\\-2}=\m{\frac65\\\frac45}.\]
+基列及成本未变，检验数仍全非正。新基值均为正，故原基仍最优。新最优解为 $x^*=\left(\frac45,0,\frac65,0\right)\T$，最优值为 $z^*=\frac45-2\cdot\frac65=-\frac85$。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}写出 KKT 方程，根据约束是否取等求解乘子。保留非负象限后，分别极小化拉格朗日函数的两个平方项以得对偶。\par\nobreak\noindent\key{【详解】}%
+令 $u,v,w\ge0$ 分别对应 $x_1-x_2-k\ge0,\ x_1\ge0,\ x_2\ge0$，拉格朗日函数为
+\[L(x,u,v,w)=x_1^2+x_2^2-2x_1-x_2-u(x_1-x_2-k)-vx_1-wx_2.\]
+目标的海森矩阵满足
+\[\g^2 f=\m{2&0\\0&2}\succ0,\]
+故目标严格凸。约束为仿射约束，且任意 $k$ 均可取 $x_2=1,\ x_1=\max\{k+2,1\}$ 使三个不等式严格成立。因此 KKT 条件必要且充分。满足条件的可行点是唯一最优解，其条件为
+\[
+\begin{aligned}
+2x_1-2-u-v&=0,\qquad 2x_2-1+u-w=0,\\
+u(x_1-x_2-k)&=0,\qquad vx_1=0,\qquad wx_2=0,\\
+x_1-x_2-k&\ge0,\qquad x_1,x_2\ge0,\qquad u,v,w\ge0 .
+\end{aligned}
+\]
+\par\needspace{3.3\baselineskip}\si{（1）}当 $k=4$，代入 $(4,0)\T$，首条约束与 $x_2\ge0$ 取等，而 $x_1>0$ 要求 $v=0$。第一驻点式成为 $6-u=0$，第二驻点式成为 $-1+u-w=0$，故 $u=6,\ w=5$。三乘子非负，且对应的互补乘积均为零。故该点是唯一最优解，最优值 $4^2-2\cdot4=8$。
+\par\needspace{3.3\baselineskip}\si{（2）}内点满足 $x_1>0,\ x_2>0,\ x_1-x_2-k>0$，故 $u=v=w=0$。驻点式给出 $2x_1-2=0,\ 2x_2-1=0$，即 $x^*=(1,\frac12)\T$。前两项严格为正，首约束严格可行当且仅当 $\frac12-k>0$。因此参数范围为 $k<\frac12$，此时零乘子和该点满足 KKT。由
+\[f(x)=(x_1-1)^2+\left(x_2-\frac12\right)^2-\frac54\]
+读得 $f(x^*)=-\frac54$。
+\par\needspace{3.3\baselineskip}\si{（3）}仅首条约束活动意为 $x_1-x_2=k,\ x_1,x_2>0$，于是 $v=w=0$。两驻点式相加得 $2(x_1+x_2)=3$，与等式约束联立得
+\[x_1=\frac{3+2k}{4},\qquad x_2=\frac{3-2k}{4},\qquad u=2x_1-2=k-\frac12.\]
+条件 $u\ge0$ 给出 $k\ge\frac12$，$x_2>0$ 给出 $k<\frac32$，而 $x_1>0$ 在此区间自动满足。对 $\frac12\le k<\frac32$，上式与 $v=w=0$ 满足全部 KKT 条件。两平方项中，$x_1-1=\frac{2k-1}{4}$，$x_2-\frac12=-\frac{2k-1}{4}$，故
+\[f^*=-\frac54+\frac12\left(k-\frac12\right)^2.\]
+$k=\frac12$ 时，首条约束取等，虽有 $u=0$，该约束仍起作用。$k=\frac32$ 时 $x_2=0$，非负约束也起作用，故排除右端点。
+\par\needspace{3.3\baselineskip}\si{（4）}保留 $D=\{x\mid x_1,x_2\ge0\}$，只松弛首条约束。由 $u\ge0$ 得
+\[
+\begin{aligned}
+L_D(x,u)
+ &=x_1^2-(2+u)x_1+x_2^2-(1-u)x_2+ku\\
+ &=\left(x_1-\frac{2+u}{2}\right)^2-\frac{(2+u)^2}{4}
+  +\left(x_2-\frac{1-u}{2}\right)^2-\frac{(1-u)^2}{4}+ku.
+\end{aligned}
+\]
+第一个平方中心 $\frac{2+u}{2}>0$。第二个若 $0\le u\le1$，在 $x_2=\frac{1-u}{2}$ 取极小。若 $u>1$，平方中心为负，在 $x_2=0$ 取极小且原来的 $x_2$ 项贡献为零。写 $[t]_+=\max\{t,0\}$，对偶问题为
+\[\max_{u\ge0}\left\{ku-\frac{(2+u)^2}{4}-\frac{[1-u]_+^2}{4}\right\}.\]
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}用约束分块消去 $d_B$，将方向导数化为约化梯度和 $d_N$ 的内积。约化方向为零时，可直接构造 KKT 乘子。\par\nobreak\noindent\key{【详解】}%
+记 $g=\g f(x)$、$v=B^{-T}g_B$。因此 $B\T v=g_B$，且 $r=g_N-N\T v$。
+\par\needspace{3.3\baselineskip}\si{（1）}由定义，$Ad=Bd_B+Nd_N=-BB^{-1}Nd_N+Nd_N=0$，故 $A(x+td)=b$。任一满足 $x_j=0$ 的分量均在 $N$ 中。如果 $r_j<0$，则 $d_{Nj}=-r_j>0$，否则 $d_{Nj}=0$。对于 $x_j>0$ 的分量，若 $d_j<0$，取 $0<t<\tfrac{x_j}{-d_j}$ 可使 $x_j+td_j>0$。若 $d_j\ge0$，对所有 $t>0$ 都保持非负。分量数有限，故存在共同的充分小正步长保持可行。
+\par 若 $d\ne0$，则 $d_N\ne0$，因为 $d_N=0$ 蕴含 $d_B=0$。由 $d_{Nj}=-r_j$ 或 $d_{Nj}=0$，
+\[
+\begin{aligned}
+g\T d
+ &=g_B\T(-B^{-1}Nd_N)+g_N\T d_N\\
+ &=(g_N-N\T B^{-T}g_B)\T d_N
+ =\sum_j r_jd_{Nj}
+ =-\sum_j d_{Nj}^2<0.
+\end{aligned}
+\]
+由可微性，$f(x+td)=f(x)+t g\T d+o(t)<f(x)$ 对充分小的 $t>0$ 成立，所以 $d$ 为下降可行方向。
+\par\needspace{3.3\baselineskip}\si{（2）}若 $d=0$，则 $d_N=0$。当 $x_{Nj}>0$ 时，$d_{Nj}=-r_j=0$，故 $r_j=0$。当 $x_{Nj}=0$ 时，$r_j<0$ 会使 $d_{Nj}>0$，故必有 $r_j\ge0$。令非负乘子 $w_B=0,\ w_N=r$，则各分量 $w_jx_j=0$。以 $v$ 为等式约束乘子，取 $L=f(x)-v\T(Ax-b)-w\T x$。驻点方程的基分块为 $g_B-B\T v-w_B=0$，非基分块为 $g_N-N\T v-w_N=r-r=0$。给定点 $x$ 已满足约束，再结合 $w\ge0$ 及互补条件，即得 $x$ 为 KKT 点。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}用非负松弛量替换无符号限制的 $x$，再按新目标系数的符号判断下界。\par\nobreak\noindent\key{【详解】}%
+令 $s=b-Ax$。原可行点都对应 $s\ge0$，且由 $A$ 可逆有 $x=A^{-1}(b-s)$。反过来，任意 $s\ge0$ 都给出一个这样的 $x$，因为 $Ax=b-s\le b$ 且 $x$ 无符号限制。目标化为
+\[cx=cA^{-1}b-(cA^{-1})s.\]
+若 $cA^{-1}\le0$，则 $(cA^{-1})s\le0$，所以目标下界为 $cA^{-1}b$。取 $s=0$，即 $x=A^{-1}b$，达到下界。若 $cA^{-1}$ 的第 $j$ 个分量为 $\gamma_j>0$，令 $s=te_j$，其中 $e_j$ 为第 $j$ 个标准基向量，$t\ge0$。相应点始终可行，目标值为 $cA^{-1}b-t\gamma_j$，随 $t\to+\infty$ 趋于 $-\infty$。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}正向将线段上两点的凸组合写成参数的凸组合。反向在线段两端应用一元凸性。\par\nobreak\noindent\key{【详解】}%
+若 $f$ 在 $D$ 上凸，固定任意 $x,y\in D$，记 $z(t)=tx+(1-t)y$。由 $D$ 凸，$z(t)\in D$。对任意 $s,t,\theta\in[0,1]$，展开可知
+\[z(\theta s+(1-\theta)t)=\theta z(s)+(1-\theta)z(t).\]
+因此
+\[\varphi(\theta s+(1-\theta)t)=f(\theta z(s)+(1-\theta)z(t))
+\le\theta f(z(s))+(1-\theta)f(z(t))=\theta\varphi(s)+(1-\theta)\varphi(t).\]
+这即为 $\varphi$ 在 $[0,1]$ 上的凸性。
+\par 反之，若任意 $x,y\in D$ 对应的 $\varphi$ 都凸，则对 $0\le t\le1$ 有
+\[f(tx+(1-t)y)=\varphi(t\cdot1+(1-t)\cdot0)\le t\varphi(1)+(1-t)\varphi(0)=tf(x)+(1-t)f(y).\]
+因 $x,y$、$t$ 任意，这就是 $f$ 在 $D$ 上的凸性。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2011–2012 回忆版}{year11}
+\beginpaper{q}{11}{2011–2012}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}
+\itm{1}问题 $\min\{x_1x_2\mid x_1-2x_2\ge-3,\ 2x_1+x_2=5\}$ 的外点罚函数为\blank[14]。
+\itm{2}设
+\[
+ A=\m{2&3\\3&5}.
+\]
+向量 $(1,0)\T$ 和 $(3,-2)\T$ 关于矩阵 $A$ 共轭。\tf
+\itm{3}$f(x)=\fpos$ 在 $(1,1)\T$ 处的最速下降方向为\blank[6]。\follow 从原点沿 $d=(-4,-6)\T$ 作精确一维搜索，步长为\blank[5]。
+\itm{4}考虑非线性规划
+\[
+\begin{aligned}
+ \min\quad &x_1^2+x_2^2-2x_1-4x_2+6\\
+ s.t.\quad &{-}2x_1+x_2\le2\\
+ &{-}x_1-x_2+1\ge0\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+在原点处的可行方向为\blank[15]。
+\itm{5}最速下降法具有二次终止性。\tf
+\itm{6}如果某线性规划问题无可行解，则其对偶问题一定有无界解。\tf
+\itm{7}设 $f$ 是凸函数，$\alpha\ge0$，则 $\{x\mid Ax\ge\alpha\}$ 为凸集。\tf\follow 在相同条件下，$\{x\mid f(x)<\alpha\}$ 为凸集。\tf
+\itm{8}若 $f_1(x),f_2(x)$ 是凸函数，则 $\max\{f_1(x),f_2(x)\}$ 也是凸函数。\tf
+\itm{9}在 $X=[0,1]$ 上，令 $\mathcal A(0)=\{0\}$，$x>0$ 时令 $\mathcal A(x)=[0,x)$，则映射 $\mathcal A$ 在 $0$ 处闭。\tf
+\newpage
+\orig{二、}某极小化线性规划的约束均为“$\le$”型。下表为最优表，$x_4,x_5$ 为松弛变量。
+\simpletab
+\ii{1}写出原问题。
+\ii{2}利用互补松弛原理求解对偶问题。
+\ii{3}若 $b$ 改为 $(12,3)\T$，原基是否仍最优？若有变化，求新的最优解和最优值。
+\ii{4}$x_1$ 的系数 $c_1$ 在什么范围内变动，才能保证原问题最优性不变？
+\orig{三、}考虑下列优化问题：
+\[
+\begin{aligned}
+ \min\quad &\tfrac14x_1^2-x_1-\tfrac12x_2\\
+ s.t.\quad &x_1^2+2x_2^2\le1\\
+ &x_1^2\le x_2\\
+ &x_1\ge0
+\end{aligned}
+\]
+讨论 $x^{(1)}=(\tfrac{1}{\sqrt{2}},\tfrac{1}{2})\T,\ x^{(2)}=(0,0)\T$ 是不是问题的最优解。
+\orig{四、}设 $S=\{x\mid Ax=b,\ x\ge0\}$，矩阵 $A\in\R^{m\times n}$ 行满秩，$S$ 的方向 $d$ 有 $k$ 个非零分量。证明 $d$ 是极方向当且仅当其非零分量对应的 $A$ 的列向量组的秩为 $k-1$。
+\orig{五、}记 $f(x)=x_1+2x_2+3x_3$，$h(x)=x_1^4+x_2^4+x_3^4$。已知 $x^*\ge0$ 是 $\max\{f(x)\mid h(x)=10\}$ 的最优解。令 $f^*=f(x^*)$，证明 $x^*$ 也是 $\min\{h(x)\mid f(x)=f^*\}$ 的最优解。
+\orig{六、}设 $S\subseteq\R^n$ 为非空凸集，$f$ 为其上的准凸函数，即对 $x,y\in S,\ 0<t<1$ 有
+\[
+ f(tx+(1-t)y)\le\max\{f(x),f(y)\}.
+\]
+证明 $f$ 在 $S$ 上的严格局部极小点也是严格全局极小点。
+\endgroup
+\finish
+\beginpaper{s}{11}{2011–2012}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}把等式残差平方，只对不等式的违反部分罚分。\par\nobreak\noindent\key{【详解】}不等式写成 $2x_2-x_1-3\le0$，等式的残差为 $2x_1+x_2-5$。二次外点罚函数可取
+\[P_\rho(x_1,x_2)=x_1x_2+\rho\bigl(\max\{0,2x_2-x_1-3\}^2+(2x_1+x_2-5)^2\bigr),\qquad \rho>0.\]
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}直接计算两个向量关于 $A$ 的双线性内积。\par\nobreak\noindent\key{【详解】}对。计算
+\[(1,0)\m{2&3\\3&5}\m{3\\-2}=(1,0)\m{0\\-1}=0.\]
+两向量均非零且该内积为零，故关于 $A$ 共轭。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}代入给定点求梯度，再沿给定方向极小化一元二次函数。\par\nobreak\noindent\key{【详解】}有 $\g f(x)=(4x_1-2x_2+4,4x_2-2x_1+6)\T$，代入 $(1,1)\T$ 得 $(6,8)\T$，故最速下降方向取 $(-6,-8)\T$。从原点沿 $d$ 的射线，令
+\[\phi(t)=f(-4t,-6t)=2(16t^2)+2(36t^2)-2(24t^2)-16t-36t=56t^2-52t.\]
+由 $\phi'(t)=112t-52=0$ 得 $t=\frac{13}{28}>0$。又 $\phi''(t)=112>0$，故精确步长为 $\frac{13}{28}$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}先检查原点处的紧约束，再验证所得方向允许充分小的正步长。\par\nobreak\noindent\key{【详解】}在原点，首两行分别有 $0<2$、$1>0$，且两条非负约束取等。任一可行方向 $d$ 必须满足 $d_1,d_2\ge0$。反之，若 $d_1,d_2\ge0$ 且 $d\ne0$，则 $x=td$ 对 $t>0$ 保持非负。在 $t$ 充分小时，$t(-2d_1+d_2)\le2$，且 $1-t(d_1+d_2)\ge0$。故全体非零可行方向为 $\{(d_1,d_2)\T\mid d_1,d_2\ge0,\ (d_1,d_2)\ne(0,0)\}$，例如 $(1,1)\T$。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}构造精确线搜索下仍永远保有非零梯度的正定二次函数。\par\nobreak\noindent\key{【详解】}错。取正定二次函数 $f(x)=\frac12(x_1^2+2x_2^2)$，从 $(1,\frac12)\T$ 出发，初梯度为 $(1,1)\T$。任一迭代点若梯度为 $g=(g_1,g_2)\T$，且 $|g_1|=|g_2|>0$，则
+\[f(x-tg)=f(x)-t(g_1^2+g_2^2)+\frac{t^2}{2}(g_1^2+2g_2^2).\]
+精确步长为 $\frac{g_1^2+g_2^2}{g_1^2+2g_2^2}=\frac23$。更新后的梯度为
+\[g^+=g-\frac23\m{1&0\\0&2}\m{g_1\\g_2}=\m{\frac{g_1}{3}\\-\frac{g_2}{3}}.\]
+它的两分量绝对值仍相等且均非零，归纳得有限步内梯度永不为零。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}构造原问题和对偶问题都不可行的反例。\par\nobreak\noindent\key{【详解】}错。取 $\min\{-x\mid 0x=1,\ x\ge0\}$，因 $0x=1$ 无解，故原问题不可行。其对偶为 $\max\{y\mid 0y\le-1,\ y\in\R\}$，同样不可行，自然没有无界的可行目标值。
+\par\needspace{5.7\baselineskip}\si{（7）}\par\nobreak\noindent\key{【思路】}用线性约束与凸函数的不等式分别验证凸组合。\par\nobreak\noindent\key{【详解】}对、对。若 $Ax\ge\alpha,\ Ay\ge\alpha$，则对 $0\le t\le1$，有 $A(tx+(1-t)y)=tAx+(1-t)Ay\ge\alpha$，故第一集合凸。若 $f(x),f(y)<\alpha$，由凸性得 $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)<\alpha$，故严格下水平集也凸。
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}对两个函数各自应用凸性，再取最大值。\par\nobreak\noindent\key{【详解】}对。令 $F(x)=\max\{f_1(x),f_2(x)\}$。对 $i=1,2$，任取 $0\le t\le1$，有
+\[f_i(tx+(1-t)y)\le tf_i(x)+(1-t)f_i(y)\le tF(x)+(1-t)F(y).\]
+左边对 $i=1,2$ 取最大值即得 $F$ 的凸性不等式。
+\par\needspace{5.7\baselineskip}\si{（9）}\par\nobreak\noindent\key{【思路】}用 $0\le y\le x$ 约束映射值的极限。\par\nobreak\noindent\key{【详解】}对。设 $x_k\to0$、$y_k\in\mathcal A(x_k)$ 且 $y_k\to y$。当 $x_k=0$ 时 $y_k=0$，当 $x_k>0$ 时 $0\le y_k<x_k$，故总有 $0\le y_k\le x_k$。取极限得 $y=0\in\mathcal A(0)$，所以 $\mathcal A$ 在 $0$ 处闭。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}用松弛变量列还原基逆、约束与原成本。右端改变时用对偶单纯形法，成本改变时检验原基的最优性。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}按表中行序取基 $(x_3,x_1)$。原松弛列为单位矩阵，故表中的 $x_4,x_5$ 两列组成 $B^{-1}$。求逆并还原右端得到
+\[B^{-1}=\m{\frac12&0\\-\frac16&\frac13},\qquad
+B=\m{2&0\\1&3},\qquad b=B\bar b=\m{2&0\\1&3}\m{\frac52\\\frac52}=\m{5\\10}.\]
+原决策变量的三列由
+\[
+\m{2&0\\1&3}\m{0&\frac12&1\\1&-\frac12&0}
+=\m{0&1&2\\3&-1&1}\]
+得到。检验数采用 $\sigma_j=c_B\T B^{-1}a_j-c_j$，因松弛变量成本均为零，两松弛列的检验数就是 $c_B\T B^{-1}=(-4,-2)$。故
+\[c_B\T=(-4,-2)\m{2&0\\1&3}=(-10,-6),\]
+即 $c_3=-10$、$c_1=-6$。$x_2$ 的原列为 $(1,-1)\T$，检验数为 $(-4,-2)(1,-1)\T-c_2=-2-c_2=-4$，所以 $c_2=2$。因此原问题为
+\[
+\begin{aligned}
+\min\quad &{-}6x_1+2x_2-10x_3\\
+s.t.\quad &x_2+2x_3\le5\\
+&3x_1-x_2+x_3\le10\\
+&x_1,x_2,x_3\ge0 
+\end{aligned}
+\]
+\par\needspace{3.3\baselineskip}\si{（2）}这是带“$\le$”约束的极小化问题，故 $y_1,y_2\le0$。对偶为
+\[
+\begin{aligned}
+\max\quad &5y_1+10y_2\\
+s.t.\quad &3y_2\le-6\\
+&y_1-y_2\le2\\
+&2y_1+y_2\le-10\\
+&y_1,y_2\le0 
+\end{aligned}
+\]
+题给最优表的 $x_1=x_3=\frac52>0$。由互补松弛，第一、三条对偶约束均取等。先解 $3y_2=-6$ 得 $y_2=-2$，再解 $2y_1+y_2=-10$ 得 $y_1=-4$。两符号约束满足，剩余列有 $y_1-y_2=-2\le2$。其目标值 $5(-4)+10(-2)=-40$ 等于原最优值，故 $y^*=(-4,-2)\T$ 是对偶最优解。
+\par\needspace{3.3\baselineskip}\si{（3）}右端改为 $b'=(12,3)\T$ 后，$\bar A$ 和检验数未变，但新基值为
+\[\bar b'=B^{-1}b'=\m{\frac12&0\\-\frac16&\frac13}\m{12\\3}=\m{6\\-1}.\]
+$x_1$ 的基值为负，原基失去可行性。检验数仍全非正，可直接用对偶单纯形法。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&-10&0&\frac{1}{2}&1&\frac{1}{2}&0&6\\
+x_1&-6&1&\ans{-\frac{1}{2}}&0&-\frac{1}{6}&\frac{1}{3}&-1\\\midrule
+\sigma&&0&-4&0&-4&-2&-54\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_1$ 行的负右端 $-1$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_2\colon\ (-4) \div \left(-\frac{1}{2}\right)=8,\qquad x_4\colon\ (-4) \div \left(-\frac{1}{6}\right)=24.
+\]
+故 $x_2$ 入基，主元为 $-\frac{1}{2}$。依次作行变换
+\[
+ R_{2}\gets -2R_{2},\qquad R_{1}\gets R_{1}-\frac{1}{2}R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&-10&1&0&1&\frac{1}{3}&\frac{1}{3}&5\\
+x_2&2&-2&1&0&\frac{1}{3}&-\frac{2}{3}&2\\\midrule
+\sigma&&-8&0&0&-\frac{8}{3}&-\frac{14}{3}&-46\\\bottomrule
+\end{array}
+\]\endgroup\par
+终表基值为 $(5,2)\T$ 且检验数全非正，故最优基变为 $(x_3,x_2)$。将 $x_1,x_4,x_5$ 置零，得到新最优解 $x^*=(0,2,5)\T$，最优值 $2\cdot2-10\cdot5=-46$。
+\par\needspace{3.3\baselineskip}\si{（4）}回到题给的右端和最优表。记 $x_1$ 的新成本为 $-6+\Delta$，以表中第二行为 $x_1$ 行，故基成本由 $(-10,-6)\T$ 变为 $(-10,-6+\Delta)\T$。基列的检验数始终为零。其余列的成本不变，各检验数的改变量为 $\Delta$ 乘以该列第二行的系数，故
+\[
+\sigma_2=-4-\frac{\Delta}{2},\qquad
+\sigma_4=-4-\frac{\Delta}{6},\qquad
+\sigma_5=-2+\frac{\Delta}{3}.
+\]
+基值仍为 $(\frac52,\frac52)\T$。三项均非正等价于 $\Delta\ge-8$、$\Delta\ge-24$、$\Delta\le6$，交集为 $-8\le\Delta\le6$。故原基保持最优当且仅当 $-14\le c_1\le0$。原基非退化，在两个端点各有一个非基变量的检验数为零，故原解仍最优但不唯一。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}用凸规划的 KKT 充分条件判断第一点，对第二点构造一条可行的下降路径。\par\nobreak\noindent\key{【详解】}%
+将约束写为 $g_1=x_1^2+2x_2^2-1\le0$、$g_2=x_1^2-x_2\le0$、$g_3=-x_1\le0$，令 $\lambda,\mu,\nu\ge0$ 为对应乘子。拉格朗日函数为
+\[L=\frac14x_1^2-x_1-\frac12x_2+\lambda(x_1^2+2x_2^2-1)+\mu(x_1^2-x_2)-\nu x_1.\]
+此问题的 KKT 驻点和互补条件为
+\[
+\begin{aligned}
+\frac12x_1-1+2(\lambda+\mu)x_1-\nu&=0,&
+-\frac12+4\lambda x_2-\mu&=0,\\
+\lambda g_1(x)&=0,&\mu g_2(x)&=0,\qquad \nu x_1=0.
+\end{aligned}
+\]
+另需 $g_1,g_2,g_3\le0$ 和 $\lambda,\mu,\nu\ge0$。
+\par 在 $x^{(1)}=(\frac{1}{\sqrt2},\frac12)\T$，有 $x_1^2+2x_2^2=\frac12+2\cdot\frac14=1$，$x_1^2-x_2=\frac12-\frac12=0$ 且 $x_1>0$。取 $\nu=0$，两驻点式依次为
+\[
+\frac{1}{2\sqrt2}-1+\sqrt2(\lambda+\mu)=0,\qquad -\frac12+2\lambda-\mu=0.
+\]
+即 $\lambda+\mu=\frac{1}{\sqrt2}-\frac14$、$2\lambda-\mu=\frac12$。相加得 $3\lambda=\frac{1}{\sqrt2}+\frac14$，再代回求得
+\[\lambda=\frac{2\sqrt{2}+1}{12}>0,\qquad \mu=\frac{\sqrt2-1}{3}>0.\]
+故 $x^{(1)}$ 与上述乘子满足全部 KKT 条件。目标函数及 $g_1,g_2,g_3$ 均为凸函数，由凸规划的 KKT 充分条件，$x^{(1)}$ 是全局最优解，最优值为 $-\frac18-\frac{1}{\sqrt2}$。
+\par 在 $x^{(2)}=(0,0)\T$，$f(x^{(2)})=0$。对任意 $0<t\le\frac{1}{\sqrt2}$，$x=(0,t)\T$ 满足 $x_1^2+2x_2^2=2t^2\le1$、$x_1^2=0\le t$、$x_1=0\ge0$，但 $f(x)=-\frac t2<0$。当 $t\downarrow0$ 时这些可行点趋于 $x^{(2)}$，故 $x^{(2)}$ 连局部最优解也不是。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}把可行方向的分解限制在 $d$ 的非零分量上。若该子矩阵的零空间多于一维，便能构造两个非比例的可行方向分解 $d$。\par\nobreak\noindent\key{【详解】}%
+先说明非空 $S$ 的衰退方向恰为 $K=\{v\mid Av=0,\ v\ge0\}$。若 $Av=0$、$v\ge0$，任意 $x\in S$ 和 $t\ge0$ 都满足 $A(x+tv)=b$、$x+tv\ge0$。反过来，若对某个 $x\in S$ 与一切 $t\ge0$，都有 $x+tv\in S$，则 $tAv=0$，故 $Av=0$。某个 $v_j<0$ 会使 $x_j+tv_j$ 在充分大的 $t$ 时为负，故 $v\ge0$。
+\par 令 $J=\{j\mid d_j>0\}$，则 $|J|=k$、$d_J\ne0$、$A_Jd_J=0$。所以 $\operatorname{rank}A_J\le k-1$。非零方向 $d$ 为极方向，是指 $d=u+v$ 且 $u,v\in K$ 时，$u,v$ 都只能是 $d$ 的非负倍数。
+\par 若 $\operatorname{rank}A_J=k-1$，由秩与零度关系，$\ker A_J=\operatorname{span}\{d_J\}$。任取这样的分解 $d=u+v$，由于 $u,v\ge0$，$j\notin J$ 时 $0=d_j=u_j+v_j$ 强制 $u_j=v_j=0$。在 $J$ 上，$A_Ju_J=A_Jv_J=0$，所以 $u_J$、$v_J$ 都是 $d_J$ 的倍数。因为 $d_J>0$ 且 $u_J,v_J\ge0$，两个倍数均非负。因此 $d$ 是极方向。
+\par 若 $\operatorname{rank}A_J<k-1$，则 $\dim\ker A_J\ge2$。取 $w_J\in\ker A_J$ 与 $d_J$ 线性无关，把 $J$ 外的分量补为零得 $w$。由于 $d_j>0$ 对 $j\in J$ 成立，可取 $0<\varepsilon<\min_{j\in J,\,w_j\ne0}\frac{d_j}{|w_j|}$。于是 $d+\varepsilon w$ 与 $d-\varepsilon w$ 均非负，且 $A(d\pm\varepsilon w)=0$。于是有分解
+\[d=\frac{d+\varepsilon w}{2}+\frac{d-\varepsilon w}{2},\]
+而两个加项都在 $K$ 中，且任一项若为 $d$ 的倍数将迫使 $w$ 为 $d$ 的倍数，矛盾。因此 $d$ 不是极方向。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}若另一个点具有相同目标值和更小的四次和，将它沿射线放大到原水平面以产生矛盾。\par\nobreak\noindent\key{【详解】}%
+由 $h(x^*)=10>0$，$x^*\ne0$。又 $x^*\ge0$ 且 $f$ 的三个系数 $1,2,3$ 都正，所以 $f^*=f(x^*)>0$。点 $x^*$ 本身满足 $f(x^*)=f^*$，是待证极小化问题的可行点。
+\par 假设存在 $y=(y_1,y_2,y_3)\T$ 使 $f(y)=f^*$ 但 $h(y)<h(x^*)=10$。$f(y)>0$ 蕴含 $y\ne0$。因 $h(y)=y_1^4+y_2^4+y_3^4$，至少一项为正，故 $0<h(y)<10$。令
+\[t=\sqrt[4]{\frac{10}{h(y)}}>1.\]
+有 $h(ty)=(ty_1)^4+(ty_2)^4+(ty_3)^4=t^4h(y)=10$，且 $f(ty)=ty_1+2ty_2+3ty_3=t f^*>f^*$。这与 $x^*$ 在 $h=10$ 上最大化 $f$ 矛盾。故水平集 $f(x)=f^*$ 上必有 $h(x)\ge10$，而 $x^*$ 达到下界。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}若存在另一个函数值更小或相等的点，连接它与局部极小点，并用准凸性得到任意近的反例。\par\nobreak\noindent\key{【详解】}%
+设 $\bx$ 是严格局部极小点。存在 $\delta>0$，使 $z\in S$ 且 $0<\nn{z-\bx}<\delta$ 时有 $f(z)>f(\bx)$。若 $\bx$ 不是严格全局极小点，则有 $y\in S$、$y\ne\bx$ 使 $f(y)\le f(\bx)$。选取
+\[0<t<\min\left\{1,\frac{\delta}{\nn{y-\bx}}\right\},\qquad z_t=(1-t)\bx+ty.\]
+由 $S$ 凸，$z_t\in S$，且 $0<\nn{z_t-\bx}=t\nn{y-\bx}<\delta$。但由准凸性，
+\[f(z_t)\le\max\{f(\bx),f(y)\}=f(\bx),\]
+与严格局部极小的定义矛盾。因此对每个 $y\in S\setminus\{\bx\}$ 都有 $f(y)>f(\bx)$，即 $\bx$ 为严格全局极小点。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2010–2011 回忆版}{year10}
+\beginpaper{q}{10}{2010–2011}{回忆版}{期末试题}
+\beginorig
+\orig{一、}\bfh{填空与判断}
+\itm{1}问题 $\min\{x_1x_2\mid x_1-2x_2\ge-3\}$ 的内点罚函数为\blank[15]。
+\itm{2}问题 $\min\{x_1^2+x_2^2\mid x_1+x_2\ge4\}$ 的对偶问题为\blank[15]。
+\itm{3}$f(x)=\fpos$ 在 $(1,1)\T$ 处的牛顿方向为\blank[7]。\follow 从原点沿 $d=(0,-2)\T$ 作精确一维搜索，步长为\blank[5]。
+\itm{4}考虑线性规划
+\[
+\begin{aligned}
+ \min\quad &{-}2x_1+x_2\\
+ s.t.\quad &x_1+x_2+x_3\ge4\\
+ &x_1+2x_2+2x_3\le6\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+其一个基本可行解为\blank[8]。
+\itm{5}向量 $x$ 和 $y$ 关于 $A$ 共轭，向量 $y$ 和 $z$ 关于 $A$ 共轭，则向量 $x$ 和 $z$ 关于 $A$ 共轭。\tf
+\itm{6}若 $x,y$ 是某线性规划的两个不同最优解，则对任意正数 $c,d$，$cx+dy$ 仍为最优解。\tf
+\itm{7}线性规划的极点与其基本解一一对应。\tf
+\itm{8}两个凸集的并集仍为凸集。\tf
+\orig{二、}给定下列线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &{-}3x_1+4x_2+2x_3\\
+ s.t.\quad &2x_1-x_2-x_3\ge5\\
+ &{-}x_1+2x_3\le7\\
+ &x_1+x_2+x_3\le9\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+\ii{1}用单纯形法解该问题。
+\ii{2}写出该问题的对偶问题。
+\ii{3}利用互补松弛定理求其对偶问题的最优解。
+\ii{4}$x_1$ 的系数 $c_1$ 在什么范围内变动，才能保证原问题最优性不变？
+\ii{5}$x_2$ 的系数 $c_2$ 变成 $-6$，则原问题的最优解是多少？
+\newpage
+\orig{三、}考虑下列优化问题：
+\[
+\begin{aligned}
+ \min\quad &(x_1-1)^2+x_2^2\\
+ s.t.\quad &x_1-\frac1\beta x_2^2=0
+\end{aligned}
+\]
+当 $\beta\ne0$ 时，分别讨论 $\bx=(0,0)\T$ 成为 KKT 点和局部极小点的条件。
+\orig{四、}设 $f:\R_+^n\to\R$ 为凸函数。证明 $F(\tau,x)=\tau f(\tfrac{x}{\tau})$ 在 $\tau>0,\ x\in\R_+^n$ 上为凸函数。
+\orig{五、}考虑 $\min_{x\in\R}|x|$。证明以下算法是下降算法。
+\[
+ x^{(k+1)}=\begin{cases}\frac{x^{(k)}}{2},&x^{(k)}\le1,\\\frac{x^{(k)}-1}{2}+1,&x^{(k)}>1.\end{cases}
+\]
+\orig{六、}\rosen
+设 $d=0$。证明下列结论。
+\ii{1}如果 $u\ge0$，那么 $\bx$ 是 KKT 点。
+\ii{2}如果 $u$ 含有负分量，不妨设 $u_j<0$。从 $A_1$ 中去掉 $u_j$ 对应的行得到 $B_1$，记 $P'=I-B_1\T(B_1B_1\T)^{-1}B_1$，$d'=-P'\g f(\bx)$，则 $d'$ 是下降可行方向。
+\endgroup
+\finish
+\beginpaper{s}{10}{2010–2011}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}对不等式约束的正余量取对数障碍。\par\nobreak\noindent\key{【详解】}将约束写成 $s=x_1-2x_2+3\ge0$，其严格可行域为 $s>0$。以对数障碍为例，内点罚函数为
+\[{F_r(x)=x_1x_2-r\ln(x_1-2x_2+3)},\qquad x_1-2x_2+3>0,\quad r>0.\]
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}将约束写成小于等于零的形式，对固定乘子求拉格朗日函数的下确界。\par\nobreak\noindent\key{【详解】}把约束写为 $4-x_1-x_2\le0$。令 $u\ge0$，取
+\[L(x_1,x_2,u)=x_1^2+x_2^2+u(4-x_1-x_2).\]
+固定 $u$ 后对 $x_1,x_2$ 分别求导，驻点方程为 $2x_1-u=0$、$2x_2-u=0$，解得 $x_1=x_2=\frac{u}{2}$。关于 $x$ 的两个二次项系数均为正，且没有交叉项，故该驻点给出唯一全局极小值。代入得到
+\[q(u)=\inf_{x\in\R^2}L(x,u)
+=2\left(\frac{u}{2}\right)^2+u(4-u)=4u-\frac{u^2}{2}.\]
+因此对偶问题是 ${\max_{u\ge0}\left(4u-\frac{u^2}{2}\right)}$。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}解牛顿方程，再把给定射线代入目标求一元极小值。\par\nobreak\noindent\key{【详解】}求导得
+\[\g f(x)=\m{4x_1-2x_2+4\\4x_2-2x_1+6},\qquad
+ H=\g^2 f(x)=\m{4&-2\\-2&4},\qquad
+ \g f\left(\m{1\\1}\right)=\m{6\\8}.\]
+牛顿方向满足 $Hd=-\g f$。由于 $\det H=16-4=12$，故
+\[{d=-\frac{1}{12}\m{4&2\\2&4}\m{6\\8}
+=\m{-\frac{10}{3}\\-\frac{11}{3}}}.\]
+沿另一给定方向 $(0,-2)\T$ 从原点出发，线搜索函数 $\phi(t)=f\left((0,-2t)\T\right)=8t^2-12t$，$t\ge0$。$\phi'(t)=16t-12$，驻点 $t=\frac{3}{4}>0$ 且 $\phi''(t)=16>0$，故最优步长为 ${\frac{3}{4}}$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}引入剩余变量和松弛变量，选取一组给出非负基值的列。\par\nobreak\noindent\key{【详解】}引入 $s_1,s_2\ge0$，标准形行约束为
+\[x_1+x_2+x_3-s_1=4,\qquad x_1+2x_2+2x_3+s_2=6.\]
+选 $x_1,s_2$ 为基，得
+\[B=\m{1&0\\1&1},\qquad \det B=1.\]
+令非基变量 $x_2=x_3=s_1=0$，解得 $x_1=4$、$s_2=2$，所有变量非负。故可取 ${x=(4,0,0)\T}$。它使第一行取等，第二行左端为 $4\le6$。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}取单位阵，把共轭转化为普通正交并构造反例。\par\nobreak\noindent\key{【详解】}错。取
+\[
+ A=\m{1&0\\0&1},\qquad x=\m{1\\0},\qquad y=\m{0\\1},\qquad z=\m{2\\0}.
+\]
+则 $x\T Ay=0$，$y\T Az=0$，但 $x\T Az=2$。
+\par\needspace{5.7\baselineskip}\si{（6）}\par\nobreak\noindent\key{【思路】}取可行集为线段、目标为常数，检查两个端点的和。\par\nobreak\noindent\key{【详解】}错。在 $x_1+x_2=1,\ x_1,x_2\ge0$ 上极小化常数目标 $0$。取两个最优点 $x=(1,0)\T$、$y=(0,1)\T$，并取 $c=d=1$，则 $cx+dy=(1,1)\T$ 的两分量和为 $2$，因而不可行。
+\par\needspace{5.7\baselineskip}\si{（7）}\par\nobreak\noindent\key{【思路】}用产生负分量的基说明基本解可以落在可行域外。\par\nobreak\noindent\key{【详解】}错。考虑 $x_1-x_2=1,\ x_1,x_2\ge0$。以第 $2$ 列 $(-1)$ 为可逆基，令 $x_1=0$ 得基本解 $(0,-1)\T$。它违反非负约束，因而不属于可行域，不能是可行域的极点。标准形线性规划中，极点与基本可行解对应。
+\par\needspace{5.7\baselineskip}\si{（8）}\par\nobreak\noindent\key{【思路】}以两个单点集检验中点是否在并集中。\par\nobreak\noindent\key{【详解】}错。取凸集 $C_1=\{0\}$、$C_2=\{1\}$。$0,1\in C_1\cup C_2$，而两点中点 $\frac{1}{2}$ 不在 $C_1\cup C_2$ 中。故该并集不凸。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}用人工变量取得初始可行基，再恢复原目标。写出对偶后用原最优解的正分量和正余量确定对偶乘子。改变目标系数时重新检查基的检验数。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}第一行减去剩余变量 $x_4$，第二、三行分别加松弛变量 $x_5,x_6$。第一行再加人工变量 $a$，第一阶段为
+\[\begin{aligned}
+ \min\quad &w=a\\
+ s.t.\quad &2x_1-x_2-x_3-x_4+a=5\\
+ &{-}x_1+2x_3+x_5=7\\
+ &x_1+x_2+x_3+x_6=9\\
+ &x_1,x_2,x_3,x_4,x_5,x_6,a\ge0 
+\end{aligned}\]
+取 $(a,x_5,x_6)$ 为初始基，$B_0=I_3$，非基变量置零即得 $x_B^{(0)}=(5,7,9)\T$。
+表中 $\bar a_j=B^{-1}a_j$，$\bar b=B^{-1}b$，检验数 $\sigma_j=c_B\T\bar a_j-c_j$，右下角为 $c_B\T\bar b$。由 $z=c_B\T\bar b-\sum_{j\text{ 非基}}\sigma_jx_j$，极小化时选正检验数的列入基。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+a&1&\ans{2}&-1&-1&-1&0&0&1&5\\
+x_5&0&-1&0&2&0&1&0&0&7\\
+x_6&0&1&1&1&0&0&1&0&9\\\midrule
+\sigma&&2&-1&-1&-1&0&0&0&5\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $2$。对该列正系数作最小比值检验，得到
+\[
+ a\colon\ \frac{5}{2}=\frac{5}{2},\qquad x_6\colon\ \frac{9}{1}=9.
+\]
+故 $a$ 出基，主元为 $2$。依次作行变换
+\[
+ R_{1}\gets \frac{1}{2}R_{1},\qquad R_{2}\gets R_{2}+R_{1},\qquad R_{3}\gets R_{3}-R_{1}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{5.0pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&a&\bar b\\\midrule
+x_1&0&1&-\frac{1}{2}&-\frac{1}{2}&-\frac{1}{2}&0&0&\frac{1}{2}&\frac{5}{2}\\
+x_5&0&0&-\frac{1}{2}&\frac{3}{2}&-\frac{1}{2}&1&0&\frac{1}{2}&\frac{19}{2}\\
+x_6&0&0&\frac{3}{2}&\frac{3}{2}&\frac{1}{2}&0&1&-\frac{1}{2}&\frac{13}{2}\\\midrule
+\sigma&&0&0&0&0&0&0&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+人工变量已出基且 $w=0$，所以其余变量构成原标准形的基本可行解。删去人工列，保留当前基 $(x_1,x_5,x_6)$，恢复原目标成本 $c=(-3,4,2,0,0,0)\T$ 和 $c_B=(-3,0,0)\T$，用当前表列重算检验数。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_1&-3&1&-\frac{1}{2}&-\frac{1}{2}&-\frac{1}{2}&0&0&\frac{5}{2}\\
+x_5&0&0&-\frac{1}{2}&\frac{3}{2}&-\frac{1}{2}&1&0&\frac{19}{2}\\
+x_6&0&0&\frac{3}{2}&\frac{3}{2}&\ans{\frac{1}{2}}&0&1&\frac{13}{2}\\\midrule
+\sigma&&0&-\frac{5}{2}&-\frac{1}{2}&\frac{3}{2}&0&0&-\frac{15}{2}\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_4$ 入基，检验数为 $\frac{3}{2}$。对该列正系数作最小比值检验，得到
+\[
+ x_6\colon\ \frac{13}{2} \div \frac{1}{2}=13.
+\]
+故 $x_6$ 出基，主元为 $\frac{1}{2}$。依次作行变换
+\[
+ R_{3}\gets 2R_{3},\qquad R_{1}\gets R_{1}+\frac{1}{2}R_{3},\qquad R_{2}\gets R_{2}+\frac{1}{2}R_{3}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_1&-3&1&1&1&0&0&1&9\\
+x_5&0&0&1&3&0&1&1&16\\
+x_4&0&0&3&3&1&0&2&13\\\midrule
+\sigma&&0&-7&-5&0&0&-3&-27\\\bottomrule
+\end{array}
+\]\endgroup\par
+终表检验数均非正。令非基变量 $x_2=x_3=x_6=0$，读得 $x_1=9$、$x_5=16$、$x_4=13$。故原问题的最优解为 ${x^*=(9,0,0)\T}$，最优值为 ${z^*=-27}$。
+\par\needspace{3.3\baselineskip}\si{（2）}极小化原问题的第一行为 $\ge$ 型，取 $y_1\ge0$。第二、三行为 $\le$ 型，取 $y_2,y_3\le0$。这样任意可行 $x,y$ 有 $b\T y\le y\T Ax$。再由 $x\ge0$，对偶列约束取 $A\T y\le c$，使 $y\T Ax\le c\T x$。逐列写出对偶为
+\[\begin{aligned}
+ \max\quad &5y_1+7y_2+9y_3\\
+ s.t.\quad &2y_1-y_2+y_3\le-3\\
+ &{-}y_1+y_3\le4\\
+ &{-}y_1+2y_2+y_3\le2\\
+ &y_1\ge0,\quad y_2,y_3\le0 
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（3）}由终表读得 $x_4=13$、$x_5=16$，互补松弛给出 $13y_1=16y_2=0$，故 $y_1=y_2=0$。$x_1^*=9>0$ 使第一条对偶约束取等，即 $2y_1-y_2+y_3=-3$，得 $y_3=-3$。检验两条剩余对偶约束分别为 $-3\le4$、$-3\le2$，且乘子符号正确。原、对偶可行解的目标值均为 $-27$，故 ${y^*=(0,0,-3)\T}$ 是对偶最优解。这三个必要条件已唯一确定该解。
+\par\needspace{3.3\baselineskip}\si{（4）}保持原右端和终表基 $(x_1,x_5,x_4)$。$x_1+x_2+x_3+x_6=9$ 给出 $x_1=9-x_2-x_3-x_6$，故将 $x_1$ 的成本改为 $c_1$ 后，
+\[z=9c_1+(4-c_1)x_2+(2-c_1)x_3-c_1x_6.\]
+原基的三个基值均为正，任一非基变量均可单独从零增加一个小量，故原解保持最优当且仅当三个非基变量的系数均非负，即 $c_1\le4$、$c_1\le2$、$c_1\le0$，合并得 $c_1\le0$。在端点 $c_1=0$，$x_6$ 的系数为零，原解仍最优但不唯一。
+\par\needspace{3.3\baselineskip}\si{（5）}恢复 $c_1=-3$ 并令 $c_2=-6$。$x_2$ 在原终表中为非基变量，故基成本不变。仅 $\sigma_2$ 由 $-7$ 增至 $-7+[4-(-6)]=3$。基值仍可行，继续作原始单纯形换基。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_1&-3&1&1&1&0&0&1&9\\
+x_5&0&0&1&3&0&1&1&16\\
+x_4&0&0&\ans{3}&3&1&0&2&13\\\midrule
+\sigma&&0&3&-5&0&0&-3&-27\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $3$。对该列正系数作最小比值检验，得到
+\[
+ x_1\colon\ \frac{9}{1}=9,\qquad x_5\colon\ \frac{16}{1}=16,\qquad x_4\colon\ \frac{13}{3}=\frac{13}{3}.
+\]
+故 $x_4$ 出基，主元为 $3$。依次作行变换
+\[
+ R_{3}\gets \frac{1}{3}R_{3},\qquad R_{1}\gets R_{1}-R_{3},\qquad R_{2}\gets R_{2}-R_{3}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_1&-3&1&0&0&-\frac{1}{3}&0&\frac{1}{3}&\frac{14}{3}\\
+x_5&0&0&0&2&-\frac{1}{3}&1&\frac{1}{3}&\frac{35}{3}\\
+x_2&-6&0&1&1&\frac{1}{3}&0&\frac{2}{3}&\frac{13}{3}\\\midrule
+\sigma&&0&0&-8&-1&0&-5&-40\\\bottomrule
+\end{array}
+\]\endgroup\par
+检验数均非正。置 $x_3=x_4=x_6=0$，得 $x_1=\frac{14}{3}$、$x_5=\frac{35}{3}$、$x_2=\frac{13}{3}$。改价后的最优解为 ${x^*=\left(\frac{14}{3},\frac{13}{3},0\right)\T}$，最优值为 $-3\cdot\frac{14}{3}-6\cdot\frac{13}{3}={-40}$。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}先解原点处的等式约束驻点方程，再将约束代入目标，以目标差的二次项和四次项判断局部极小性。\par\nobreak\noindent\key{【详解】}%
+设 $f(x)=(x_1-1)^2+x_2^2$、$h(x)=x_1-\frac{x_2^2}{\beta}$。取自由乘子 $\lambda\in\R$，拉格朗日函数及 KKT 方程为
+\[\begin{gathered}
+ L(x,\lambda)=(x_1-1)^2+x_2^2+\lambda\left(x_1-\frac{x_2^2}{\beta}\right),\\
+ 2(x_1-1)+\lambda=0,\qquad
+ 2x_2-\frac{2\lambda x_2}{\beta}=0,\qquad
+ x_1-\frac{x_2^2}{\beta}=0 .
+\end{gathered}\]
+代入原点，第一式解得 $\lambda=2$，第二式及约束均为 $0=0$。故对每个 $\beta\ne0$，原点都是 KKT 点。
+\par 每个可行点都可唯一写成 $x(t)=\left(\frac{t^2}{\beta},t\right)\T$，其中 $t=x_2$。$t\to0$ 等价于可行点趋于原点。目标差为
+\[f(x(t))-f(x(0))=t^2\left(1-\frac{2}{\beta}+\frac{t^2}{\beta^2}\right).\]
+若 $1-\frac{2}{\beta}\ge0$，则任意 $t\ne0$ 的目标差为正，包括 $\beta=2$ 时的纯四次项。若 $1-\frac{2}{\beta}<0$，取 $0<|t|<|\beta|\sqrt{\frac{2}{\beta}-1}$，则括号内为负，因此有任意靠近原点的可行点使目标降低。对 $\beta<0$，二次项系数为正。对 $\beta>0$，系数非负等价于 $\beta\ge2$。故原点为局部极小点当且仅当 ${\beta<0\text{ 或 }\beta\ge2}$，在这些情形下为严格极小点。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}对两个点取凸组合，再以各自的正尺度重新确定权重，使新点的归一化向量成为两个原归一化向量的凸组合。\par\nobreak\noindent\key{【详解】}%
+定义域 $D=(0,\infty)\times\R_+^n$ 是凸集。任取 $(\tau_1,x^{(1)}),(\tau_2,x^{(2)})\in D$ 及 $\theta\in[0,1]$，设
+\[\tau=\theta\tau_1+(1-\theta)\tau_2>0,\qquad
+ x=\theta x^{(1)}+(1-\theta)x^{(2)}\in\R_+^n.\]
+为将 $\frac{x}{\tau}$ 写成 $\frac{x^{(1)}}{\tau_1}$ 与 $\frac{x^{(2)}}{\tau_2}$ 的凸组合，给第一项系数 $a=\frac{\theta\tau_1}{\tau}$、第二项系数 $b=\frac{(1-\theta)\tau_2}{\tau}$。两数非负，且 $a+b=\frac{\theta\tau_1+(1-\theta)\tau_2}{\tau}=1$。逐项相乘可检验
+\[a\frac{x^{(1)}}{\tau_1}+b\frac{x^{(2)}}{\tau_2}
+=\frac{\theta x^{(1)}+(1-\theta)x^{(2)}}{\tau}
+=\frac{x}{\tau}.\]
+因为两个原归一化向量均在 $\R_+^n$ 中，凸函数 $f$ 的定义给出
+\[\begin{aligned}
+ F(\tau,x)&=\tau f\left(a\frac{x^{(1)}}{\tau_1}+b\frac{x^{(2)}}{\tau_2}\right)\\
+ &\le\tau a f\left(\frac{x^{(1)}}{\tau_1}\right)+\tau b f\left(\frac{x^{(2)}}{\tau_2}\right)\\
+ &=\theta F(\tau_1,x^{(1)})+(1-\theta)F(\tau_2,x^{(2)}).
+\end{aligned}\]
+这就是 $F$ 在 $D$ 上的凸性不等式。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}分别计算迭代两个分支的目标差，再检查最优点是否保持不动。\par\nobreak\noindent\key{【详解】}%
+记 $x=x^{(k)}$、$x^+=x^{(k+1)}$。若 $x\le1$，则 $|x^+|-|x|=\frac{|x|}{2}-|x|=-\frac{|x|}{2}$，故 $x\ne0$ 时严格下降，$x=0$ 时保持最优值 $0$。若 $x>1$，则 $x^+=\frac{x+1}{2}>1$，因而 $|x^+|-|x|=\frac{1-x}{2}<0$。每次从非最优点迭代都严格降低目标值，从最优点出发保持不动，因此该算法是下降算法。
+\par\needspace{7\baselineskip}\secsol{六}\par\nobreak\noindent\key{【思路】}先由零投影把梯度写成活动行法向量的线性组合。删行后只剩被删行的投影项，由其系数的符号分别验证可行性和严格下降性。\par\nobreak\noindent\key{【详解】}%
+令 $g=\g f(\bx)$、$M=A_1A_1\T$，任意非零 $v$ 有 $v\T Mv=\nn{A_1\T v}^2>0$，故 $M$ 可逆。由 $d=-Pg=0$ 和 $u=M^{-1}A_1g$ 得
+\[g=A_1\T M^{-1}A_1g=A_1\T u.\]
+\par\needspace{3.3\baselineskip}\si{（1）}对约束 $b-Ax\le0$ 定义拉格朗日函数 $L(x,\lambda)=f(x)+\lambda\T(b-Ax)$。取活动行的乘子为 $u$，非活动行的乘子为零。驻点方程 $\g_x L(\bx,\lambda)=g-A\T\lambda=0$ 由上式成立。$\bx$ 由题设可行，且 $u\ge0$ 保证对偶可行。对活动行，余量 $a_i\T\bx-b_i=0$。对非活动行，$\lambda_i=0$。因此逐项均有 $\lambda_i(a_i\T\bx-b_i)=0$，全部 KKT 条件成立。
+\par\needspace{3.3\baselineskip}\si{（2）}记被删行为 $a_j\T$，将 $u_j$ 从 $u$ 删除后记剩下的向量为 $u'$。由前式
+\[g=B_1\T u'+u_j a_j.\]
+$B_1$ 的行仍线性无关，故 $B_1B_1\T$ 可逆。若删后无活动行，约定 $P'=I$，以下结论同样成立。按定义直接相乘得
+\[(P')\T=P',\qquad B_1P'=0,\qquad
+ P'B_1\T=0,\qquad (P')^2=P'-B_1\T(B_1B_1\T)^{-1}B_1P'=P'.\]
+将梯度分解式左乘 $P'$，利用 $P'B_1\T=0$ 消去保留下来的活动行，得
+\[P'g=P'B_1\T u'+u_jP'a_j=u_jP'a_j,\qquad d'=-P'g=-u_jP'a_j.\]
+若 $P'a_j=0$，定义式给出 $a_j=B_1\T(B_1B_1\T)^{-1}B_1a_j$，即被删行可由其余行线性表示，违反 $A_1$ 行满秩。故 $P'a_j\ne0$，且由 $u_j<0$ 得
+\[B_1d'=0,\qquad
+ a_j\T d'=-u_j a_j\T P'a_j=-u_j\nn{P'a_j}^2>0.\]
+未删的活动行沿 $d'$ 仍取等，被删行的余量为 $t a_j\T d'>0$。原非活动行只有有限条，且余量均为正，由连续性，充分小的 $t>0$ 使这些余量仍为正。因此 $\bx+td'$ 小步可行。又因 $P'g=u_jP'a_j\ne0$，
+\[g\T d'=-g\T P'g=-\nn{P'g}^2<0.\]
+可微性给出 $f(\bx+td')-f(\bx)=t g\T d'+o(t)$，充分小的 $t>0$ 使该差严格为负，故 $d'$ 是下降可行方向。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2008–2009 回忆版}{year08}
+\beginpaper{q}{08}{2008–2009}{回忆版}{期末试题}
+\beginorig
+\begingroup\setlength{\parskip}{2pt}\renewcommand{\partspace}{\par\addvspace{4pt}}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\orig{一、}\bfh{填空与判断}（30 分）
+\itm{1}考虑问题 $\min\{x_1x_2\mid x_1+x_2+x_3=2,\ x_1-2x_2\le-3\}$。\follow 其惩罚函数为\blank[25]。
+\itm{2}考虑问题 $\min\{(x_1-1)^2+(x_2+1)^2\mid -x_1+x_2-1\ge0\}$。\follow 其对偶问题为\blank[25]。
+\itm{3}设 $f(x)=\fpos$。\follow 在 $(1,1)\T$ 处，牛顿方向为\blank[6]，最速下降方向为\blank[6]。\follow 给出两个关于 $\g^2 f(x)$ 共轭的方向\blank[10]。\follow 从原点沿 $d=(0,-2)\T$ 作精确一维搜索，最优步长 $\lambda_1=$\blank[5]。
+\itm{4}已知 $f_1(x)$ 和 $f_2(x)$ 为凸函数。 $\min\{f_1(x),f_2(x)\}$ 为凸函数。\tf\follow $\max\{f_1(x),f_2(x)\}$ 为凸函数。\tf
+\itm{5}考虑线性规划
+\[
+\begin{aligned}
+ \min\quad &{-}2x_1+x_2\\
+ s.t.\quad &x_1+x_2+x_3\ge4\\
+ &x_1+2x_2+2x_3\le6\\
+ &x_1,x_2,x_3\ge0
+\end{aligned}
+\]
+其一个基本可行解为\blank[8]。
+\orig{二、}（18 分）\par\nobreak
+\ii{1}在初始单纯形表中填入 $b_1,b_2,b_3$ 的值。已知 $c_B=(0,0,0)\T$。
+\[
+ \setlength{\arraycolsep}{11pt}\renewcommand{\arraystretch}{1.0}
+ \begin{array}{crrrrrrr}\toprule
+ &x_1&x_2&x_3&x_4&x_5&x_6&b\\\midrule
+ x_4&3&1&1&1&0&0&b_1\\ x_5&1&-1&2&0&1&0&b_2\\
+ x_6&1&1&-1&0&0&1&b_3\\\midrule
+ &2&-1&1&0&0&0&0\\\bottomrule
+ \end{array}
+\]
+\par\nobreak\noindent\makebox[\linewidth][c]{$b_1=$\blank[5]，\qquad $b_2=$\blank[5]，\qquad $b_3=$\blank[5]。}
+\ii{2}在最优单纯形表中填入相应的数值。
+\[
+ \setlength{\arraycolsep}{10pt}
+ \renewcommand{\arraystretch}{1.20}\begin{array}{crrrrrrr}\toprule
+ &x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+ x_4&\cellgap&\cellgap&\cellgap&1&-1&-2&10\\
+ x_1&\cellgap&\cellgap&\cellgap&0&\frac{1}{2}&\frac{1}{2}&15\\
+ x_2&\cellgap&\cellgap&\cellgap&0&-\frac{1}{2}&\frac{1}{2}&5\\\midrule
+ &\cellgap&\cellgap&\cellgap&\cellgap&\cellgap&\cellgap&\cellgap\\\bottomrule
+ \end{array}
+\]\par\endgroup
+\newpage
+\orig{三、}（15 分）考虑线性规划
+\[
+\begin{aligned}
+ \min\quad &{-}10x_1-5x_2\\
+ s.t.\quad &3x_1+4x_2\le9\\
+ &5x_1+2x_2\le8\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+给定最优单纯形表如下。
+\[
+ \setlength{\arraycolsep}{12pt}
+ \renewcommand{\arraystretch}{1.30}\begin{array}{crrrrr}\toprule
+ &x_1&x_2&x_3&x_4&\bar b\\\midrule
+ x_2&0&1&\frac{5}{14}&-\frac{3}{14}&\frac{3}{2}\\ x_1&1&0&-\frac{1}{7}&\frac{2}{7}&1\\\midrule
+ &0&0&-\frac{5}{14}&-\frac{25}{14}&-\frac{35}{2}\\\bottomrule
+ \end{array}
+\]
+\ii{1}变量 $x_2$ 对应的 $c_2$ 从 $-5$ 变化到 $-2$ 时，最优性是否改变？求出新的最优解。
+\ii{2}求在最优性不变的情况下，右端的 $b_2$ 的变化范围。
+\ii{3}当右端列向量从 $(9,8)\T$ 变化到 $(11,19)\T$ 时，求最优值的变化量。注意最优性已经改变，用对偶单纯形法重新计算。
+\orig{四、}（17 分）考虑下列非线性规划问题。
+\[
+\begin{aligned}
+ \min\quad &\tfrac12\bigl[(x_1-1)^2+x_2^2\bigr]\\
+ s.t.\quad &{-}x_1+\beta x_2^2=0
+\end{aligned}
+\]
+讨论 $\beta$ 取何值时，$\bx=(0,0)\T$ 是局部最优解？
+\orig{五、}（20 分）考虑 $\min\{f(x)\mid Ax=b\}$，其中 $A\in\R^{m\times n}$，$b\in\R^m$，$x$ 可行。将变量分为基变量和非基变量，作分解
+\[
+ A=(B,N),\qquad x=\m{x_B\\x_N},\qquad x_B=B^{-1}b-B^{-1}Nx_N .
+\]
+目标函数可表示成只含非基变量的函数 $F(x_N)=f(x_B(x_N),x_N)$，其梯度称为既约梯度。
+\[
+ r(x_N)=\g F(x_N)=\g_{x_N} f(x_B(x_N),x_N)-(B^{-1}N)\T\g_{x_B} f(x_B(x_N),x_N).
+\]
+构造搜索方向 $d=(d_B\T,d_N\T)\T$，使 $d_N=-r(x_N),\ d_B=-B^{-1}Nd_N$。
+\ii{1}证明 $d\ne0$ 时，$d$ 是下降可行方向。
+\ii{2}证明 $d=0$ 的充要条件是 $x$ 为 KKT 点。
+\endgroup
+\finish
+\beginpaper{s}{08}{2008–2009}{回忆版}{参考解答}
+\begingroup
+\par\needspace{8\baselineskip}\secsol{一}\bfh{填空与判断}\par\nobreak
+\par\needspace{5.7\baselineskip}\si{（1）}\par\nobreak\noindent\key{【思路】}分别用等式残差和不等式的正部构造平方外罚项。\par\nobreak\noindent\key{【详解】}等式的残差为 $x_1+x_2+x_3-2$，对其平方作惩罚。将不等式写成 $x_1-2x_2+3\le0$，罚其正部的平方。取参数 $\rho>0$，平方外罚函数为
+\[{F_\rho(x)=x_1x_2+\rho\bigl[(x_1+x_2+x_3-2)^2+\max\{x_1-2x_2+3,0\}^2\bigr]}.\]
+两项罚值均非负，总罚值为零恰好对应两条原约束同时满足。
+\par\needspace{5.7\baselineskip}\si{（2）}\par\nobreak\noindent\key{【思路】}对唯一不等式引入非负乘子，再把拉格朗日函数关于原变量最小化。\par\nobreak\noindent\key{【详解】}将约束写为 $x_1-x_2+1\le0$，对 $u\ge0$ 取
+\[L(x_1,x_2,u)=(x_1-1)^2+(x_2+1)^2+u(x_1-x_2+1).\]
+驻点方程为 $2(x_1-1)+u=0$、$2(x_2+1)-u=0$，故 $x_1=1-\frac{u}{2}$、$x_2=-1+\frac{u}{2}$。固定 $u$ 时，
+\[\g_x^2 L=\m{2&0\\0&2}\succ0,\]
+故该驻点给出全局下确界
+\[q(u)=2\left(\frac{u}{2}\right)^2+u(3-u)=3u-\frac{u^2}{2}.\]
+因此对偶为 ${\max_{u\ge0}\left(3u-\frac{u^2}{2}\right)}$。
+\par\needspace{5.7\baselineskip}\si{（3）}\par\nobreak\noindent\key{【思路】}先求导列牛顿方程，再分别用负梯度、海森矩阵 内积和一元极小值回答其余各空。\par\nobreak\noindent\key{【详解】}由求导得
+\[\g f(x)=\m{4x_1-2x_2+4\\4x_2-2x_1+6},\qquad
+ H=\g^2 f(x)=\m{4&-2\\-2&4},\qquad
+ \g f\left(\m{1\\1}\right)=\m{6\\8}.\]
+解 $Hd_{\rm N}=-\g f$，并取负梯度作为欧氏最速下降方向，得到
+\[{d_{\rm N}=-\frac{1}{12}\m{4&2\\2&4}\m{6\\8}
+=\m{-\frac{10}{3}\\-\frac{11}{3}}},\qquad
+ {d_{\rm SD}=\m{-6\\-8}}.\]
+一对共轭方向可取 ${p=(1,0)\T,\quad q=(1,2)\T}$，因为
+\[p\T Hq=\m{1&0}\m{4&-2\\-2&4}\m{1\\2}=\m{1&0}\m{0\\6}=0.\]
+最后沿题给方向从原点搜索，$\phi(t)=f\left((0,-2t)\T\right)=8t^2-12t$，$t\ge0$。$\phi'(t)=16t-12$ 仅在 $t=\frac{3}{4}$ 为零，且 $\phi''(t)=16>0$，故 ${\lambda_1=\frac{3}{4}}$。
+\par\needspace{5.7\baselineskip}\si{（4）}\par\nobreak\noindent\key{【思路】}用两条相交直线检验逐点最小值，再直接对逐点最大值验证凸性不等式。\par\nobreak\noindent\key{【详解】}错、对。对第一个命题，取 $f_1(t)=t$、$f_2(t)=-t$。两者均为仿射函数，逐点最小值 $G(t)=-|t|$ 满足
+\[G(0)=0> -1=\frac{G(-1)+G(1)}{2}.\]
+故 $G$ 不凸。对第二个命题，令 $F(x)=\max\{f_1(x),f_2(x)\}$。对共同凸定义域内的任意 $x,y$ 和 $\theta\in[0,1]$，对 $i=1,2$ 分别有
+\[f_i(\theta x+(1-\theta)y)\le\theta f_i(x)+(1-\theta)f_i(y)
+\le\theta F(x)+(1-\theta)F(y).\]
+左端取两者的最大值，得到 $F(\theta x+(1-\theta)y)\le\theta F(x)+(1-\theta)F(y)$，所以 $F$ 凸。
+\par\needspace{5.7\baselineskip}\si{（5）}\par\nobreak\noindent\key{【思路】}将两行化为标准形，选取独立列并检查所得基值的符号。\par\nobreak\noindent\key{【详解】}令 $s_1,s_2\ge0$，约束化为
+\[x_1+x_2+x_3-s_1=4,\qquad x_1+2x_2+2x_3+s_2=6.\]
+取基变量 $x_1,x_2$，基矩阵满足
+\[B=\m{1&1\\1&2},\qquad \det B=2-1=1.\]
+令 $x_3=s_1=s_2=0$，则 $x_1+x_2=4$、$x_1+2x_2=6$，相减得 $x_2=2$，从而 $x_1=2$。各分量均非负，两条原不等式取等，因此 ${x=(2,2,0)\T}$ 是基本可行解。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}从最优表的松弛变量列读出 $B^{-1}$，再由 $b=B\bar b$ 还原右端，补齐各列及检验数。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}初始基为 $(x_4,x_5,x_6)$，$B_0=I_3$，故最优表中这三列构成 $B^{-1}$。按最优表的基序 $(x_4,x_1,x_2)$，有
+\[B=\m{1&3&1\\0&1&-1\\0&1&1},\qquad
+ B^{-1}=\m{1&-1&-2\\0&\frac{1}{2}&\frac{1}{2}\\0&-\frac{1}{2}&\frac{1}{2}}.\]
+已知 $B^{-1}b=(10,15,5)\T$，左乘 $B$ 得
+\[b=\m{1&3&1\\0&1&-1\\0&1&1}\m{10\\15\\5}
+=\m{10+45+5\\15-5\\15+5}
+={\m{60\\10\\20}}.\]
+\par\needspace{3.3\baselineskip}\si{（2）}最优基列满足 $B^{-1}a_4=(1,0,0)\T$、$B^{-1}a_1=(0,1,0)\T$、$B^{-1}a_2=(0,0,1)\T$。其余未给出的约束系数是 $x_3$ 列，直接计算
+\[B^{-1}a_3=\m{1&-1&-2\\0&\frac{1}{2}&\frac{1}{2}\\0&-\frac{1}{2}&\frac{1}{2}}\m{1\\2\\-1}
+=\m{1\\\frac{1}{2}\\-\frac{3}{2}}.\]
+沿用极小化约定 $\sigma_j=c_B\T B^{-1}a_j-c_j$。初始 $c_B=(0,0,0)\T$，已给底行等于 $-c\T$，故 $c=(-2,1,-1,0,0,0)\T$。在最优表中 $c_B=(0,-2,1)\T$，三个非基变量的检验数为
+\[\begin{aligned}
+ \sigma_3&=0\cdot1-2\cdot\frac{1}{2}+1\cdot\left(-\frac{3}{2}\right)-(-1)=-\frac{3}{2},\\
+ \sigma_5&=0\cdot(-1)-2\cdot\frac{1}{2}+1\cdot\left(-\frac{1}{2}\right)-0=-\frac{3}{2},\\
+ \sigma_6&=0\cdot(-2)-2\cdot\frac{1}{2}+1\cdot\frac{1}{2}-0=-\frac{1}{2}.
+\end{aligned}\]
+基变量检验数为零，最优表右下角为 $c_B\T\bar b=0\cdot10-2\cdot15+1\cdot5=-25$。填好的最优表为
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&x_6&\bar b\\\midrule
+x_4&0&0&0&1&1&-1&-2&10\\
+x_1&-2&1&0&\frac{1}{2}&0&\frac{1}{2}&\frac{1}{2}&15\\
+x_2&1&0&1&-\frac{3}{2}&0&-\frac{1}{2}&\frac{1}{2}&5\\\midrule
+\sigma&&0&0&-\frac{3}{2}&0&-\frac{3}{2}&-\frac{1}{2}&-25\\\bottomrule
+\end{array}
+\]\endgroup\par
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}改变目标系数时重算检验数，改变右端时重算基值。若基值出现负项而检验数仍满足最优性条件，用对偶单纯形法换基。\par\nobreak\noindent\key{【详解】}%
+题给最优表的基序为 $(x_2,x_1)$。由松弛变量 $x_3,x_4$ 的两列读出基逆，检验数记为 $\sigma_j=c_B\T\bar a_j-c_j$。
+\[B^{-1}=\m{\frac{5}{14}&-\frac{3}{14}\\-\frac{1}{7}&\frac{2}{7}},\qquad
+\bar b=\m{\frac{3}{2}\\1},\qquad c_B=(-5,-10)\T.\]
+\par\needspace{3.3\baselineskip}\si{（1）}只将 $c_2$ 改为 $-2$，基值不变，基成本变为 $(-2,-10)\T$。松弛变量的成本为零，故其检验数为
+\[\m{-2&-10}\m{\frac{5}{14}&-\frac{3}{14}\\-\frac{1}{7}&\frac{2}{7}}
+=\m{\frac{5}{7}&-\frac{17}{7}}.\]
+$\sigma_3>0$，且原基值都为正，可以增加 $x_3$ 以降低目标，原解失去最优性。继续换基如下。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_2&-2&0&1&\ans{\frac{5}{14}}&-\frac{3}{14}&\frac{3}{2}\\
+x_1&-10&1&0&-\frac{1}{7}&\frac{2}{7}&1\\\midrule
+\sigma&&0&0&\frac{5}{7}&-\frac{17}{7}&-13\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_3$ 入基，检验数为 $\frac{5}{7}$。对该列正系数作最小比值检验，得到
+\[
+ x_2\colon\ \frac{3}{2} \div \frac{5}{14}=\frac{21}{5}.
+\]
+故 $x_2$ 出基，主元为 $\frac{5}{14}$。依次作行变换
+\[
+ R_{1}\gets \frac{14}{5}R_{1},\qquad R_{2}\gets R_{2}+\frac{1}{7}R_{1}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_3&0&0&\frac{14}{5}&1&-\frac{3}{5}&\frac{21}{5}\\
+x_1&-10&1&\frac{2}{5}&0&\frac{1}{5}&\frac{8}{5}\\\midrule
+\sigma&&0&-2&0&-2&-16\\\bottomrule
+\end{array}
+\]\endgroup\par
+终表检验数均非正。置非基变量 $x_2=x_4=0$，得 $x_3=\frac{21}{5}$、$x_1=\frac{8}{5}$。因此新最优解为 ${x^*=\left(\frac{8}{5},0\right)\T}$，最优值为 ${-16}$。
+\par\needspace{3.3\baselineskip}\si{（2）}恢复 $c_2=-5$，并保持 $b_1=9$。原基和成本固定，检验数仍为 $\sigma_3=-\frac{5}{14}$、$\sigma_4=-\frac{25}{14}$，均满足最优性检验。原基保持最优当且仅当它仍可行，即
+\[B^{-1}\m{9\\b_2}
+=\m{\frac{5}{14}&-\frac{3}{14}\\-\frac{1}{7}&\frac{2}{7}}\m{9\\b_2}
+=\m{\frac{45-3b_2}{14}\\\frac{-9+2b_2}{7}}\ge0.\]
+第一项非负给出 $b_2\le15$，第二项非负给出 $b_2\ge\frac{9}{2}$，所以允许范围是 ${\frac{9}{2}\le b_2\le15}$，两个端点各有一个基变量为零。
+\par\needspace{3.3\baselineskip}\si{（3）}同时改右端为 $b'=(11,19)\T$，目标仍为原目标。原基的新右端和基目标值为
+\[\bar b'=\m{\frac{5}{14}&-\frac{3}{14}\\-\frac{1}{7}&\frac{2}{7}}\m{11\\19}
+=\m{-\frac{1}{7}\\\frac{27}{7}},\qquad
+ \m{-5&-10}\m{-\frac{1}{7}\\\frac{27}{7}}=-\frac{265}{7}.\]
+$x_2$ 的基值为负，原基不可行。检验数保持非正，故使用对偶单纯形法。$x_2$ 行中只有 $x_4$ 列为负，允许它入基并消去负右端。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_2&-5&0&1&\frac{5}{14}&\ans{-\frac{3}{14}}&-\frac{1}{7}\\
+x_1&-10&1&0&-\frac{1}{7}&\frac{2}{7}&\frac{27}{7}\\\midrule
+\sigma&&0&0&-\frac{5}{14}&-\frac{25}{14}&-\frac{265}{7}\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_2$ 行的负右端 $-\frac{1}{7}$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_4\colon\ \left(-\frac{25}{14}\right) \div \left(-\frac{3}{14}\right)=\frac{25}{3}.
+\]
+故 $x_4$ 入基，主元为 $-\frac{3}{14}$。依次作行变换
+\[
+ R_{1}\gets -\frac{14}{3}R_{1},\qquad R_{2}\gets R_{2}-\frac{2}{7}R_{1}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_4&0&0&-\frac{14}{3}&-\frac{5}{3}&1&\frac{2}{3}\\
+x_1&-10&1&\frac{4}{3}&\frac{1}{3}&0&\frac{11}{3}\\\midrule
+\sigma&&0&-\frac{25}{3}&-\frac{10}{3}&0&-\frac{110}{3}\\\bottomrule
+\end{array}
+\]\endgroup\par
+新表基值均非负且检验数仍均非正。置 $x_2=x_3=0$，得 $x_1=\frac{11}{3}$、$x_4=\frac{2}{3}$，故新最优解为 $\left(\frac{11}{3},0\right)\T$，新最优值为 $-\frac{110}{3}$。最优值变化量按新值减旧值计算为
+\[{\Delta z=-\frac{110}{3}-\left(-\frac{35}{2}\right)=-\frac{115}{6}}.\]
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}用 $x_2$ 参数化全部可行点，分析目标差的二次项，并在临界参数处继续看四次项。\par\nobreak\noindent\key{【详解】}%
+令 $t=x_2$。约束 $-x_1+\beta x_2^2=0$ 给出所有可行点 $x(t)=(\beta t^2,t)\T$，原点对应 $t=0$。令 $f(x)=\frac{1}{2}[(x_1-1)^2+x_2^2]$，则
+\[\begin{aligned}
+ f(x(t))-f(x(0))
+ &=\frac{1}{2}\bigl[(\beta t^2-1)^2+t^2-1\bigr]\\
+ &=\frac{t^2}{2}\bigl(1-2\beta+\beta^2t^2\bigr).
+\end{aligned}\]
+若 $\beta<\frac{1}{2}$，括号内严格为正，所以每个非零 $t$ 使目标差为正。若 $\beta=\frac{1}{2}$，目标差为 $\frac{t^4}{8}$，对 $t\ne0$ 仍为正。若 $\beta>\frac{1}{2}$，取 $0<|t|<\frac{\sqrt{2\beta-1}}{|\beta|}$，括号内为负。此类可行点可以任意靠近原点，排除其局部极小性。故 ${\beta\le\frac{1}{2}}$，满足条件时原点为严格局部极小点。
+\par\needspace{7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}用既约梯度表示方向导数，再将 KKT 驻点方程分块，消去等式约束乘子。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}由 $\frac{\partial x_B}{\partial x_N}=-B^{-1}N$ 及链式法则，
+\[r=\g F(x_N)=\g_{x_N} f-(B^{-1}N)\T\g_{x_B} f=\g_{x_N} f-N\T B^{-T}\g_{x_B} f.\]
+由 $d_B=-B^{-1}Nd_N$，得到 $Ad=Bd_B+Nd_N=-Nd_N+Nd_N=0$，故 $A(x+td)=Ax+tAd=b$ 对任意实数 $t$ 成立。方向导数为
+\[\begin{aligned}
+ (\g f(x))\T d
+ &=(\g_{x_B} f)\T d_B+(\g_{x_N} f)\T d_N\\
+ &=\bigl[\g_{x_N} f-(B^{-1}N)\T\g_{x_B} f\bigr]\T d_N\\
+ &=r\T(-r)=-\nn{r}^2.
+\end{aligned}\]
+$d\ne0$ 必有 $d_N\ne0$，否则 $d_B=-B^{-1}Nd_N=0$。因此 $r=-d_N\ne0$，方向导数严格为负。由 $f(x+td)=f(x)+t(\g f(x))\T d+o(t)$，充分小的正步长带来严格下降，所以 $d$ 是下降可行方向。
+\par\needspace{3.3\baselineskip}\si{（2）}取等式约束的拉格朗日函数 $L(x,v)=f(x)-v\T(Ax-b)$，其中 $v\in\R^m$ 自由。可行性已知，故 KKT 只需检验驻点方程的两个块
+\[\g_{x_B} f-B\T v=0,\qquad
+ \g_{x_N} f-N\T v=0.\]
+由 $B$ 可逆，第一式唯一给出 $v=(B^{-1})\T\g_{x_B} f$。代回第二式得到
+\[\g_{x_N} f-N\T(B^{-1})\T\g_{x_B} f
+=\g_{x_N} f-(B^{-1}N)\T\g_{x_B} f=r=0.\]
+若 $d=0$，则 $r=-d_N=0$，所解出的 $v$ 满足两个驻点块，从而 $x$ 为 KKT 点。反之若 $x$ 为 KKT 点，则其乘子由第一式确定，第二式迫使 $r=0$，继而 $d_N=0$、$d_B=-B^{-1}Nd_N=0$，所以 $d=0$。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2004–2005 回忆版}{year05}
+\beginpaper{q}{05}{2004–2005}{回忆版}{期末试题}
+\beginorig
+\begingroup\setlength{\parskip}{2.5pt}\renewcommand{\partspace}{\par\addvspace{3.5pt}}\setlength{\jot}{1.25pt}\setlength{\abovedisplayskip}{2.6pt}\setlength{\belowdisplayskip}{2.6pt}\setlength{\belowdisplayshortskip}{2.6pt}
+\orig{必做一、}给定线性规划问题（LPP）。\fn{第二个约束的中间项由 $x_3$ 改作 $x_2$。}
+\[
+\begin{aligned}
+ \max\quad &2x_1+2x_2+x_3\\
+ s.t.\quad &x_1+3x_2+4x_3\ge2\\
+ &2x_1+x_2+3x_3\le3\\
+ &x_1+4x_2+3x_3=5\\
+ &x_1,x_2\ge0\\
+ &x_3\in\R
+\end{aligned}
+\]
+\ii{1}写出 LPP 的标准形式。
+\ii{2}用单纯形法求 LPP 标准形式的最优解和最优值。
+\ii{3}写出 LPP 的对偶形式 DLP。
+\ii{4}求出 DLP 的最优解和最优值。
+\orig{必做二、}从 $(0,0)\T$ 出发，分别用最速下降法和牛顿法迭代两次，求解
+\[
+ \min\ 2x_1^2+2x_1x_2+x_2^2+2x_1-3x_2
+\]
+\orig{必做三、}考虑下列优化问题：
+\[
+\begin{aligned}
+ \min\quad &2x_1^2-4x_1x_2+4x_2^2-6x_1-3x_2\\
+ s.t.\quad &x_1+2x_2\le5\\
+ &3x_1+x_2\le9\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\ii{1}写出 $x^*$ 是最优解的充要条件。
+\ii{2}写出此二次规划的对偶形式。
+\ii{3}求解此二次规划，并写出对应的拉格朗日乘子。
+\orig{选做四、}设 $S\subseteq\R^n$ 为非空仿射空间，$a\in S$。证明存在一组线性无关的向量 $v_1,\ldots,v_k$，使 $S$ 中每一点都能唯一地写成 $a+\sum_{i=1}^k t_iv_i$，且每组实系数都给出 $S$ 中一点。
+\orig{选做五、}给定下列线性规划问题：
+\[
+\begin{aligned}
+ \min\quad &x_1+2x_2\\
+ s.t.\quad &x_1+x_2\ge4\\
+ &x_1+5x_2\ge5\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\ii{1}求解此线性规划，给出最优解和最优值。
+\ii{2}若分别改变目标函数的系数，求使最优解不变的各系数的变化范围。
+\ii{3}若要求 $x$ 为非负整数向量，求解此整数规划。\par\endgroup
+\endgroup
+\finish
+\beginpaper{s}{05}{2004–2005}{回忆版}{参考解答}
+\begingroup
+\par\needspace{7\baselineskip}\secsol{必做一}\par\nobreak\noindent\key{【思路】}先拆分自由变量并用两阶段单纯形法取得原问题最优点，再用互补松弛把对偶约束化为线性方程组。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}将自由变量写成 $x_3=p-q$，其中 $p,q\ge0$。第一式减去剩余变量 $s$，第二式加上松弛变量 $t$，得到标准型
+\[\begin{aligned}
+ \max\quad &z=2x_1+2x_2+p-q\\
+ s.t.\quad &x_1+3x_2+4p-4q-s=2\\
+ &2x_1+x_2+3p-3q+t=3\\
+ &x_1+4x_2+3p-3q=5\\
+ &x_1,x_2,p,q,s,t\ge0
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（2）}第一、第三行分别加入人工变量 $a_1,a_2$。第二行的 $t$ 已有单位列。以 $(a_1,t,a_2)$ 为基，基变量初值为 $(2,3,5)\T$。第一阶段极小化 $w=a_1+a_2$，其余变量成本均为零。
+\par 在各表中，若 $B$ 为当前基，则 $\bar A=B^{-1}A$、$\bar b=B^{-1}b$，检验数为 $\sigma_j=c_B\T\bar a_j-c_j$。将基变量消去后，目标为 $c_B\T\bar b-\sum_{j\notin B}\sigma_jx_j$。极小化选正检验数列，极大化选负检验数列。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{4.3pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&a_1&a_2&\bar b\\\midrule
+a_1&1&1&\ans{3}&4&-4&-1&0&1&0&2\\
+t&0&2&1&3&-3&0&1&0&0&3\\
+a_2&1&1&4&3&-3&0&0&0&1&5\\\midrule
+\sigma&&2&7&7&-7&-1&0&0&0&7\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $7$。对该列正系数作最小比值检验，得到
+\[
+ a_1\colon\ \frac{2}{3}=\frac{2}{3},\qquad t\colon\ \frac{3}{1}=3,\qquad a_2\colon\ \frac{5}{4}=\frac{5}{4}.
+\]
+故 $a_1$ 出基，主元为 $3$。依次作行变换
+\[
+ R_{1}\gets \frac{1}{3}R_{1},\qquad R_{2}\gets R_{2}-R_{1},\qquad R_{3}\gets R_{3}-4R_{1}.
+\]\par
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{4.3pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&a_1&a_2&\bar b\\\midrule
+x_2&0&\frac{1}{3}&1&\frac{4}{3}&-\frac{4}{3}&-\frac{1}{3}&0&\frac{1}{3}&0&\frac{2}{3}\\
+t&0&\frac{5}{3}&0&\frac{5}{3}&-\frac{5}{3}&\frac{1}{3}&1&-\frac{1}{3}&0&\frac{7}{3}\\
+a_2&1&-\frac{1}{3}&0&-\frac{7}{3}&\frac{7}{3}&\ans{\frac{4}{3}}&0&-\frac{4}{3}&1&\frac{7}{3}\\\midrule
+\sigma&&-\frac{1}{3}&0&-\frac{7}{3}&\frac{7}{3}&\frac{4}{3}&0&-\frac{7}{3}&0&\frac{7}{3}\\\bottomrule
+\end{array}
+\]\endgroup
+选 $s$ 入基，检验数为 $\frac{4}{3}$。对该列正系数作最小比值检验，得到
+\[
+ t\colon\ \frac{7}{3} \div \frac{1}{3}=7,\qquad a_2\colon\ \frac{7}{3} \div \frac{4}{3}=\frac{7}{4}.
+\]
+故 $a_2$ 出基，主元为 $\frac{4}{3}$。依次作行变换
+\[
+ R_{3}\gets \frac{3}{4}R_{3},\qquad R_{1}\gets R_{1}+\frac{1}{3}R_{3},\qquad R_{2}\gets R_{2}-\frac{1}{3}R_{3}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{4.3pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&a_1&a_2&\bar b\\\midrule
+x_2&0&\frac{1}{4}&1&\frac{3}{4}&-\frac{3}{4}&0&0&0&\frac{1}{4}&\frac{5}{4}\\
+t&0&\frac{7}{4}&0&\frac{9}{4}&-\frac{9}{4}&0&1&0&-\frac{1}{4}&\frac{7}{4}\\
+s&0&-\frac{1}{4}&0&-\frac{7}{4}&\frac{7}{4}&1&0&-1&\frac{3}{4}&\frac{7}{4}\\\midrule
+\sigma&&0&0&0&0&0&0&-1&-1&0\\\bottomrule
+\end{array}
+\]\endgroup\par
+第一阶段达到 $w=0$，两个人工变量都已出基。删去两个人工变量列，保留基 $(x_2,t,s)$，恢复极大化目标 $2x_1+2x_2+p-q$，用基成本 $(2,0,0)\T$ 重算检验数。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&\bar b\\\midrule
+x_2&2&\frac{1}{4}&1&\frac{3}{4}&-\frac{3}{4}&0&0&\frac{5}{4}\\
+t&0&\ans{\frac{7}{4}}&0&\frac{9}{4}&-\frac{9}{4}&0&1&\frac{7}{4}\\
+s&0&-\frac{1}{4}&0&-\frac{7}{4}&\frac{7}{4}&1&0&\frac{7}{4}\\\midrule
+\sigma&&-\frac{3}{2}&0&\frac{1}{2}&-\frac{1}{2}&0&0&\frac{5}{2}\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $-\frac{3}{2}$。对该列正系数作最小比值检验，得到
+\[
+ x_2\colon\ \frac{5}{4} \div \frac{1}{4}=5,\qquad t\colon\ \frac{7}{4} \div \frac{7}{4}=1.
+\]
+故 $t$ 出基，主元为 $\frac{7}{4}$。依次作行变换
+\[
+ R_{2}\gets \frac{4}{7}R_{2},\qquad R_{1}\gets R_{1}-\frac{1}{4}R_{2},\qquad R_{3}\gets R_{3}+\frac{1}{4}R_{2}.
+\]\par
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&\bar b\\\midrule
+x_2&2&0&1&\frac{3}{7}&-\frac{3}{7}&0&-\frac{1}{7}&1\\
+x_1&2&1&0&\frac{9}{7}&-\frac{9}{7}&0&\frac{4}{7}&1\\
+s&0&0&0&-\frac{10}{7}&\ans{\frac{10}{7}}&1&\frac{1}{7}&2\\\midrule
+\sigma&&0&0&\frac{17}{7}&-\frac{17}{7}&0&\frac{6}{7}&4\\\bottomrule
+\end{array}
+\]\endgroup
+选 $q$ 入基，检验数为 $-\frac{17}{7}$。对该列正系数作最小比值检验，得到
+\[
+ s\colon\ 2 \div \frac{10}{7}=\frac{7}{5}.
+\]
+故 $s$ 出基，主元为 $\frac{10}{7}$。依次作行变换
+\[
+ R_{3}\gets \frac{7}{10}R_{3},\qquad R_{1}\gets R_{1}+\frac{3}{7}R_{3},\qquad R_{2}\gets R_{2}+\frac{9}{7}R_{3}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrrr}\toprule
+x_B&c_B&x_1&x_2&p&q&s&t&\bar b\\\midrule
+x_2&2&0&1&0&0&\frac{3}{10}&-\frac{1}{10}&\frac{8}{5}\\
+x_1&2&1&0&0&0&\frac{9}{10}&\frac{7}{10}&\frac{14}{5}\\
+q&-1&0&0&-1&1&\frac{7}{10}&\frac{1}{10}&\frac{7}{5}\\\midrule
+\sigma&&0&0&0&0&\frac{17}{10}&\frac{11}{10}&\frac{37}{5}\\\bottomrule
+\end{array}
+\]\endgroup\par
+末表右端均非负且检验数均非负。令非基变量 $p=s=t=0$，得到标准型的一个最优解及最优值
+\[{(x_1,x_2,p,q,s,t)\T
+=\left(\frac{14}{5},\frac{8}{5},0,\frac{7}{5},0,0\right)\T,\qquad z^*=\frac{37}{5}.}\]
+末表的目标表达式为 $z=\frac{37}{5}-\frac{17}{10}s-\frac{11}{10}t$，故所有最优解都满足 $s=t=0$。$p,q$ 的两列互为相反数，保持 $s=t=0$ 时，令 $p\ge0$ 同时令 $q=\frac{7}{5}+p$，便得到全部标准型最优解。它们还原为同一个原问题最优点 $x^*=\left(\frac{14}{5},\frac{8}{5},-\frac{7}{5}\right)\T$。
+\par\Needspace{17\baselineskip}
+\par\needspace{3.3\baselineskip}\si{（3）}将三行分别用 $y_1,y_2,y_3$ 加权。为获得极大化目标的上界，第一行取非正乘子，第二行取非负乘子，第三行取自由乘子。由于 $x_1,x_2\ge0$，其加权系数至少等于对应的目标系数。$x_3$ 可正可负，因此其系数必须恰等于目标系数。DLP 为
+\[\begin{aligned}
+ \min\quad &2y_1+3y_2+5y_3\\
+ s.t.\quad &y_1+2y_2+y_3\ge2\\
+ &3y_1+y_2+4y_3\ge2\\
+ &4y_1+3y_2+3y_3=1\\
+ &y_1\le0,\quad y_2\ge0,\quad y_3\in\R 
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（4）}因原最优点的 $x_1^*,x_2^*$ 都为正，互补松弛要求对偶前两行取等。由第一式 $y_3=2-y_1-2y_2$，代入后两式得
+\[y_1+7y_2=6,\qquad y_1-3y_2=-5.\]
+两式相减得 $10y_2=11$，再由第二式求 $y_1$，最后回代求 $y_3$，得到
+\[{y^*=\left(-\frac{17}{10},\frac{11}{10},\frac32\right)\T.}\]
+该解满足三个对偶约束和乘子符号条件。代入目标有
+\[2\left(-\frac{17}{10}\right)+3\cdot\frac{11}{10}+5\cdot\frac32=\frac{37}{5}=z^*.\]
+由弱对偶性，此对偶可行点为最优解，最优值为 $\frac{37}{5}$。任何对偶最优解都须满足上面的三个等式，因此解唯一。
+\par\needspace{7\baselineskip}\secsol{必做二}\par\nobreak\noindent\key{【思路】}最速下降法用方向导数求精确步长。常海森矩阵的二次目标用满步牛顿法可直接达到驻点。\par\nobreak\noindent\key{【详解】}%
+目标函数的梯度和海森矩阵分别为
+\[g(x)=\m{4x_1+2x_2+2\\2x_1+2x_2-3},\qquad H=\m{4&2\\2&2}.\]
+$H$ 的两个顺序主子式为 $4,4$，故 $H\succ0$。对任意 $d\ne 0$，
+\[f(x+\alpha d)=f(x)+\alpha g(x)\T d+\frac{\alpha^2}{2}d\T Hd.\]
+求导得精确最优步长 $\alpha=-\frac{g(x)\T d}{d\T Hd}$。当方向取 $d=-g(x)$ 时，$\alpha=\frac{g(x)\T g(x)}{g(x)\T Hg(x)}$。
+\par 最速下降法从 $x^{(0)}=(0,0)\T$ 出发。第一次迭代有
+\[g_0=\m{2\\-3},\quad Hg_0=\m{4&2\\2&2}\m{2\\-3}=\m{2\\-2},
+\quad \alpha_0=\frac{4+9}{4+6}=\frac{13}{10}.\]
+因此第一步到达
+\[
+ x^{(1)}=\m{0\\0}+\frac{13}{10}\m{-2\\3}=\m{-\frac{13}{5}\\\frac{39}{10}}.
+\]
+第二次迭代有
+\[g_1=\m{-\frac35\\-\frac25},\quad Hg_1=\m{4&2\\2&2}\m{-\frac35\\-\frac25}=\m{-\frac{16}{5}\\-2},
+\quad \alpha_1=\frac{13}{25} \div \frac{68}{25}=\frac{13}{68}.\]
+故
+\[{x^{(2)}=\m{-\frac{13}{5}\\\frac{39}{10}}+\frac{13}{68}\m{\frac35\\\frac25}
+=\m{-\frac{169}{68}\\\frac{338}{85}}.}\]
+\par 牛顿法从同一点出发，第一次解
+\[\m{4&2\\2&2}\m{d_1\\d_2}=\m{-2\\3}.\]
+两式相减得 $2d_1=-5$，再代入第二式得 $d_2=4$。满步得到 $x^{(1)}=\left(-\frac52,4\right)\T$。因 $g_1=g_0+Hd=0$，第二步的牛顿方向为零，故 $x^{(2)}=x^{(1)}$。由 $H\succ0$ 知该点为唯一极小点，最优值 $f^*=-\frac{17}{2}$。
+\par\needspace{7\baselineskip}\secsol{必做三}\par\nobreak\noindent\key{【思路】}先说明 KKT 条件的充要性，再消去原变量求对偶。由驻点式与活动约束求解，并检查可行性和乘子符号。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}把目标和约束中的系数写成
+\[
+ Q=\m{4&-4\\-4&8},\quad c=\m{-6\\-3},\quad A=\m{1&2\\3&1},\quad b=\m{5\\9}.
+\]
+于是目标为 $f(x)=\frac12x\T Qx+c\T x$，约束为 $Ax-b\le0$ 和 $-x\le0$。$Q$ 的顺序主子式为 $4,16$，故 $Q\succ0$。约束仿射，$x=(1,1)\T$ 严格可行，满足 Slater 条件。由凸优化的 KKT 定理，$x^*$ 最优当且仅当存在乘子 $u_1,u_2,w_1,w_2$ 使下列条件成立。
+\par 构造拉格朗日函数
+\[\begin{aligned}
+L={}&2x_1^2-4x_1x_2+4x_2^2-6x_1-3x_2\\
+&+u_1(x_1+2x_2-5)+u_2(3x_1+x_2-9)-w_1x_1-w_2x_2.
+\end{aligned}\]
+原可行性和对偶可行性要求
+\[x_1^*+2x_2^*\le5,\quad 3x_1^*+x_2^*\le9,\quad x_1^*,x_2^*\ge0,
+\qquad u_1,u_2,w_1,w_2\ge0.\]
+驻点条件 $\g_x L=0$ 展开为
+\[\begin{cases}
+4x_1^*-4x_2^*-6+u_1+3u_2-w_1=0,\\
+-4x_1^*+8x_2^*-3+2u_1+u_2-w_2=0.
+\end{cases}\]
+互补条件为
+\[\begin{aligned}
+u_1(x_1^*+2x_2^*-5)&=0,&u_2(3x_1^*+x_2^*-9)&=0,\\
+w_1x_1^*&=0,&w_2x_2^*&=0.
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（2）}固定 $u,w\ge0$，记
+\[
+ h=c+A\T u-w=\m{-6+u_1+3u_2-w_1\\-3+2u_1+u_2-w_2}=\m{h_1\\h_2}.
+\]
+已将四个不等式全部并入 $L$，故对偶函数取 $x\in\R^2$ 上的下确界。因 $Q\succ0$，方程 $Qx+h=0$ 有唯一解，并且在此解取得下确界。求逆为
+\[Q^{-1}=\frac{1}{16}\m{8&4\\4&4}=\m{\frac12&\frac14\\\frac14&\frac14},\qquad
+x=-Q^{-1}h=\m{-\frac{h_1}{2}-\frac{h_2}{4}\\-\frac{h_1}{4}-\frac{h_2}{4}}.\]
+代回 $L=\frac12 x\T Qx+h\T x-5u_1-9u_2$，对偶为
+\[{\max_{u_1,u_2,w_1,w_2\ge0}
+\left\{-\frac{h_1^2}{4}-\frac{h_1h_2}{4}-\frac{h_2^2}{8}-5u_1-9u_2\right\}.}\]
+\par\needspace{3.3\baselineskip}\si{（3）}无约束极小点为 $-Q^{-1}c=\left(\frac{15}{4},\frac94\right)\T$，其中 $x_1+2x_2=\frac{33}{4}>5$。试取第一行活动，第二行和两个非负性约束不活动，即 $u_2=w_1=w_2=0$，并令 $x_1+2x_2=5$。驻点方程中的乘法为
+\[\begin{aligned}
+Q^{-1}(c+A\T u)
+ &=\m{\frac12&\frac14\\\frac14&\frac14}
+ \left[\m{-6\\-3}+\m{1&3\\2&1}\m{u_1\\0}\right]\\
+ &=\m{\frac{-6+u_1}{2}+\frac{-3+2u_1}{4}\\
+         \frac{-6+u_1}{4}+\frac{-3+2u_1}{4}}
+ =\m{-\frac{15}{4}+u_1\\-\frac94+\frac{3u_1}{4}} .
+\end{aligned}\]
+故 $x=-Q^{-1}(c+A\T u)=\left(\frac{15}{4}-u_1,\frac94-\frac{3u_1}{4}\right)\T$，第一行等式给出 $\frac{33}{4}-\frac{5u_1}{2}=5$，即 $u_1=\frac{13}{10}$。回代得到
+\[{x^*=\m{\frac{49}{20}\\\frac{51}{40}},\qquad
+u^*=\m{\frac{13}{10}\\0},\qquad w^*=\m{0\\0}.}\]
+驻点方程已由构造满足。两分量均为正，$x_1^*+2x_2^*=5$，$3x_1^*+x_2^*=\frac{69}{8}<9$，故原问题可行。乘子均非负且满足互补松弛。由第（1）问，$x^*$ 是唯一最优解。利用 $Qx^*=-c-A\T u^*$ 和 $(u^*)\T Ax^*=5u_1^*$，得
+\[f^*=\frac12\left[-6\cdot\frac{49}{20}-3\cdot\frac{51}{40}
+-5\cdot\frac{13}{10}\right]={-\frac{1001}{80}}.\]
+\par\needspace{7\baselineskip}\secsol{选做四}\par\nobreak\noindent\key{【思路】}将仿射空间平移到原点，证明平移所得集合是线性空间，然后对它取一组基。\par\nobreak\noindent\key{【详解】}%
+令 $V=S-a=\{x-a\mid x\in S\}$。因为 $a\in S$，故 $0\in V$。任取 $u,v\in V$ 和 $\alpha,\beta\in\R$，则 $a+u,a+v\in S$。由仿射组合的系数和为 $1$，有
+\[a+\alpha u+\beta v=(1-\alpha-\beta)a+\alpha(a+u)+\beta(a+v)\in S.\]
+故 $\alpha u+\beta v\in V$，$V$ 是 $\R^n$ 的线性子空间。设 $k=\dim V$，取其一组基 $v_1,\ldots,v_k$。任取 $x\in S$，$x-a\in V$，所以存在 $t_1,\ldots,t_k\in\R$ 使 $x=a+\sum_{i=1}^k t_iv_i$。若另一组系数 $s_i$ 给出同一点，则 $\sum_{i=1}^k(t_i-s_i)v_i=0$。由线性无关性，逐一有 $t_i=s_i$。
+\par 反过来，任给实系数 $t_i$，线性组合 $\sum_{i=1}^k t_iv_i$ 属于 $V$，所以 $a+\sum_{i=1}^k t_iv_i\in S$。若 $V=\{0\}$，取空基，空和为零，结论也成立。
+\par\needspace{7\baselineskip}\secsol{选做五}\par\nobreak\noindent\key{【思路】}用对偶单纯形法求连续最优解，从终表读出约化成本，确定目标系数的范围。将连续最优值向上取整，得到整数目标值的下界。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}两个不等式乘以 $-1$ 后加入松弛变量 $x_3,x_4$，得到
+\[\begin{aligned}
+\min\quad &z=x_1+2x_2\\
+ s.t.\quad &{-}x_1-x_2+x_3=-4\\
+ &{-}x_1-5x_2+x_4=-5\\
+ &x_1,x_2,x_3,x_4\ge0
+\end{aligned}\]
+取 $(x_3,x_4)$ 为初始基，基值 $(-4,-5)\T$ 不可行，但极小化的检验数 $\sigma_j=c_B\T\bar a_j-c_j$ 全非正，满足对偶可行性。用对偶单纯形法保持检验数全非正，同时消去负右端。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_3&0&\ans{-1}&-1&1&0&-4\\
+x_4&0&-1&-5&0&1&-5\\\midrule
+\sigma&&-1&-2&0&0&0\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_3$ 行的负右端 $-4$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_1\colon\ \frac{-1}{-1}=1,\qquad x_2\colon\ \frac{-2}{-1}=2.
+\]
+故 $x_1$ 入基，主元为 $-1$。依次作行变换
+\[
+ R_{1}\gets -R_{1},\qquad R_{2}\gets R_{2}+R_{1}.
+\]\par
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_1&1&1&1&-1&0&4\\
+x_4&0&0&\ans{-4}&-1&1&-1\\\midrule
+\sigma&&0&-1&-1&0&4\\\bottomrule
+\end{array}
+\]\endgroup
+由 $x_4$ 行的负右端 $-1$ 确定出基行。对该行负系数计算 $\tfrac{\sigma_j}{\bar a_{ij}}$，得到
+\[
+ x_2\colon\ \frac{-1}{-4}=\frac{1}{4},\qquad x_3\colon\ \frac{-1}{-1}=1.
+\]
+故 $x_2$ 入基，主元为 $-4$。依次作行变换
+\[
+ R_{2}\gets -\frac{1}{4}R_{2},\qquad R_{1}\gets R_{1}-R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_1&1&1&0&-\frac{5}{4}&\frac{1}{4}&\frac{15}{4}\\
+x_2&2&0&1&\frac{1}{4}&-\frac{1}{4}&\frac{1}{4}\\\midrule
+\sigma&&0&0&-\frac{3}{4}&-\frac{1}{4}&\frac{17}{4}\\\bottomrule
+\end{array}
+\]\endgroup\par
+末表基值非负，检验数全非正。令 $x_3=x_4=0$，得
+\[{x^*=\m{\frac{15}{4}\\\frac14},\qquad z^*=\frac{17}{4}.}\]
+\par\needspace{7\baselineskip}\si{（2）}由终表将基变量表示为
+\[x_1=\frac{15}{4}+\frac54x_3-\frac14x_4,\qquad
+  x_2=\frac14-\frac14x_3+\frac14x_4.\]
+代入新目标函数，得
+\[z=c_1x_1+c_2x_2=\frac{15c_1+c_2}{4}
+  +\frac{5c_1-c_2}{4}x_3+\frac{c_2-c_1}{4}x_4.\]
+原基非退化，$x_3,x_4$ 均可单独从零增加一个小量。因此原解仍最优当且仅当两个约化成本均非负，即 $c_1\le c_2\le5c_1$。固定 $c_2=2$ 得 $c_1\in[\frac25,2]$，固定 $c_1=1$ 得 $c_2\in[1,5]$。在各区间的端点有一个约化成本为零，原解仍最优但不唯一。
+\par\needspace{3.3\baselineskip}\si{（3）}整数可行集包含于连续可行集，故任何整数解的目标值至少为 $\frac{17}{4}$。目标值为整数，因此 $z\ge\left\lceil\frac{17}{4}\right\rceil=5$。若 $z=5$，由 $x_1=5-2x_2\ge0$ 得 $x_2\in\{0,1,2\}$。逐一核验各约束。
+\[\renewcommand{\arraystretch}{1.32}\begin{array}{cccc}\toprule
+x_2&x_1&x_1+x_2&x_1+5x_2\\\midrule
+0&5&5&5\\
+1&3&4&8\\
+2&1&3&11\\\bottomrule
+\end{array}\]
+前两行可行，第三行违反 $x_1+x_2\ge4$。故整数最优值为 ${5}$，全部整数最优解为 ${(5,0)\T,\ (3,1)\T}$。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2003–2004 回忆版}{year04}
+\beginpaper{q}{04}{2003–2004}{回忆版}{期末试题}
+\beginorig
+\orig{必做一、}判断下列函数的凸性并说明理由：
+\ii{1}$f(x)=2x_1^2+x_2^2-2x_1x_2+x_1+1$。
+\ii{2}$f(x)=\nn{Ax-b}_2^2$，其中 $A$ 为 $m\times n$ 矩阵，$x\in\R^n,\ b\in\R^m$。
+\orig{必做二、}将下列线性规划化为标准型，再用单纯形法求解。
+\[
+\begin{aligned}
+ \max\quad &5x_1+2x_2\\
+ s.t.\quad &3x_1+2x_2\le16\\
+ &5x_1+x_2\le15\\
+ &x_1\le4\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\orig{必做三、}用共轭梯度法求解无约束优化问题 $\min\ x_1^2+2x_2^2$，初始点为 $(5,5)\T$。
+\orig{必做四、}用罚函数法求解 $\min\{(x_1-1)^2+x_2^2\mid x_2-1\ge0\}$。判断所得点是局部极小点、局部极大点还是鞍点，并说明理由。
+\orig{必做五、}求下列优化问题的 KKT 点，并判断是不是局部极小点。
+\[
+\begin{aligned}
+ \min\quad &\ln(e^{x_1}+e^{x_2})\\
+ s.t.\quad &x_1-x_2\ge0\\
+ &x_1+x_2-2\ge0
+\end{aligned}
+\]
+\orig{选做一、}设 $A$ 是 $m\times n$ 行满秩矩阵，$Z$ 是 $n\times(n-m)$ 矩阵，而且 $Z$ 的列是 $A$ 的零空间的一组基。如果对称矩阵 $Q$ 使得 $Z\T QZ$ 正定或负定，试证明下列矩阵非奇异。
+\[
+ K=\m{Q&-A\T\\A&0} .
+\]
+\orig{选做二、}从 $x^{(0)}=(1,3,4,0)\T$ 出发，使用简约梯度法求解
+\[
+\begin{aligned}
+ \min\quad &2x_1^2+x_2^2\\
+ s.t.\quad &x_1-x_2+x_3=2\\
+ &{-}2x_1+x_2+x_4=1\\
+ &x_1,x_2,x_3,x_4\ge0
+\end{aligned}
+\]
+\endgroup
+\finish
+\beginpaper{s}{04}{2003–2004}{回忆版}{参考解答}
+\begingroup
+\par\needspace{7\baselineskip}\secsol{必做一}\par\nobreak\noindent\key{【思路】}两个目标都是二次函数，可用海森矩阵的正定性或半正定性判断凸性。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}梯度和海森矩阵为
+\[\g f(x)=\m{4x_1-2x_2+1\\2x_2-2x_1},\qquad
+\g^2f(x)=\m{4&-2\\-2&2}.\]
+顺序主子式分别为 $4$ 和 $4\cdot2-(-2)^2=4$，均为正。由 Sylvester 判据，$\g^2 f$ 正定，故 $f$ 在 $\R^2$ 上严格凸。
+\par\needspace{3.3\baselineskip}\si{（2）}展开范数平方，再求导，
+\[\begin{aligned}
+ f(x)&=x\T A\T Ax-2b\T Ax+b\T b,\\
+ \g f(x)&=2A\T(Ax-b),\qquad \g^2 f(x)=2A\T A .
+\end{aligned}\]
+对任意 $d\in\R^n$，有 $d\T\g^2f(x)d=2(Ad)\T(Ad)=2\nn{Ad}_2^2\ge0$，所以海森矩阵半正定，$f$ 在 $\R^n$ 上凸。
+\par\needspace{7\baselineskip}\secsol{必做二}\par\nobreak\noindent\key{【思路】}三个小于等于约束分别加松弛变量，以松弛变量为初始基做极大化单纯形迭代。\par\nobreak\noindent\key{【详解】}%
+引入 $x_3,x_4,x_5\ge0$，标准型为
+\[\begin{aligned}
+\max\quad &z=5x_1+2x_2\\
+ s.t.\quad &3x_1+2x_2+x_3=16\\
+ &5x_1+x_2+x_4=15\\
+ &x_1+x_5=4\\
+ &x_1,x_2,x_3,x_4,x_5\ge0
+\end{aligned}\]
+令 $x_1=x_2=0$，基变量 $(x_3,x_4,x_5)$ 的初值为 $(16,15,4)\T$。以 $\bar A=B^{-1}A$、$\bar b=B^{-1}b$ 记当前表中的列和右端，底行检验数为 $\sigma_j=c_B\T\bar a_j-c_j$。极大化时负检验数对应可改进的列。
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&0&3&2&1&0&0&16\\
+x_4&0&\ans{5}&1&0&1&0&15\\
+x_5&0&1&0&0&0&1&4\\\midrule
+\sigma&&-5&-2&0&0&0&0\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $-5$。对该列正系数作最小比值检验，得到
+\[
+ x_3\colon\ \frac{16}{3}=\frac{16}{3},\qquad x_4\colon\ \frac{15}{5}=3,\qquad x_5\colon\ \frac{4}{1}=4.
+\]
+故 $x_4$ 出基，主元为 $5$。依次作行变换
+\[
+ R_{2}\gets \frac{1}{5}R_{2},\qquad R_{1}\gets R_{1}-3R_{2},\qquad R_{3}\gets R_{3}-R_{2}.
+\]\par
+\par \needspace{169pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_3&0&0&\ans{\frac{7}{5}}&1&-\frac{3}{5}&0&7\\
+x_1&5&1&\frac{1}{5}&0&\frac{1}{5}&0&3\\
+x_5&0&0&-\frac{1}{5}&0&-\frac{1}{5}&1&1\\\midrule
+\sigma&&0&-1&0&1&0&15\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $-1$。对该列正系数作最小比值检验，得到
+\[
+ x_3\colon\ 7 \div \frac{7}{5}=5,\qquad x_1\colon\ 3 \div \frac{1}{5}=15.
+\]
+故 $x_3$ 出基，主元为 $\frac{7}{5}$。依次作行变换
+\[
+ R_{1}\gets \frac{5}{7}R_{1},\qquad R_{2}\gets R_{2}-\frac{1}{5}R_{1},\qquad R_{3}\gets R_{3}+\frac{1}{5}R_{1}.
+\]\par
+\par \needspace{113pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+x_2&2&0&1&\frac{5}{7}&-\frac{3}{7}&0&5\\
+x_1&5&1&0&-\frac{1}{7}&\frac{2}{7}&0&2\\
+x_5&0&0&0&\frac{1}{7}&-\frac{2}{7}&1&2\\\midrule
+\sigma&&0&0&\frac{5}{7}&\frac{4}{7}&0&20\\\bottomrule
+\end{array}
+\]\endgroup\par
+末表检验数全非负，基变量均非负，故当前基可行解最优。末表对应 $z=20-\frac{5}{7}x_3-\frac{4}{7}x_4$，最优时必须有 $x_3=x_4=0$。读出 $x_2=5,x_1=2,x_5=2$，原问题的唯一最优解为 ${x^*=(2,5)\T}$，最优值为 ${20}$。
+\par\needspace{7\baselineskip}\secsol{必做三}\par\nobreak\noindent\key{【思路】}用精确线搜索求步长，再由两次梯度构造与第一步方向关于海森矩阵共轭的方向。\par\nobreak\noindent\key{【详解】}%
+将二次函数写为 $f(x)=\frac12 x\T Hx$，则
+\[
+H=\m{2&0\\0&4}\succ0,\qquad g(x)=Hx=\m{2x_1\\4x_2}.
+\]
+沿非零方向 $d_k$ 的一维函数为
+\[f(x^{(k)}+td_k)=f(x^{(k)})+t\,g_k\T d_k+\frac{t^2}{2}d_k\T H d_k.\]
+令其导数为零得到 $\alpha_k=-\frac{g_k\T d_k}{d_k\T Hd_k}$。取 $x^{(0)}=(5,5)\T$，有 $g_0=(10,20)\T$、$d_0=-g_0=(-10,-20)\T$、$Hd_0=(-20,-80)\T$。于是
+\[\alpha_0=\frac{500}{1800}=\frac5{18},\quad
+x^{(1)}=\m{5\\5}+\frac5{18}\m{-10\\-20}=\m{\frac{20}{9}\\-\frac59},\quad
+g_1=\m{\frac{40}{9}\\-\frac{20}{9}}.\]
+取 Fletcher--Reeves 系数
+\[\beta_0=\frac{g_1\T g_1}{g_0\T g_0}
+ =\frac{1600+400}{81} \div 500=\frac4{81},
+\qquad d_1=-g_1+\beta_0d_0=\m{-\frac{400}{81}\\\frac{100}{81}}.\]
+由 $Hd_1=\left(-\frac{800}{81},\frac{400}{81}\right)\T$ 得 $d_1\T Hd_1=\frac{40000}{729}$。又 $g_1\T d_1=-\frac{2000}{81}$，故
+\[\alpha_1=\frac{2000}{81} \div \frac{40000}{729}=\frac9{20},\qquad
+x^{(2)}=\m{\frac{20}{9}\\-\frac59}+\frac9{20}\m{-\frac{400}{81}\\\frac{100}{81}}=\m{0\\0}.\]
+$g_2=(0,0)\T$，由 $H\succ0$ 可知 ${x^*=(0,0)\T,\quad f^*=0}$ 是唯一全局最优解及最优值。
+\par\needspace{7\baselineskip}\secsol{必做四}\par\nobreak\noindent\key{【思路】}用外点平方罚函数处理 $x_2\ge1$。分别极小化可行侧和不可行侧的罚函数，再令罚系数趋于无穷。\par\nobreak\noindent\key{【详解】}%
+取罚参数 $\rho>0$，无约束罚函数为
+\[F_\rho(x_1,x_2)=(x_1-1)^2+x_2^2+\rho[\max\{0,1-x_2\}]^2.\]
+在两侧，关于 $x_1$ 的偏导数均为 $2(x_1-1)$，故两个区域的最优解都满足 $x_1=1$。
+\par 当 $x_2\ge1$ 时，罚项为零，$\frac{\partial F_\rho}{\partial x_2}=2x_2>0$，此侧最小值为 $1$，在 $x_2=1$ 处取到。当 $x_2<1$ 时，
+\[\frac{\partial F_\rho}{\partial x_2}=2x_2-2\rho(1-x_2)=2(1+\rho)x_2-2\rho,
+\qquad \frac{\partial^2 F_\rho}{\partial x_2^2}=2(1+\rho)>0.\]
+令偏导为零得 $x_{2,\rho}=\frac{\rho}{1+\rho}<1$，为此侧唯一极小点。在该点，
+\[F_\rho\left(1,\frac{\rho}{1+\rho}\right)
+=\frac{\rho^2}{(1+\rho)^2}+\frac{\rho}{(1+\rho)^2}=\frac{\rho}{1+\rho}<1.\]
+故罚函数的全局最优点为 $x_\rho=\left(1,\frac{\rho}{1+\rho}\right)\T$。令 $\rho\to+\infty$，得 ${x^*=(1,1)\T}$。原可行域上 $x_2^2\ge1$，且 $(x_1-1)^2\ge0$，两项同时取等仅在 $x^*$ 处发生。因此它是严格全局极小点，当然也是严格局部极小点，最优值为 $1$。
+\par\needspace{7\baselineskip}\secsol{必做五}\par\nobreak\noindent\key{【思路】}先把两个驻点方程相加求出第二个乘子，再用互补松弛和指数函数的严格单调性确定两条约束的活动状态。\par\nobreak\noindent\key{【详解】}%
+对 $x_1-x_2\ge0$ 和 $x_1+x_2-2\ge0$ 分别取乘子 $u,v\ge0$，拉格朗日函数为
+\[L(x_1,x_2,u,v)=\ln(e^{x_1}+e^{x_2})-u(x_1-x_2)-v(x_1+x_2-2).\]
+记 $p=\frac{e^{x_1}}{e^{x_1}+e^{x_2}}$。KKT 条件为
+\[\begin{gathered}
+x_1-x_2\ge0,\quad x_1+x_2-2\ge0,\quad u,v\ge0,\\
+\frac{\partial L}{\partial x_1}=p-u-v=0,\qquad
+\frac{\partial L}{\partial x_2}=1-p+u-v=0,\\
+u(x_1-x_2)=0,\qquad v(x_1+x_2-2)=0 .
+\end{gathered}\]
+两个驻点方程相加得 $1-2v=0$，故 $v=\frac12>0$。由互补条件，$x_1+x_2=2$。若 $x_1>x_2$，第一乘子 $u=0$，第一驻点方程便给出 $p=\frac12$，即 $e^{x_1}=e^{x_2}$，与 $x_1>x_2$ 矛盾。因此 $x_1=x_2$，联立求得 $x_1=x_2=1$。此时 $p=\frac12$，驻点方程给出 $u=0$。
+\par 点 ${x^*=(1,1)\T}$ 可行且两行取等，乘子 ${u=0,\quad v=\frac12}$ 非负，代入驻点和互补条件均成立。这是唯一 KKT 点。对任意可行点，
+\[e^{x_1}+e^{x_2}\ge2\sqrt{e^{x_1}e^{x_2}}=2e^{\frac{x_1+x_2}{2}}\ge2e.\]
+第一步等号要求 $x_1=x_2$，第二步等号要求 $x_1+x_2=2$，故仅在 $x^*$ 处同时取等。对两端取对数，得 $x^*$ 为严格全局极小点，也是严格局部极小点，最优值为 ${1+\ln 2}$。
+\par\needspace{7\baselineskip}\secsol{选做一}\par\nobreak\noindent\key{【思路】}把 $K$ 的零空间方程分成两行，先用 $Z$ 把原变量限制到 $\ker A$，再用行满秩性消去乘子。\par\nobreak\noindent\key{【详解】}%
+设 $u\in\R^n,v\in\R^m$，且
+\[\m{Q&-A\T\\A&0}\m{u\\v}=\m{0\\0}.\]
+分块相乘得到 $Qu-A\T v=0$ 和 $Au=0$。由于 $Z$ 的列是 $\ker A$ 的一组基，存在 $p\in\R^{n-m}$ 使 $u=Zp$，且 $AZ=0$。将 $u=Zp$ 代入第一行并左乘 $Z\T$，得
+\[Z\T QZp=Z\T A\T v=(AZ)\T v=0.\]
+于是 $p\T Z\T QZp=0$。无论 $Z\T QZ$ 正定还是负定，任一非零 $p$ 都使这个二次型非零，所以 $p=0$、$u=0$。若 $m=n$，则 $\ker A=\{0\}$，由 $Au=0$ 直接有 $u=0$。
+\par 回代第一行得 $A\T v=0$。因为 $A$ 行满秩，$A\T$ 的 $m$ 列线性无关，故 $v=0$。$K$ 是 $(n+m)$ 阶方阵且核只含零向量，所以 $K$ 非奇异。
+\par\needspace{7\baselineskip}\secsol{选做二}\par\nobreak\noindent\key{【思路】}从初始点的正分量中选出一组基变量，消去它们得到简约梯度。在每一步的一维可行区间内做精确线搜索。\par\nobreak\noindent\key{【详解】}%
+选初值均为正的 $x_2,x_3$ 作基变量，基列组成的矩阵满足
+\[B=\m{-1&1\\1&0},\qquad \det B=-1\ne0.\]
+故可从等式解出这两个变量。记非基变量 $(u,v)=(x_1,x_4)$，由第二个约束 $x_2=1+2u-v$，由第一个约束 $x_3=3+u-v$。简约目标和梯度为
+\[F(u,v)=2u^2+(1+2u-v)^2,\qquad
+\g F(u,v)=\m{4u+4(1+2u-v)\\-2(1+2u-v)}.\]
+在初始点 $(u,v)=(1,0)$，有 $\g F=(16,-6)\T$。方向 $(d_u,d_v)\T=(-16,6)\T$ 的第二分量为正，可由 $v=0$ 出发。由两条等式约束得到全空间可行方向
+\[d^{(0)}=(d_u,2d_u-d_v,d_u-d_v,d_v)\T=(-16,-38,-22,6)\T.\]
+由前三个分量非负的限制，最大可行步长为 $\min\{\frac1{16},\frac3{38},\frac4{22}\}=\frac1{16}$。把 $x^{(0)}+td^{(0)}$ 代入目标，
+\[\phi_0(t)=2(1-16t)^2+(3-38t)^2
+=11-292t+1956t^2,\qquad \phi_0'(t)=-292+3912t.\]
+令 $\phi_0'(t)=0$，得无约束最优步长 $\frac{292}{3912}=\frac{73}{978}>\frac1{16}$。因导数在可行步长区间内为负，取 $t_0=\frac1{16}$，得到
+\[x^{(1)}=\left(0,\frac58,\frac{21}{8},\frac38\right)\T.\]
+$x_2,x_3$ 仍为正，保留原基。此时 $\g F=\left(\frac52,-\frac54\right)\T$。$u=0$，负梯度的 $u$ 分量指向不可行侧，故令 $d_u=0$，取 $d_v=\frac54$。全方向和沿途目标为
+\[d^{(1)}=\left(0,-\frac54,-\frac54,\frac54\right)\T,\qquad
+\phi_1(t)=\left(\frac58-\frac54t\right)^2.\]
+最大可行步长由 $x_2,x_3$ 给出，等于
+\[\min\left\{\frac58 \div \frac54,\ \frac{21}{8} \div \frac54\right\}=\min\left\{\frac12,\frac{21}{10}\right\}=\frac12.\]
+又 $\phi_1'(t)=-\frac52(\frac58-\frac54 t)$，在 $t=\frac12$ 为零，因此取 $t_1=\frac12$，得 ${x^*=(0,0,2,1)\T,\quad f^*=0}$。
+\par 该点满足两个等式及全部非负约束，目标为非负平方和，因此已达到全局下界。等号要求 $x_1=x_2=0$，再由两条等式唯一确定 $x_3=2,x_4=1$，所以该最优解唯一。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{2002–2003 回忆版}{year02}
+\beginpaper{q}{02}{2002–2003}{回忆版}{期末试题}
+\beginorig
+\orig{必做一、}给定下列线性规划。\fn{变量非负为补充假设。}
+\[
+(\mathrm{LP}\text{-}1)\qquad \begin{aligned}[t]
+ \max\quad &100x_1+64x_2\\
+ s.t.\quad &50x_1+31x_2\le250\\
+ &3x_1-2x_2\ge-4\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\ii{1}求（LP-1）的标准型（LP-2）。
+\ii{2}用单纯形法求解（LP-2），并给出最优基矩阵 $B$ 和 $B^{-1}$。
+\ii{3}求（LP-1）的对偶形式（DP-1），并求对偶问题的最优解。
+\ii{4}求（LP-1）问题的整数规划最优解和最优值。
+\orig{必做二、}\firstpart{1}算法的二次终止性是什么意思？
+\subpart{必做二}{2}举出两个具有二次终止性的算法名称。
+\orig{必做三、}给定 $f(x_1,x_2)=(x_1-x_2^2-x_1^2)^2+(x_2-x_1^2-x_2^2)^2$，\hfil\break 求在 $x^{(0)}=(1,1)\T$ 处的最速下降方向和牛顿方向。
+\orig{必做四、}求解最优化问题：
+\[
+\begin{aligned}
+ \max\quad &(x_1-\tfrac32)^2+(x_2-5)^2\\
+ s.t.\quad &{-}x_1+x_2\le2\\
+ &2x_1+3x_2\le11\\
+ &x_1,x_2\ge0
+\end{aligned}
+\]
+\orig{必做五、}求解 $\min\{\tfrac12 x\T Qx+c\T x\mid Ax=b\}$，其中
+\[
+ Q=\m{2&-1&0\\1&2&0\\0&0&0},\qquad A=(1,2,1),\qquad b=4,\qquad c=(1,1,1)\T .
+\]
+\orig{选做一、}考虑下列优化问题：
+\[
+\begin{aligned}
+ \min\quad &\tfrac12x\T Bx+C\T x\\
+ s.t.\quad &x_1^2+x_2^2\le1
+\end{aligned}\qquad B=\m{-8&-6\\-6&-3}
+\]
+设 $C\in\R^2$。用 $C$ 表示最优解，并讨论最优解的个数。
+\orig{选做二、}如何判断不等式组 $Ax\le b,\ C\T x>d$ 是否有解？给出方法即可。
+\endgroup
+\finish
+\beginpaper{s}{02}{2002–2003}{回忆版}{参考解答}
+\begingroup
+\par\needspace{7\baselineskip}\secsol{必做一}\par\nobreak\noindent\key{【思路】}将第二条约束反向后加松弛量。终表除了给出连续最优解，还能用来排除可能更优的整数目标值。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}将第二行乘以 $-1$，分别加入非负松弛变量 $s,t$。标准型（LP-2）为
+\[\begin{aligned}
+\max\quad &z=100x_1+64x_2\\
+ s.t.\quad &50x_1+31x_2+s=250\\
+ &{-}3x_1+2x_2+t=4\\
+ &x_1,x_2,s,t\ge0 
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（2）}下列单纯形表中用 $x_3=s,x_4=t$。以 $(x_3,x_4)$ 为初始基，基变量初值为 $(250,4)\T$。用 $\bar A=B^{-1}A$、$\bar b=B^{-1}b$ 记表中的系数矩阵和右端，检验数为 $\sigma_j=c_B\T\bar a_j-c_j$。极大化时，负检验数对应可改进的列。
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_3&0&\ans{50}&31&1&0&250\\
+x_4&0&-3&2&0&1&4\\\midrule
+\sigma&&-100&-64&0&0&0\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_1$ 入基，检验数为 $-100$。对该列正系数作最小比值检验，得到
+\[
+ x_3\colon\ \frac{250}{50}=5.
+\]
+故 $x_3$ 出基，主元为 $50$。依次作行变换
+\[
+ R_{1}\gets \frac{1}{50}R_{1},\qquad R_{2}\gets R_{2}+3R_{1}.
+\]\par
+\par \needspace{148pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_1&100&1&\frac{31}{50}&\frac{1}{50}&0&5\\
+x_4&0&0&\ans{\frac{193}{50}}&\frac{3}{50}&1&19\\\midrule
+\sigma&&0&-2&2&0&500\\\bottomrule
+\end{array}
+\]\endgroup
+选 $x_2$ 入基，检验数为 $-2$。对该列正系数作最小比值检验，得到
+\[
+ x_1\colon\ 5 \div \frac{31}{50}=\frac{250}{31},\qquad x_4\colon\ 19 \div \frac{193}{50}=\frac{950}{193}.
+\]
+故 $x_4$ 出基，主元为 $\frac{193}{50}$。依次作行变换
+\[
+ R_{2}\gets \frac{50}{193}R_{2},\qquad R_{1}\gets R_{1}-\frac{31}{50}R_{2}.
+\]\par
+\par \needspace{92pt}\begingroup
+\setlength{\arraycolsep}{6.2pt}\renewcommand{\arraystretch}{1.22}
+\[
+\begin{array}{ccrrrrr}\toprule
+x_B&c_B&x_1&x_2&x_3&x_4&\bar b\\\midrule
+x_1&100&1&0&\frac{2}{193}&-\frac{31}{193}&\frac{376}{193}\\
+x_2&64&0&1&\frac{3}{193}&\frac{50}{193}&\frac{950}{193}\\\midrule
+\sigma&&0&0&\frac{392}{193}&\frac{100}{193}&\frac{98400}{193}\\\bottomrule
+\end{array}
+\]\endgroup\par
+末表基值均非负、检验数均非负，故当前基可行解最优。最优基由标准型前两列按 $(x_1,x_2)$ 的次序构成。行列式为 $50\cdot2-31\cdot(-3)=193$，故
+\[{B=\m{50&31\\-3&2},\qquad B^{-1}=\frac1{193}\m{2&-31\\3&50}.}\]
+令 $s=t=0$，基变量和目标值为
+\[{x^*=\m{\frac{376}{193}\\\frac{950}{193}},\qquad z^*=\frac{98400}{193}.}\]
+保留一般的 $s,t$ 时，
+\[\begin{aligned}
+\m{x_1\\x_2}
+ &=\frac1{193}\m{2&-31\\3&50}\m{250-s\\4-t}
+ =\m{\frac{376-2s+31t}{193}\\\frac{950-3s-50t}{193}},\\
+z&=\frac{98400}{193}-\frac{392}{193}s-\frac{100}{193}t .
+\end{aligned}\]
+\par\needspace{3.3\baselineskip}\si{（3）}保留（LP-1）原来的约束方向。为给极大化目标建立上界，第一行乘子 $y_1\ge0$，第二行乘子 $y_2\le0$。原变量均非负，加权所得的两项系数分别至少为 $100,64$。因此（DP-1）为
+\[\begin{aligned}
+\min\quad &250y_1-4y_2\\
+ s.t.\quad &50y_1+3y_2\ge100\\
+ &31y_1-2y_2\ge64\\
+ &y_1\ge0,\quad y_2\le0 
+\end{aligned}\]
+因为原最优解的 $x_1,x_2$ 都为正，互补松弛要求两条对偶约束都取等。第一式乘以 $31$，减去第二式乘以 $50$，得到 $193y_2=3100-3200=-100$。代回第一式得 $y_1=\frac{392}{193}$。故
+\[{y^*=\m{\frac{392}{193}\\-\frac{100}{193}}}.\]
+该点符合乘子符号条件，其目标值为 $250\cdot\frac{392}{193}-4(-\frac{100}{193})=\frac{98400}{193}$。对偶可行点与原可行点的目标值相等，由弱对偶性，两者分别最优。
+\par\needspace{3.3\baselineskip}\si{（4）}整数点 $(5,0)\T$ 可行，目标值为 $500$。任一整数可行点有 $z\le\frac{98400}{193}<510$，且 $z=4(25x_1+16x_2)$ 为 $4$ 的倍数。可能超过 $500$ 的目标值只有 $504,508$。两个松弛量 $s,t$ 也为非负整数。由（2）的目标表达式得到
+\[98s+25t=\frac{98400-193z}{4}.\]
+若 $z=508$，右端为 $89$，故 $s=0$，但 $25t=89$ 无整数解。若 $z=504$，右端为 $282$，须有 $s=0,1,2$，相应的 $25t$ 为 $282,184,86$，均不为 $25$ 的倍数。故最优值为 $500$。
+\par 为确定所有最优点，令 $z=500$ 得 $25x_1+16x_2=125$。模 $25$ 得 $16x_2\equiv0\pmod{25}$，且 $16$ 与 $25$ 互素，故 $x_2$ 是 $25$ 的倍数。又有 $0\le16x_2\le125$，所以 $x_2=0$、$x_1=5$，整数最优解唯一，即 ${x^*_{\mathrm{IP}}=(5,0)\T,\quad z^*_{\mathrm{IP}}=500}$。
+\par\needspace{7\baselineskip}\secsol{必做二}\par\nobreak\noindent\key{【思路】}二次终止性关心的是在正定二次目标上能否有限步达到精确解。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}若从任意初始点出发，算法在精确算术下对任意 $n$ 元正定二次函数都能在有限次迭代内达到其精确极小点，就称该算法具有二次终止性。对 $n$ 元问题，常用的表述是至多 $n$ 步达到极小点。
+\par\needspace{3.3\baselineskip}\si{（2）}满步牛顿法和线性共轭梯度法。
+\par\needspace{7\baselineskip}\secsol{必做三}\par\nobreak\noindent\key{【思路】}把目标看成两个残差的平方和。分别求残差的梯度与海森矩阵，由此算出两种下降方向。\par\nobreak\noindent\key{【详解】}%
+令
+\[r_1=x_1-x_2^2-x_1^2,\qquad r_2=x_2-x_1^2-x_2^2,\qquad f=r_1^2+r_2^2.\]
+对两个残差求导，得
+\[\g r_1=\m{1-2x_1\\-2x_2},\qquad \g r_2=\m{-2x_1\\1-2x_2},\qquad \g^2 r_1=\g^2 r_2=\m{-2&0\\0&-2}.\]
+在 $x^{(0)}=(1,1)\T$ 处，$r_1=r_2=-1$。以两个残差的梯度转置作为行，得到雅可比矩阵
+\[J=\m{-1&-2\\-2&-1}.\]
+由平方和的求导法则，
+\[g=\g f(x^{(0)})=2\m{-1&-2\\-2&-1}\m{-1\\-1}=\m{6\\6}.\]
+由平方和的二阶导数公式，得到
+\[\begin{aligned}
+H=\g^2f(x^{(0)})
+ &=2J\T J+2r_1\g^2r_1+2r_2\g^2r_2\\
+ &=2\m{5&4\\4&5}+2(-1)\m{-2&0\\0&-2}
+ +2(-1)\m{-2&0\\0&-2}
+ =\m{18&8\\8&18}.
+\end{aligned}\]
+最速下降方向可取 ${d_{\mathrm{SD}}=-g=(-6,-6)\T}$。求牛顿方向，令
+\[\m{18&8\\8&18}\m{d_1\\d_2}=\m{-6\\-6}.\]
+两式相减得 $10(d_1-d_2)=0$，故 $d_1=d_2$，再由任一式得 $26d_1=-6$。于是 ${d_{\mathrm N}=\left(-\frac{3}{13},-\frac{3}{13}\right)\T}$。
+\par\needspace{7\baselineskip}\secsol{必做四}\par\nobreak\noindent\key{【思路】}目标为凸函数，求出可行多边形的所有顶点并比较目标值。\par\nobreak\noindent\key{【详解】}%
+可行域包含原点，且由第二式及非负性得 $0\le x_1\le\frac{11}{2}$、$0\le x_2\le\frac{11}{3}$，所以是非空有界多边形。将四条边界线两两求交并筛去不可行点。
+\par 两坐标轴相交于 $(0,0)\T$。当 $x_1=0$，第一条斜边给出 $x_2=2$，满足第二行，因为 $3\cdot2=6\le11$。第二条斜边给出 $x_2=\frac{11}{3}$，违反第一行的 $x_2\le2$。
+\par 当 $x_2=0$，第一条斜边给出 $x_1=-2$，违反非负性。第二条斜边给出 $x_1=\frac{11}{2}$，满足第一行。
+\par 两条斜边相交时，由 $-x_1+x_2=2$ 得 $x_2=x_1+2$，代入 $2x_1+3x_2=11$ 得 $5x_1+6=11$，故 $x_1=1,x_2=3$，满足全部约束。
+\par 目标函数是两个仿射函数的平方和，故为凸函数。凸函数在非空紧多面体上的最大值可在顶点取得。各顶点的函数值如下。
+\[\renewcommand{\arraystretch}{1.32}\begin{array}{ccccc}\toprule
+(x_1,x_2)&(0,0)&(0,2)&(1,3)&(\frac{11}{2},0)\\\midrule
+f(x)&\frac94+25&\frac94+9&\frac14+4&16+25\\
+ &\frac{109}{4}&\frac{45}{4}&\frac{17}{4}&41\\\bottomrule
+\end{array}\]
+仅 $\left(\frac{11}{2},0\right)\T$ 对应最大值 $41$。其余可行点的顶点凸组合必含正权重的较低值顶点，由凸性可知函数值严格小于 $41$，故该最大点唯一。
+\par\needspace{7\baselineskip}\secsol{必做五}\par\nobreak\noindent\key{【思路】}先展开二次型消掉反对称的交叉项，再用等式约束消去 $x_3$ 并配方。\par\nobreak\noindent\key{【详解】}%
+将 $Q$ 乘到列向量上可得
+\[\frac12x\T Qx
+=\frac12 (x_1,x_2,x_3)\m{2x_1-x_2\\x_1+2x_2\\0}
+=x_1^2+x_2^2.\]
+因此目标为 $f=x_1^2+x_2^2+x_1+x_2+x_3$。等式 $x_1+2x_2+x_3=4$ 对任意 $x_1,x_2\in\R$ 唯一给出 $x_3=4-x_1-2x_2$。代入目标，
+\[f=x_1^2+x_2^2-x_2+4=x_1^2+\left(x_2-\frac12\right)^2+\frac{15}{4}.\]
+两项平方同时为零当且仅当 $x_1=0,x_2=\frac12$，此时 $x_3=3$。该点满足等式，故唯一最优解和最优值为 ${x^*=\left(0,\frac12,3\right)\T,\quad f^*=\frac{15}{4}}$。
+\par\needspace{7\baselineskip}\secsol{选做一}\par\nobreak\noindent\key{【思路】}沿 $B$ 的两个单位特征向量分解 $C$ 和 $x$。由负曲率把最小点限制在圆周，再按 $C$ 在负特征值方向的分量是否为零求解。\par\nobreak\noindent\key{【详解】}%
+特征多项式为
+\[\det(B-\lambda I)=(-8-\lambda)(-3-\lambda)-36
+=\lambda^2+11\lambda-12=(\lambda+12)(\lambda-1).\]
+取单位正交特征向量 $p=\frac1{\sqrt{13}}(3,2)\T$ 和 $q=\frac1{\sqrt{13}}(-2,3)\T$。直接相乘有
+\[Bp=\frac1{\sqrt{13}}\m{-36\\-24}=-12p,\qquad
+Bq=\frac1{\sqrt{13}}\m{-2\\3}=q.\]
+记 $C=(C_1,C_2)\T=ap+bq$，$x=up+vq$，则
+\[a=\frac{3C_1+2C_2}{\sqrt{13}},\qquad b=\frac{-2C_1+3C_2}{\sqrt{13}}.\]
+在这组坐标下，约束为 $u^2+v^2\le1$，目标为
+\[F(u,v)=-6u^2+\frac{v^2}{2}+au+bv.\]
+固定 $v$，$u\in[-\sqrt{1-v^2},\sqrt{1-v^2}]$。$F$ 对 $u$ 的二阶导数为 $-12$。若该区间非退化，则内部点的函数值严格高于两端点值的某个凸组合，因而严格大于较小端点值。退化区间只有一个端点。故所有最优点满足 $u^2+v^2=1$。
+\par 若 $a=0$，在圆周上代入 $u^2=1-v^2$，有
+\[F=-6+\frac{13}{2}v^2+bv
+=-6-\frac{b^2}{26}+\frac{13}{2}\left(v+\frac{b}{13}\right)^2.\]
+由平方项可知，使目标最小的 $v^*$ 是 $[-1,1]$ 中离 $-\frac{b}{13}$ 最近的点，因此唯一，且
+\[v^*=\begin{cases}
+1,&b<-13,\\
+-\frac{b}{13},&-13\le b\le13,\\
+-1,&b>13.
+\end{cases}\]
+所有最优点为
+\[{x^*=\frac1{\sqrt{13}}\m{3u^*-2v^*\\2u^*+3v^*},\qquad u^*=\pm\sqrt{1-(v^*)^2}.}\]
+当 $|b|<13$ 时，$|v^*|<1$，故两个符号给出两个不同的最优点。当 $|b|\ge13$ 时，$|v^*|=1$，只有 $u^*=0$，故最优点唯一。
+\par 若 $a\ne0$，构造 $\lambda>12$ 使 $B+\lambda I$ 正定，并使解 $(B+\lambda I)x^*=-C$ 落在圆周。把方程投影到 $p,q$ 两个方向，得到
+\[(\lambda-12)u^*=-a,\qquad (\lambda+1)v^*=-b.\]
+代入圆周条件，$\lambda$ 需满足
+\[\psi(\lambda)=\frac{a^2}{(\lambda-12)^2}+\frac{b^2}{(\lambda+1)^2}=1.\]
+在 $(12,+\infty)$ 上有
+\[\psi'(\lambda)=-\frac{2a^2}{(\lambda-12)^3}-\frac{2b^2}{(\lambda+1)^3}<0.\]
+又因 $a\ne0$，当 $\lambda\to12^+$ 时 $\psi(\lambda)\to+\infty$，当 $\lambda\to+\infty$ 时 $\psi(\lambda)\to0$。所以方程有唯一根。由此得到
+\[\begin{gathered}
+ u^*=-\frac{a}{\lambda-12},\qquad v^*=-\frac{b}{\lambda+1},\\
+ {x^*=\frac1{\sqrt{13}}\m{3u^*-2v^*\\2u^*+3v^*}.}
+\end{gathered}\]
+为验证最优性，记
+\[ M=B+\lambda I=\m{\lambda-8&-6\\-6&\lambda-3}.\]
+它的特征值 $\lambda-12$、$\lambda+1$ 都为正。由 $Mx^*=-C$，任一可行 $y$ 都满足
+\[\begin{aligned}
+ f(y)&=\tfrac12 y\T My-(x^*)\T My-\tfrac{\lambda}{2}y\T y\\
+ &=\tfrac12(y-x^*)\T M(y-x^*)-\tfrac12(x^*)\T Mx^*-\tfrac{\lambda}{2}y\T y .
+\end{aligned}\]
+减去 $y=x^*$ 时的等式，并用 $\nn{x^*}_2=1$，得
+\[\begin{aligned}
+ f(y)-f(x^*)
+ &=\frac12(y-x^*)\T M(y-x^*)-\frac{\lambda}{2}\bigl(y\T y-(x^*)\T x^*\bigr)\\
+ &=\frac12(y-x^*)\T M(y-x^*)+\frac{\lambda}{2}(1-\nn{y}_2^2).
+\end{aligned}\]
+其中第二项非负，第一项在 $y\ne x^*$ 时严格为正。因此上述公式给出的 $x^*$ 是唯一最优解。综合两种情形，恰在 $a=0$ 且 $|b|<13$ 时有两个最优解，其余情形均唯一。
+\par\needspace{7\baselineskip}\secsol{选做二}\par\nobreak\noindent\key{【思路】}以 $C\T x$ 为目标，判断它在 $Ax\le b$ 下能否超过 $d$。\par\nobreak\noindent\key{【详解】}%
+求解线性规划
+\[\max\{C\T x\mid Ax\le b\}.\]
+原不等式组有解当且仅当该规划可行，且目标上方无界或有限最优值 $z^*>d$。\par\endgroup
+\finish
+\clearpage\pdfbookmark[0]{零散真题补充}{yearex}
+\beginpaper{q}{ex}{零散真题补充}{回忆版}{试题}
+\beginorig
+\orig{一、}（2016 年秋）求 $\min\{x_1x_2\mid x_1^2+x_2^2=1\}$ 的所有 KKT 点，判断其局部最优性，并求出全局最优解。
+\orig{二、}（2016 年秋）证明对任意实矩阵 $A$，下列两个系统恰有一个有解。
+\[
+ Ax<0 \qquad\qquad\text{与}\qquad\qquad A\T y=0,\quad y\ge0,\quad y\ne0 .
+\]
+\orig{三、}考虑 $\min\ e^x+e^{-x}$。
+\ii{1}用牛顿法求最优解 $x^*$，写出迭代公式。
+\ii{2}对 $p>1,\ c>0$，研究牛顿迭代的收敛速度，求使下式成立的 $p,c$。
+\[
+ \lim_{k\to\infty}\frac{|x_{k+1}-x^*|}{|x_k-x^*|^p}=c .
+\]
+\orig{四、}写出凸集和凸函数的定义，说明可用哪些方法判定凸性。设
+\[
+ S=\{x\in\R^n\mid x\T Ax+b\T x+c\le0\},\qquad
+ T=\{x\mid g\T x+h=0\}.
+\]
+若 $A+gg\T$ 半正定，证明 $S\cap T$ 是凸集。
+\orig{五、}给定下列最优表，且 $\bar c_3=0$。求另一个最优解。
+\[
+ \setlength{\arraycolsep}{13pt}
+ \begin{array}{crrrrr}\toprule
+ &x_1&x_2&x_3&x_4&\bar b\\\midrule
+ &0&0&\bar c_3&\bar c_4&\\\midrule
+ x_2&0&1&1&\alpha&1\\
+ x_1&1&0&-4&\beta&3\\\bottomrule
+ \end{array}
+\]
+\endgroup
+\finish
+\beginpaper{s}{ex}{零散真题补充}{回忆版}{参考解答}
+\begingroup
+\par\needspace{7\baselineskip}\secsol{一}\par\nobreak\noindent\key{【思路】}用驻点方程确定各分量的符号关系，再由两个平方的非负性求出最值及取等条件。\par\nobreak\noindent\key{【详解】}%
+令 $h(x)=x_1^2+x_2^2-1$。约束梯度 $\g h(x)=(2x_1,2x_2)\T$ 在单位圆上处处非零。取自由乘子 $\lambda\in\R$，得拉格朗日函数及 KKT 方程
+\[\begin{gathered}
+ L(x,\lambda)=x_1x_2+\lambda(x_1^2+x_2^2-1),\\
+ x_2+2\lambda x_1=0,\qquad
+ x_1+2\lambda x_2=0,\qquad
+ x_1^2+x_2^2=1.
+\end{gathered}\]
+前两式是齐次线性系统
+\[\m{2\lambda&1\\1&2\lambda}\m{x_1\\x_2}=\m{0\\0}.\]
+约束排除了零向量，故 $4\lambda^2-1=0$。当 $\lambda=\frac12$ 时，$x_2=-x_1$。当 $\lambda=-\frac12$ 时，$x_2=x_1$。两种情形均有 $2x_1^2=1$。记 $a=\frac{1}{\sqrt2}$，全部 KKT 点为
+\[\begin{aligned}
+ \lambda=\tfrac12 &\colon\quad (a,-a)\T,\quad(-a,a)\T,\\
+ \lambda=-\tfrac12 &\colon\quad (a,a)\T,\quad(-a,-a)\T.
+\end{aligned}\]
+\par 对任意可行点，
+\[0\le (x_1+x_2)^2=1+2x_1x_2,\qquad
+ 0\le (x_1-x_2)^2=1-2x_1x_2,\]
+故 $-\frac12\le x_1x_2\le\frac12$。下界取等当且仅当 $x_1+x_2=0$，所以异号两点是全部全局极小点，最优值为 $-\frac12$。上界取等当且仅当 $x_1-x_2=0$，所以同号两点是全局极大点。两组取等点各自孤立，故异号两点均为严格局部极小点，同号两点均为严格局部极大点。
+\par\needspace{7\baselineskip}\secsol{二}\par\nobreak\noindent\key{【思路】}先用乘积的严格符号排除两系统同时可解。如果第一个系统无解，把列空间和开负正交象限分离，再对任意向量作缩放来确定分离向量的性质。\par\nobreak\noindent\key{【详解】}%
+设 $A\in\R^{m\times n}$。若有 $Ax<0$ 和 $A\T y=0,\ y\ge0,\ y\ne0$，则 $y$ 至少一项为正，$Ax$ 各项都严格为负，故 $y\T Ax<0$。另一方面，$y\T Ax=(A\T y)\T x=0$，矛盾，所以至多一个系统有解。
+\par 若第一个系统无解，列空间 $C=\{Ax\mid x\in\R^n\}$ 是非空凸子空间，与非空开凸集 $D=\{v\in\R^m\mid v<0\}$ 不交。凸集分离定理给出 $y\ne0$ 及 $\alpha\in\R$，适当选取法向量的符号后有
+\[y\T v\le\alpha\le y\T Ax\qquad (v\in D,\ x\in\R^n).\]
+令 $x=0$ 得 $\alpha\le0$。固定 $v_0\in D$，任意 $t>0$ 有 $tv_0\in D$，于是 $t y\T v_0\le\alpha$。令 $t\downarrow0$ 得 $\alpha\ge0$，故 $\alpha=0$。对任意 $x_0$ 及任意实数 $s$，取 $x=sx_0$ 得 $s\,y\T Ax_0\ge0$。允许 $s$ 取正负值，便有 $y\T Ax_0=0$，对所有 $x_0$ 成立，故 $A\T y=0$。
+\par 最后令 $\mathbf 1$ 为 $m$ 维全一向量，$e_i$ 为第 $i$ 个坐标向量。若 $y_i<0$，取 $v=-\mathbf 1-te_i$，其中 $t>0$。始终有 $v\in D$，但 $y\T v=-y\T\mathbf 1-ty_i$ 随 $t\to+\infty$ 趋于 $+\infty$，违反 $y\T v\le0$。故各 $y_i\ge0$。该非零 $y$ 满足第二个系统。结合互斥性，两个系统恰有一个有解。
+\par\needspace{7\baselineskip}\secsol{三}\par\nobreak\noindent\key{【思路】}先用单调性证明迭代收敛，再用泰勒展开求误差的首个非零项。\par\nobreak\noindent\key{【详解】}%
+\bfh{（1）}令 $f(x)=e^x+e^{-x}$。有 $f'(x)=e^x-e^{-x}$、$f''(x)=e^x+e^{-x}>0$。解 $f'(x)=0$ 得唯一临界点 $x^*=0$，由严格凸性是唯一全局最优解，最优值 $f(0)=2$。牛顿迭代为
+\[{x_{k+1}=x_k-\frac{e^{x_k}-e^{-x_k}}{e^{x_k}+e^{-x_k}}
+=x_k-\tanh x_k}.\]
+令 $\psi(x)=x-\tanh x$。当 $x>0$ 时，由 $\psi(0)=0$、$\psi'(x)=\tanh^2 x>0$ 和 $\tanh x>0$ 得 $0<\psi(x)<x$。故正初值的迭代序列递减至 $\ell\ge0$，取极限得 $\tanh\ell=0$，即 $\ell=0$。由 $\psi$ 的奇性，负初值的迭代序列也收敛到零。
+\par\needspace{3.3\baselineskip}\si{（2）}若 $x_0\ne0$，则各 $x_k\ne0$ 且 $x_k\to0$。在零点附近，
+\[\tanh x=\frac{\sinh x}{\cosh x}
+=\left(x+\frac{x^3}{6}+O(x^5)\right)\left(1-\frac{x^2}{2}+O(x^4)\right)
+=x-\frac{x^3}{3}+O(x^5).\]
+因此 $x_{k+1}=\frac{x_k^3}{3}+O(x_k^5)$，对任何 $p>1$，
+\[\frac{|x_{k+1}-x^*|}{|x_k-x^*|^p}
+=|x_k|^{3-p}\left|\frac{1}{3}+O(x_k^2)\right|.\]
+$p<3$ 时极限为零，$p>3$ 时为 $+\infty$，故 $p=3$，$c=\frac13$。若 $x_0=0$，初始点已最优，误差比无定义。
+\par\needspace{7\baselineskip}\secsol{四}\par\nobreak\noindent\key{【思路】}在 $T$ 上利用 $(g\T x)^2=h^2$，把原不等式改写为凸函数的下水平集条件。\par\nobreak\noindent\key{【详解】}%
+集合 $D\subseteq\R^n$ 凸是指任意 $x,y\in D$、$\theta\in[0,1]$ 都有 $\theta x+(1-\theta)y\in D$。定义在凸集 $D$ 上的实函数 $f$ 凸是指对这样的 $x,y,\theta$，
+\[f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y).\]
+集合可直接按定义检验，也可识别为半空间、仿射集、凸函数的下水平集，或这些凸集的交。函数可按定义验证，或检验其在每条定义域内线段上的一元限制是否凸，也可检验上图集 $\{(x,t)\mid x\in D,\ f(x)\le t\}$ 是否凸。在开凸定义域上，可微函数的凸性等价于一阶支撑不等式 $f(y)\ge f(x)+(\g f(x))\T(y-x)$ 对所有 $x,y$ 成立。若函数二阶连续可微，则其凸性等价于海森矩阵处处半正定。
+\par 取 $Q=\frac{A+A\T}{2}+gg\T$。由 $x\T Qx=x\T(A+gg\T)x\ge0$ 知 $Q\succeq0$。令
+\[G(x)=x\T Qx+b\T x+c-h^2.\]
+$G$ 的海森矩阵为 $2Q\succeq0$，故 $G$ 凸。在 $T$ 上，$g\T x=-h$，于是
+\[G(x)=x\T Ax+b\T x+c+(g\T x)^2-h^2=x\T Ax+b\T x+c.\]
+因此 $S\cap T=\{x\in\R^n\mid G(x)\le0\}\cap T$ 是凸函数的下水平集与仿射集的交，故为凸集。
+\par\needspace{5.7\baselineskip}\secsol{五}\par\nobreak\noindent\key{【思路】}增大零检验数的非基变量 $x_3$，由基变量的非负性确定最大可行步长。\par\nobreak\noindent\key{【详解】}%
+令 $x_4=0$、$x_3=t$，由最优表得 $x_2=1-t$、$x_1=3+4t$。当 $0\le t\le1$ 时各分量非负，且 $\bar c_3=0$ 使目标值不变。取 $t=1$ 得另一最优解 $(7,0,1,0)\T$。\par\endgroup
+\finish

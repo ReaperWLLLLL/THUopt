@@ -1,0 +1,86 @@
+\documentclass[UTF8,a4paper,10pt,fontset=none]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=14pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,fancyhdr,refcount,needspace}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText-Regular.otf}[ItalicFont=STIXTwoText-Italic.otf,BoldFont=STIXTwoText-SemiBold.otf,BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setsansfont{SourceHanSansCN-Medium.otf}[Path=fonts/,BoldFont=SourceHanSansCN-Medium.otf,Scale=0.95]
+\setCJKmainfont{SourceHanSerifCN-Regular.otf}[Path=fonts/,BoldFont=SourceHanSansCN-Medium.otf]
+\setCJKsansfont{SourceHanSansCN-Medium.otf}[Path=fonts/,BoldFont=SourceHanSansCN-Medium.otf]
+\setmathfont{STIXTwoMath-Regular.otf}[Scale=1.015]
+\setmathfont{STIXTwoMath-Regular.otf}[version=bold,Scale=1.015,FakeBold=1.2]
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=FitH,hyperfootnotes=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={最优化复习资料 2026},pdfauthor={最优化方法},pdfsubject={历年期末试题与参考解答}}
+\newcommand{\bfh}[1]{{\sffamily #1}}
+\newcommand{\T}{^{T}}\newcommand{\R}{R}
+\newcommand{\nn}[1]{\lVert#1\rVert}\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\bx}{\bar x}\newcommand{\g}{\nabla}
+\newcommand{\printanswer}[2]{\hbox{\mathversion{bold}\let\mathrm\symup\let\rm\relax\def\max{\mathop{\symup{max}}}$#1#2$}}
+\newcommand{\ans}[1]{\mathchoice{\printanswer\displaystyle{#1}}{\printanswer\textstyle{#1}}{\printanswer\scriptstyle{#1}}{\printanswer\scriptscriptstyle{#1}}}
+\newcommand{\blank}[1][5]{\nobreak\kern.13em\raisebox{-.18em}{\rule{#1em}{.42pt}}\nobreak\kern.08em}
+\newcommand{\cellgap}{\raisebox{-.25em}{\rule{2.2em}{.36pt}}}
+\newcommand{\follow}{\par\noindent\hangindent=1.66em\hangafter=0\ignorespaces}
+\newcommand{\tf}{\unskip\nobreak\hskip1em plus 1fill\mbox{（\hspace{1.6em}）}}
+\newcommand{\key}[1]{{\sffamily #1}}
+\newcommand{\itm}[1]{\par\noindent\hangindent=1.66em\hangafter=1\makebox[1.66em][l]{\sffamily #1.}\ignorespaces}
+\newcommand{\partspace}{\par\addvspace{2.5pt}}
+\newcommand{\ii}[1]{\partspace\noindent\hangindent=2.55em\hangafter=1\makebox[2.55em][l]{（#1）}\ignorespaces}
+\newcommand{\orig}[1]{\par\needspace{3\baselineskip}\addvspace{10pt}\noindent{\sffamily\fontsize{11.6}{15}\selectfont #1}\ignorespaces}
+\newcommand{\beginorig}{\begingroup\renewcommand{\itm}[1]{\ii{##1}}\renewcommand{\follow}{\par\noindent\hangindent=2.55em\hangafter=0\ignorespaces}}
+\newcommand{\firstpart}[1]{\nobreak\makebox[2.55em][l]{（#1）}\ignorespaces}
+\newcommand{\subpart}[2]{\par\noindent\phantom{{\sffamily\fontsize{11.6}{15}\selectfont #1、}}\firstpart{#2}}
+\newcommand{\secq}[2]{\par\needspace{3.1\baselineskip}\addvspace{9pt}\noindent{\sffamily\fontsize{11.6}{16}\selectfont #1}\if\relax\detokenize{#2}\relax\else\enspace{\fontsize{9.6}{13}\selectfont （#2）}\fi\par\nobreak}
+\newcommand{\secsol}[1]{\par\needspace{2.7\baselineskip}\addvspace{9pt}\noindent{\sffamily\fontsize{11.6}{16}\selectfont #1、}\ignorespaces}
+\newcommand{\firstsol}{\secsol{一}{\sffamily\fontsize{11.6}{16}\selectfont 填空与判断}\par\nobreak}
+\newcommand{\si}[1]{\partspace\noindent\bfh{#1}\enspace\ignorespaces}
+\newcommand{\sa}[2]{\partspace\noindent\bfh{#1}\enspace\key{#2}\ignorespaces}
+\newcommand{\here}[1]{\phantomsection\label{#1}}
+\newcommand{\range}[1]{\pageref*{#1}\ifnum\getpagerefnumber{#1}=\getpagerefnumber{#1end}\else –\pageref*{#1end}\fi}
+\newcommand{\pgjump}[1]{\hyperref[#1]{\range{#1}}}
+\newcommand{\fn}[1]{\footnote{\fontsize{8.5}{12.4}\selectfont #1}}
+\newcommand{\qid}{00}\newcommand{\yr}{}\newcommand{\ttl}{}
+\newcommand{\prefix}{q}\newcommand{\dest}{s}\newcommand{\desttxt}{解答}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\navr}{{\normalfont\fontsize{8.8}{12}\selectfont\hyperref[\dest\qid]{\desttxt}\hspace{14pt}第\,\thepage\,页}}
+\fancyhead[L]{\normalfont\fontsize{8.8}{12}\selectfont\hyperref[toc]{\yr\enspace\ttl}}
+\fancyhead[R]{\navr}
+\fancypagestyle{first}{\fancyhf{}\fancyhead[L]{\normalfont\fontsize{8.8}{12}\selectfont\hyperref[toc]{目录}}\fancyhead[R]{\navr}}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9000
+\setlength{\heavyrulewidth}{.65pt}\setlength{\lightrulewidth}{.4pt}
+\newcommand{\spacingtext}{\linespread{1.45}\fontsize{10.5}{12}\selectfont\setlength{\parskip}{4pt}%
+\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}%
+\setlength{\jot}{3.2pt}\setlength{\arraycolsep}{5.5pt}}
+\newcommand{\beginpaper}[5]{%
+\clearpage\def\prefix{#1}\def\qid{#2}\def\yr{#3}\def\ttl{#5}\setcounter{footnote}{0}%
+\if q#1\def\dest{s}\def\desttxt{解答}\else\def\dest{q}\def\desttxt{试题}\fi
+\spacingtext\thispagestyle{first}\here{#1#2}\pdfbookmark[1]{#5}{jump#1#2}
+\noindent{\sffamily\fontsize{15.3}{19}\selectfont #3\enspace #5}%
+\if q#1\hfill{\fontsize{9.4}{12}\selectfont #4}\fi\par\nobreak\vspace{1pt}}
+\newcommand{\finish}{\par\label{\prefix\qid end}\clearpage}
+\newcommand{\simpletab}{\[
+\setlength{\arraycolsep}{12pt}\renewcommand{\arraystretch}{1.3}
+\begin{array}{c rrrrr r}\toprule
+ &x_1&x_2&x_3&x_4&x_5&\bar b\\\midrule
+ x_3&0&\frac{1}{2}&1&\frac{1}{2}&0&\frac{5}{2}\\ x_1&1&-\frac{1}{2}&0&-\frac{1}{6}&\frac{1}{3}&\frac{5}{2}\\\midrule
+ &0&-4&0&-4&-2&-40\\\bottomrule
+\end{array}
+\]}
+\newcommand{\fpos}{2x_1^2+2x_2^2-2x_1x_2+4x_1+6x_2}
+\newcommand{\fneg}{-2x_1^2-2x_2^2-2x_1x_2+4x_1+6x_2}
+\newcommand{\lineconv}{设 $D\subseteq\R^n$ 为凸集。证明 $f$ 在 $D$ 上凸当且仅当对任意 $x,y\in D$，下列函数在 $[0,1]$ 上凸。
+\[
+ \varphi(\alpha)=f\bigl(\alpha x+(1-\alpha)y\bigr),\qquad 0\le\alpha\le1 .
+\]}
+\newcommand{\rosen}{考虑 $\min\{f(x)\mid Ax\ge b\}$。在可行点 $\bx$ 处，将 $A,b$ 按行分块，\hfil\break 使 $A_1\bx=b_1$，$A_2\bx>b_2$，且 $A_1$ 行满秩。设
+\[
+ P=I-A_1\T(A_1A_1\T)^{-1}A_1,\quad d=-P\g f(\bx),\quad
+ u=(A_1A_1\T)^{-1}A_1\g f(\bx).
+\]}
+\begin{document}
+\everydisplay\expandafter{\the\everydisplay\displayindent=0pt\displaywidth=\linewidth\relax}
+\input{assembled}
+\end{document}
